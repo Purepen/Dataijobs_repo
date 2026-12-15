@@ -278,6 +278,35 @@ def smartrecruiters(slug: str, s) -> FetchResult:
     return FetchResult("found", jobs) if jobs else FetchResult("not_found", [])
 
 
+TT_NS = "{https://teamtailor.com/locations}"
+
+
+def teamtailor(slug: str, s) -> FetchResult:
+    """Public RSS on every Teamtailor career site (D18 verified 2026-12-15 on tibber, backtick, career).
+    It ignores ?page= and returned every job (career: 14 in feed = 14 on the careers page). Custom domains redirect."""
+    r = _get(s, f"https://{slug}.teamtailor.com/jobs.rss")
+    try:
+        root = ET.fromstring(r.content)
+    except ET.ParseError as e:
+        raise FetchError(f"teamtailor {slug}: bad RSS ({e})")
+    jobs = []
+    for it in root.iter("item"):
+        locs = it.findall(f"{TT_NS}locations/{TT_NS}location")
+        names = [_join(l.findtext(f"{TT_NS}city"), l.findtext(f"{TT_NS}country")).replace(" | ", ", ") for l in locs]
+        link = it.findtext("link") or ""
+        jobs.append(RawJob(
+            title=(it.findtext("title") or "").strip(), url=link, apply_url=link,
+            location_raw=_join(*names),
+            description_html=it.findtext("description") or None,
+            posted_raw=it.findtext("pubDate"),                  # RFC 822
+            country_hints=[c for c in (l.findtext(f"{TT_NS}country") for l in locs) if c],
+            remote_hint=_workplace(it.findtext("remoteStatus")),
+            source_meta={"guid": it.findtext("guid"), "department": it.findtext(f"{TT_NS}department"),
+                         "remoteStatus": it.findtext("remoteStatus")},
+        ))
+    return _result(jobs)
+
+
 # --- per-job detail (2.3) --------------------------------------------------------------------------------------------
 # Workable and SmartRecruiters list endpoints carry no description. The pipeline calls fetch_detail only for NEW jobs
 # already classified as data/AI, and at most DETAIL_CAP_PER_RUN times per run, so a 500-job board is not 500 requests.
@@ -320,7 +349,7 @@ NEEDS_DETAIL = {"workable", "smartrecruiters"}
 
 
 FETCHERS = {"greenhouse": greenhouse, "ashby": ashby, "lever": lever, "lever_eu": lever_eu, "workable": workable,
-            "recruitee": recruitee, "personio": personio, "smartrecruiters": smartrecruiters}
+            "recruitee": recruitee, "personio": personio, "smartrecruiters": smartrecruiters, "teamtailor": teamtailor}
 
 
 def fetch(ats: str, slug: str, s=None) -> FetchResult:

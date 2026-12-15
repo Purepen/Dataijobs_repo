@@ -1,0 +1,10 @@
+{
+ "_capture": {
+  "url": "https://dataijob-no-such-company-x7.teamtailor.com/jobs.rss",
+  "status": 404,
+  "content_type": "text/html; charset=utf-8"
+ },
+ "body": {
+  "_non_json_body": "<!DOCTYPE html>\n\n<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\n    <title>Teamtailor — 404 the page you are looking for could not be found</title>\n\n    <link\n      href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&display=swap\"\n      rel=\"stylesheet\"\n    >\n\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"/error/style.css\">\n  </head>\n\n  <body>\n    \n\n    <header>\n      <img class=\"logo\" src=\"/error/logo.png\" alt=\"Teamtailor logo\">\n    </header>\n\n    <main class=\"hero\">\n      <div class=\"hero-copy u-primary-text-color\">  <div>\n    <h1>Oops! 404. There’s nothing here.</h1>\n\n    <p>\n      Check the address, or go back to\n      <a href=\"https://www.teamtailor.com/\">Teamtailor</a>.\n    </p>\n  </div>\n</div>\n    </main>\n  </body>\n</html>\n"
+ }
+}

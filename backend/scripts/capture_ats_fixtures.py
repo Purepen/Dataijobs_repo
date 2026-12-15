@@ -29,6 +29,9 @@ CAPTURES = {
     # ottonova/adverity no longer resolve on either TLD (2026-12-15); prewave answers on .de, ada on .com
     "personio": ("https://prewave.jobs.personio.de/xml", "xml"),
     "smartrecruiters": ("https://api.smartrecruiters.com/v1/companies/Nexthink/postings?limit=100&offset=0", "content"),
+    # Teamtailor (2.4): public RSS per career site; verified on tibber, backtick, career (2026-12-15)
+    "teamtailor": ("https://career.teamtailor.com/jobs.rss", "rss"),
+    "teamtailor_tibber": ("https://tibber.teamtailor.com/jobs.rss", "rss"),     # custom domain jobs.tibber.com
     # per-job detail endpoints (2.3): the list endpoints of these two carry no description
     "workable_detail": ("https://apply.workable.com/api/v2/accounts/huggingface/jobs/81B46579FE", "_none"),
     "smartrecruiters_detail": ("https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000167132772", "_none"),
@@ -36,6 +39,7 @@ CAPTURES = {
     "greenhouse_unknown": (f"https://boards-api.greenhouse.io/v1/boards/{NOT_A_COMPANY}/jobs?content=true", "jobs"),
     "smartrecruiters_unknown": (f"https://api.smartrecruiters.com/v1/companies/{NOT_A_COMPANY}/postings?limit=100", "content"),
     "ashby_unknown": (f"https://api.ashbyhq.com/posting-api/job-board/{NOT_A_COMPANY}", "jobs"),
+    "teamtailor_unknown": (f"https://{NOT_A_COMPANY}.teamtailor.com/jobs.rss", "_none"),
 }
 
 
@@ -54,7 +58,15 @@ def main() -> int:
             continue
         r = s.get(url, timeout=40, allow_redirects=False)
         meta = {"url": url, "status": r.status_code, "content_type": r.headers.get("content-type", "")}
-        if key == "xml":
+        if key == "rss":
+            root = ET.fromstring(r.content)
+            ch = root.find("channel")
+            items = ch.findall("item")
+            for it in items[KEEP:]:
+                ch.remove(it)
+            (OUT / f"{name}.xml").write_bytes(r.content if not items[KEEP:] else ET.tostring(root, encoding="utf-8", xml_declaration=True))
+            meta["jobs_total"] = len(items)
+        elif key == "xml":
             root = ET.fromstring(r.content)
             positions = root.findall("position")
             for p in positions[KEEP:]:

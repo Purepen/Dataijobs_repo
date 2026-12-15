@@ -66,5 +66,22 @@
   "url": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000167132772",
   "status": 200,
   "content_type": "application/json; charset=utf-8"
+ },
+ "teamtailor": {
+  "url": "https://career.teamtailor.com/jobs.rss",
+  "status": 200,
+  "content_type": "application/rss+xml; charset=utf-8",
+  "jobs_total": 14
+ },
+ "teamtailor_unknown": {
+  "url": "https://dataijob-no-such-company-x7.teamtailor.com/jobs.rss",
+  "status": 404,
+  "content_type": "text/html; charset=utf-8"
+ },
+ "teamtailor_tibber": {
+  "url": "https://tibber.teamtailor.com/jobs.rss",
+  "status": 200,
+  "content_type": "application/rss+xml; charset=utf-8",
+  "jobs_total": 10
  }
 }

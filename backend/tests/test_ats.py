@@ -156,3 +156,28 @@ def test_detail_of_a_closed_job_leaves_it_unchanged():
     job = _one("workable")[0]
     job = ats.fetch_detail("workable", "huggingface", job, Stub({"api/v2": (404, b"{}")}))
     assert job.description_html is None
+
+
+# --- 2.4 Teamtailor (public RSS) -------------------------------------------------------------------------------------
+
+def test_teamtailor_rss_fixture():
+    stub = Stub({"career.teamtailor.com/jobs.rss": (200, (FIX / "teamtailor.xml").read_bytes())})
+    res = ats.fetch("teamtailor", "career", stub)
+    assert res.status == "found" and len(res.jobs) >= 1
+    for j in res.jobs:
+        assert j.title and j.url.startswith("https://")
+        assert dates.parse(j.posted_raw) is not None
+        assert j.description_html and len(j.description_html) > 200 and "&lt;" not in j.description_html[:50]
+
+
+def test_teamtailor_unknown_is_not_found():
+    stub = Stub({"teamtailor.com": (404, b"<html></html>")})
+    assert ats.fetch("teamtailor", "dataijob-no-such-company-x7", stub).status == "not_found"
+
+
+def test_teamtailor_second_customer_custom_domain():
+    stub = Stub({"tibber.teamtailor.com/jobs.rss": (200, (FIX / "teamtailor_tibber.xml").read_bytes())})
+    res = ats.fetch("teamtailor", "tibber", stub)
+    assert res.status == "found" and len(res.jobs) >= 1
+    assert all(j.url.startswith("https://jobs.tibber.com/jobs/") for j in res.jobs)   # links point at the custom domain
+    assert all(j.remote_hint in ("remote", "hybrid", "onsite", None) for j in res.jobs)
