@@ -1,0 +1,10 @@
+{
+ "_capture": {
+  "url": "https://api.ashbyhq.com/posting-api/job-board/dataijob-no-such-company-x7",
+  "status": 404,
+  "content_type": "text/plain; charset=utf-8"
+ },
+ "body": {
+  "_non_json_body": "Not Found"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "_capture": {
+  "url": "https://api.smartrecruiters.com/v1/companies/dataijob-no-such-company-x7/postings?limit=100",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 0
+ },
+ "body": {
+  "offset": 0,
+  "limit": 100,
+  "totalFound": 0,
+  "content": []
+ }
+}

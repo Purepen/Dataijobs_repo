@@ -1,0 +1,134 @@
+"""ATS fetchers against responses captured live on 2026-12-15 (scripts/capture_ats_fixtures.py). PLAN 2.2.
+
+Expected values in the specific asserts were read from the fixture files, not typed from memory.
+"""
+import json
+from pathlib import Path
+
+import pytest
+import requests
+
+from dataijob import dates
+from dataijob.sources import ats
+
+FIX = Path(__file__).parent / "fixtures" / "ats"
+
+
+class Resp:
+    def __init__(self, status, body: bytes, url=""):
+        self.status_code, self.content, self.url = status, body, url
+        self.text = body.decode("utf-8")
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class Stub:
+    """Serves one fixture for URLs containing `match`; ConnectionError (like DNS failure) for everything else."""
+
+    def __init__(self, routes: dict[str, tuple[int, bytes]]):
+        self.routes, self.calls = routes, []
+
+    def get(self, url, **kw):
+        self.calls.append(url)
+        for match, (status, body) in self.routes.items():
+            if match in url:
+                return Resp(status, body, url)
+        raise requests.ConnectionError(f"no route for {url}")
+
+
+def fixture(name):
+    capture = json.loads((FIX / f"{name}.json").read_text(encoding="utf-8"))
+    return capture["_capture"]["status"], json.dumps(capture["body"]).encode()
+
+
+CASES = {  # ats -> (fixture, url fragment, slug)
+    "greenhouse": ("greenhouse", "boards-api.greenhouse.io/v1/boards/databricks", "databricks"),
+    "ashby": ("ashby", "api.ashbyhq.com/posting-api/job-board/openai", "openai"),
+    "lever": ("lever", "api.lever.co/v0/postings/palantir", "palantir"),
+    "workable": ("workable", "widget/accounts/huggingface", "huggingface"),
+    "recruitee": ("recruitee", "bunq.recruitee.com", "bunq"),
+    "smartrecruiters": ("smartrecruiters", "companies/Nexthink/postings", "Nexthink"),
+}
+
+
+@pytest.mark.parametrize("name", list(CASES) + ["personio"])
+def test_each_ats_parses_its_real_fixture(name):
+    if name == "personio":
+        stub = Stub({"prewave.jobs.personio.de/xml": (200, (FIX / "personio.xml").read_bytes())})
+        res = ats.fetch("personio", "prewave", stub)
+    else:
+        fx, frag, slug = CASES[name]
+        stub = Stub({frag: fixture(fx)})
+        res = ats.fetch(name, slug, stub)
+    assert res.status == "found"
+    assert len(res.jobs) >= 1
+    for j in res.jobs:
+        assert j.title.strip(), j
+        assert j.url.startswith("https://"), j
+        assert dates.parse(j.posted_raw) is not None, (name, j.posted_raw)   # every fixture job carries a real date
+
+
+def _one(ats_name):
+    fx, frag, slug = CASES[ats_name]
+    return ats.fetch(ats_name, slug, Stub({frag: fixture(fx)})).jobs
+
+
+def test_greenhouse_description_is_unescaped_html():
+    j = _one("greenhouse")[0]
+    assert j.description_html.startswith("<p>") and "&lt;p&gt;" not in j.description_html
+    assert j.location_raw.startswith("Tokyo, Japan")
+
+
+def test_ashby_workplace_type_beats_is_remote_and_compensation_kept():
+    j = _one("ashby")[0]           # OpenAI fixture job 0: isRemote=True, workplaceType='Hybrid'
+    assert j.source_meta["isRemote"] is True and j.source_meta["workplaceType"] == "Hybrid"
+    assert j.remote_hint == "hybrid"
+    assert j.country_hints == ["United States"]
+    assert j.compensation_raw and "compensationTiers" in j.compensation_raw
+    assert j.apply_url.endswith("/application")
+
+
+def test_lever_epoch_ms_date_and_country_code():
+    j = _one("lever")[0]
+    assert j.posted_raw == 1786469891368
+    assert dates.parse(j.posted_raw).startswith("2026-08-11T17:38:11")
+    assert j.country_hints == ["SG"] and j.remote_hint == "hybrid"
+    assert "<h3>" in j.description_html                       # lists rendered into the description
+
+
+def test_workable_and_smartrecruiters_lists_have_no_description():
+    assert all(j.description_html is None for j in _one("workable"))
+    sr = _one("smartrecruiters")
+    assert all(j.description_html is None for j in sr)
+    assert sr[0].country_hints == ["IN"] and sr[0].remote_hint == "hybrid"
+    assert sr[0].source_meta["ref"].startswith("https://api.smartrecruiters.com/")
+
+
+def test_recruitee_structured_salary_and_hybrid():
+    j = _one("recruitee")[0]
+    assert set(j.compensation_raw) == {"min", "max", "period", "currency"}
+    assert j.remote_hint == "hybrid" and j.country_hints == ["FR"]
+
+
+# --- "no such board" responses, captured from real unknown slugs -----------------------------------------------------
+
+@pytest.mark.parametrize("ats_name,fx,frag", [
+    ("greenhouse", "greenhouse_unknown", "boards-api.greenhouse.io"),        # 404
+    ("ashby", "ashby_unknown", "api.ashbyhq.com"),                           # 404
+    ("smartrecruiters", "smartrecruiters_unknown", "api.smartrecruiters.com"),  # 200 + totalFound 0
+])
+def test_unknown_boards_are_not_found(ats_name, fx, frag):
+    assert ats.fetch(ats_name, "dataijob-no-such-company-x7", Stub({frag: fixture(fx)})).status == "not_found"
+
+
+def test_personio_with_no_host_is_not_found():
+    assert ats.fetch("personio", "ottonova", Stub({})).status == "not_found"
+
+
+def test_server_errors_raise_fetch_error_not_empty(monkeypatch):
+    monkeypatch.setattr(ats.time, "sleep", lambda s: None)
+    stub = Stub({"boards-api.greenhouse.io": (503, b"busy")})
+    with pytest.raises(ats.FetchError):
+        ats.fetch("greenhouse", "databricks", stub)
+    assert len(stub.calls) == ats.RETRIES

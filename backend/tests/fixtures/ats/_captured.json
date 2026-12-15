@@ -1,0 +1,60 @@
+{
+ "greenhouse": {
+  "url": "https://boards-api.greenhouse.io/v1/boards/databricks/jobs?content=true",
+  "status": 200,
+  "content_type": "application/json",
+  "jobs_total": 791
+ },
+ "ashby": {
+  "url": "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 907
+ },
+ "lever": {
+  "url": "https://api.lever.co/v0/postings/palantir?mode=json",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 310
+ },
+ "workable": {
+  "url": "https://apply.workable.com/api/v1/widget/accounts/huggingface",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 7
+ },
+ "recruitee": {
+  "url": "https://bunq.recruitee.com/api/offers/",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 21
+ },
+ "personio": {
+  "url": "https://prewave.jobs.personio.de/xml",
+  "status": 200,
+  "content_type": "text/xml",
+  "jobs_total": 8
+ },
+ "smartrecruiters": {
+  "url": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings?limit=100&offset=0",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 62
+ },
+ "greenhouse_unknown": {
+  "url": "https://boards-api.greenhouse.io/v1/boards/dataijob-no-such-company-x7/jobs?content=true",
+  "status": 404,
+  "content_type": "application/json"
+ },
+ "smartrecruiters_unknown": {
+  "url": "https://api.smartrecruiters.com/v1/companies/dataijob-no-such-company-x7/postings?limit=100",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 0
+ },
+ "ashby_unknown": {
+  "url": "https://api.ashbyhq.com/posting-api/job-board/dataijob-no-such-company-x7",
+  "status": 404,
+  "content_type": "text/plain; charset=utf-8"
+ }
+}

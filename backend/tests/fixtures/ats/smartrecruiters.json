@@ -1,0 +1,456 @@
+{
+ "_capture": {
+  "url": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings?limit=100&offset=0",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 62
+ },
+ "body": {
+  "offset": 0,
+  "limit": 100,
+  "totalFound": 62,
+  "content": [
+   {
+    "id": "744000167132772",
+    "name": "Senior Software Reliability Engineer ",
+    "uuid": "f72f18b9-3196-481a-a945-74489d92a6d9",
+    "jobAdId": "63d856d2-5de3-4824-9aa7-55b73290ecd4",
+    "defaultJobAd": true,
+    "refNumber": "REF3754P",
+    "company": {
+     "identifier": "Nexthink",
+     "name": "Nexthink"
+    },
+    "releasedDate": "2026-12-15T10:52:21.077Z",
+    "location": {
+     "city": "Bengaluru",
+     "region": "KA",
+     "country": "in",
+     "remote": false,
+     "hybrid": true,
+     "hybridDescription": "3 days in office, 2 days remote ",
+     "latitude": "12.9628957",
+     "longitude": "77.57754",
+     "fullLocation": "Bengaluru, KA, India"
+    },
+    "industry": {
+     "id": "computer_software",
+     "label": "Computer Software"
+    },
+    "department": {
+     "id": "3439600",
+     "label": "Cloud Security"
+    },
+    "function": {
+     "id": "engineering",
+     "label": "Engineering"
+    },
+    "typeOfEmployment": {
+     "id": "permanent",
+     "label": "Full-time"
+    },
+    "experienceLevel": {
+     "id": "mid_senior_level",
+     "label": "Mid-Senior Level"
+    },
+    "customField": [
+     {
+      "fieldId": "69624c5e9840f3caaa03a84a",
+      "fieldLabel": "Dept",
+      "valueId": "Cloud-Security-Department",
+      "valueLabel": "Cloud Security"
+     },
+     {
+      "fieldId": "571e3530e4b0b9a9c5ae9641",
+      "fieldLabel": "Division",
+      "valueId": "Engineering-Division",
+      "valueLabel": "Engineering"
+     },
+     {
+      "fieldId": "5b3b98b46d8bc50530ca3c82",
+      "fieldLabel": "Location",
+      "valueId": "0bb7dba5-5889-417e-a4b7-799bbd0c9487",
+      "valueLabel": "India"
+     },
+     {
+      "fieldId": "COUNTRY",
+      "fieldLabel": "Country/Region",
+      "valueId": "in",
+      "valueLabel": "India"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d018",
+      "fieldLabel": "Department",
+      "valueId": "3439600",
+      "valueLabel": "Cloud Security"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d017",
+      "fieldLabel": "Brands",
+      "valueId": "default",
+      "valueLabel": "Nexthink"
+     }
+    ],
+    "visibility": "PUBLIC",
+    "ref": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000167132772",
+    "creator": {
+     "name": "Shree Kavya MP"
+    },
+    "language": {
+     "code": "en",
+     "label": "English",
+     "labelNative": "English (US)"
+    }
+   },
+   {
+    "id": "744000167103559",
+    "name": "Platform Software Engineer 3 (Engineering Productivity team)",
+    "uuid": "0271886f-eb87-4ded-aef2-dee8ea75b8e9",
+    "jobAdId": "5332be47-d56c-415a-b0ee-c6e8f9d4c23d",
+    "defaultJobAd": true,
+    "refNumber": "REF3760I",
+    "company": {
+     "identifier": "Nexthink",
+     "name": "Nexthink"
+    },
+    "releasedDate": "2026-12-15T08:23:24.970Z",
+    "location": {
+     "city": "Madrid",
+     "region": "MD",
+     "country": "es",
+     "remote": false,
+     "hybrid": true,
+     "hybridDescription": "3 days in office, 2 days remote ",
+     "latitude": "40.41672790000001",
+     "longitude": "-3.7032905",
+     "fullLocation": "Madrid, MD, Spain"
+    },
+    "industry": {
+     "id": "computer_software",
+     "label": "Computer Software"
+    },
+    "department": {},
+    "function": {
+     "id": "engineering",
+     "label": "Engineering"
+    },
+    "typeOfEmployment": {
+     "id": "permanent",
+     "label": "Full-time"
+    },
+    "experienceLevel": {
+     "id": "mid_senior_level",
+     "label": "Mid-Senior Level"
+    },
+    "customField": [
+     {
+      "fieldId": "69624c5e9840f3caaa03a84a",
+      "fieldLabel": "Dept",
+      "valueId": "DevEx-Department",
+      "valueLabel": "DevEx"
+     },
+     {
+      "fieldId": "571e3530e4b0b9a9c5ae9641",
+      "fieldLabel": "Division",
+      "valueId": "Engineering-Division",
+      "valueLabel": "Engineering"
+     },
+     {
+      "fieldId": "5b3b98b46d8bc50530ca3c82",
+      "fieldLabel": "Location",
+      "valueId": "a5a542b6-e602-4e83-8b60-c08c5f96a8b8",
+      "valueLabel": "Spain"
+     },
+     {
+      "fieldId": "COUNTRY",
+      "fieldLabel": "Country/Region",
+      "valueId": "es",
+      "valueLabel": "Spain"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d017",
+      "fieldLabel": "Brands",
+      "valueId": "default",
+      "valueLabel": "Nexthink"
+     }
+    ],
+    "visibility": "PUBLIC",
+    "ref": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000167103559",
+    "language": {
+     "code": "en",
+     "label": "English",
+     "labelNative": "English (US)"
+    }
+   },
+   {
+    "id": "744000166871620",
+    "name": "Senior Software Engineer - Desktop Application Developer (C++)",
+    "uuid": "943bf23c-4218-4581-9790-551fc4f5c134",
+    "jobAdId": "75e776fb-7353-43c4-ad04-21853b0a4a36",
+    "defaultJobAd": false,
+    "refNumber": "REF3592V",
+    "company": {
+     "identifier": "Nexthink",
+     "name": "Nexthink"
+    },
+    "releasedDate": "2026-12-14T04:25:13.655Z",
+    "location": {
+     "city": "Bengaluru",
+     "region": "KA",
+     "country": "in",
+     "remote": false,
+     "hybrid": true,
+     "hybridDescription": "3 days in office, 2 days from home ",
+     "latitude": "12.9628957",
+     "longitude": "77.57754",
+     "fullLocation": "Bengaluru, KA, India"
+    },
+    "industry": {
+     "id": "computer_software",
+     "label": "Computer Software"
+    },
+    "department": {
+     "id": "12026691",
+     "label": "AI Agents"
+    },
+    "function": {
+     "id": "information_technology",
+     "label": "Information Technology"
+    },
+    "typeOfEmployment": {
+     "id": "permanent",
+     "label": "Full-time"
+    },
+    "experienceLevel": {
+     "id": "mid_senior_level",
+     "label": "Mid-Senior Level"
+    },
+    "customField": [
+     {
+      "fieldId": "69624c5e9840f3caaa03a84a",
+      "fieldLabel": "Dept",
+      "valueId": "AI-Agents-Department",
+      "valueLabel": "AI Agents"
+     },
+     {
+      "fieldId": "571e3530e4b0b9a9c5ae9641",
+      "fieldLabel": "Division",
+      "valueId": "Engineering-Division",
+      "valueLabel": "Engineering"
+     },
+     {
+      "fieldId": "5b3b98b46d8bc50530ca3c82",
+      "fieldLabel": "Location",
+      "valueId": "80f8d98f-3fce-45e4-9467-4f5b0e41a8f9",
+      "valueLabel": "Switzerland"
+     },
+     {
+      "fieldId": "COUNTRY",
+      "fieldLabel": "Country/Region",
+      "valueId": "ch",
+      "valueLabel": "Switzerland"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d018",
+      "fieldLabel": "Department",
+      "valueId": "12026691",
+      "valueLabel": "AI Agents"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d017",
+      "fieldLabel": "Brands",
+      "valueId": "default",
+      "valueLabel": "Nexthink"
+     }
+    ],
+    "visibility": "PUBLIC",
+    "ref": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000166871620",
+    "creator": {
+     "name": "Shree Kavya MP"
+    },
+    "language": {
+     "code": "en",
+     "label": "English",
+     "labelNative": "English (US)"
+    }
+   },
+   {
+    "id": "744000166699349",
+    "name": "Senior Security Engineer",
+    "uuid": "86e39cf4-01c3-42e8-bb73-9107910db0b3",
+    "jobAdId": "b0ff3deb-83da-4a78-8360-0b7e09f9062c",
+    "defaultJobAd": true,
+    "refNumber": "REF3389L",
+    "company": {
+     "identifier": "Nexthink",
+     "name": "Nexthink"
+    },
+    "releasedDate": "2026-12-11T16:25:18.770Z",
+    "location": {
+     "city": "Madrid",
+     "region": "MD",
+     "country": "es",
+     "remote": false,
+     "hybrid": true,
+     "latitude": "40.41672790000001",
+     "longitude": "-3.7032905",
+     "fullLocation": "Madrid, MD, Spain"
+    },
+    "industry": {
+     "id": "computer_software",
+     "label": "Computer Software"
+    },
+    "department": {
+     "id": "3439651",
+     "label": "Corporate Security & Compliance"
+    },
+    "function": {
+     "id": "information_technology",
+     "label": "Information Technology"
+    },
+    "typeOfEmployment": {
+     "id": "permanent",
+     "label": "Full-time"
+    },
+    "experienceLevel": {
+     "id": "mid_senior_level",
+     "label": "Mid-Senior Level"
+    },
+    "customField": [
+     {
+      "fieldId": "69624c5e9840f3caaa03a84a",
+      "fieldLabel": "Dept",
+      "valueId": "Corpo-Security-Compliance-Department",
+      "valueLabel": "Corporate Security & Compliance"
+     },
+     {
+      "fieldId": "571e3530e4b0b9a9c5ae9641",
+      "fieldLabel": "Division",
+      "valueId": "Engineering-Division",
+      "valueLabel": "Engineering"
+     },
+     {
+      "fieldId": "5b3b98b46d8bc50530ca3c82",
+      "fieldLabel": "Location",
+      "valueId": "a5a542b6-e602-4e83-8b60-c08c5f96a8b8",
+      "valueLabel": "Spain"
+     },
+     {
+      "fieldId": "COUNTRY",
+      "fieldLabel": "Country/Region",
+      "valueId": "es",
+      "valueLabel": "Spain"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d018",
+      "fieldLabel": "Department",
+      "valueId": "3439651",
+      "valueLabel": "Corporate Security & Compliance"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d017",
+      "fieldLabel": "Brands",
+      "valueId": "default",
+      "valueLabel": "Nexthink"
+     }
+    ],
+    "visibility": "PUBLIC",
+    "ref": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000166699349",
+    "language": {
+     "code": "en",
+     "label": "English",
+     "labelNative": "English (US)"
+    }
+   },
+   {
+    "id": "744000166656159",
+    "name": "Staff/Senior Software Engineer - Desktop Application",
+    "uuid": "49527dc8-58be-4115-8eb1-ae0534d14b0f",
+    "jobAdId": "3b1fa72b-7b50-4a7d-a4e2-061014496a3d",
+    "defaultJobAd": false,
+    "refNumber": "REF3592V",
+    "company": {
+     "identifier": "Nexthink",
+     "name": "Nexthink"
+    },
+    "releasedDate": "2026-12-11T13:31:57.800Z",
+    "location": {
+     "city": "Madrid",
+     "region": "MD",
+     "country": "es",
+     "remote": false,
+     "hybrid": true,
+     "hybridDescription": "3 days in office, 2 days from home ",
+     "latitude": "40.41672790000001",
+     "longitude": "-3.7032905",
+     "fullLocation": "Madrid, MD, Spain"
+    },
+    "industry": {
+     "id": "computer_software",
+     "label": "Computer Software"
+    },
+    "department": {
+     "id": "12026691",
+     "label": "AI Agents"
+    },
+    "function": {
+     "id": "information_technology",
+     "label": "Information Technology"
+    },
+    "typeOfEmployment": {
+     "id": "permanent",
+     "label": "Full-time"
+    },
+    "experienceLevel": {
+     "id": "mid_senior_level",
+     "label": "Mid-Senior Level"
+    },
+    "customField": [
+     {
+      "fieldId": "69624c5e9840f3caaa03a84a",
+      "fieldLabel": "Dept",
+      "valueId": "AI-Agents-Department",
+      "valueLabel": "AI Agents"
+     },
+     {
+      "fieldId": "571e3530e4b0b9a9c5ae9641",
+      "fieldLabel": "Division",
+      "valueId": "Engineering-Division",
+      "valueLabel": "Engineering"
+     },
+     {
+      "fieldId": "5b3b98b46d8bc50530ca3c82",
+      "fieldLabel": "Location",
+      "valueId": "80f8d98f-3fce-45e4-9467-4f5b0e41a8f9",
+      "valueLabel": "Switzerland"
+     },
+     {
+      "fieldId": "COUNTRY",
+      "fieldLabel": "Country/Region",
+      "valueId": "ch",
+      "valueLabel": "Switzerland"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d018",
+      "fieldLabel": "Department",
+      "valueId": "12026691",
+      "valueLabel": "AI Agents"
+     },
+     {
+      "fieldId": "58b7e52ee4b09a6d37a0d017",
+      "fieldLabel": "Brands",
+      "valueId": "default",
+      "valueLabel": "Nexthink"
+     }
+    ],
+    "visibility": "PUBLIC",
+    "ref": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000166656159",
+    "language": {
+     "code": "en",
+     "label": "English",
+     "labelNative": "English (US)"
+    }
+   }
+  ]
+ }
+}

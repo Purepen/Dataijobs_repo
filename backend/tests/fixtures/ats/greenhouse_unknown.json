@@ -1,0 +1,11 @@
+{
+ "_capture": {
+  "url": "https://boards-api.greenhouse.io/v1/boards/dataijob-no-such-company-x7/jobs?content=true",
+  "status": 404,
+  "content_type": "application/json"
+ },
+ "body": {
+  "status": 404,
+  "error": "Job not found"
+ }
+}
