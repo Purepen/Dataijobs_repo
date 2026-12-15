@@ -1,0 +1,123 @@
+{
+  "roles": [
+    {
+      "key": "data_analyst",
+      "slug": "data-analyst",
+      "label": "Data Analyst"
+    },
+    {
+      "key": "bi_analytics_engineer",
+      "slug": "bi-analytics-engineer",
+      "label": "BI / Analytics Engineer"
+    },
+    {
+      "key": "data_scientist",
+      "slug": "data-scientist",
+      "label": "Data Scientist"
+    },
+    {
+      "key": "data_engineer",
+      "slug": "data-engineer",
+      "label": "Data Engineer"
+    },
+    {
+      "key": "ml_engineer",
+      "slug": "ml-engineer",
+      "label": "ML Engineer"
+    },
+    {
+      "key": "ai_llm_engineer",
+      "slug": "ai-engineer",
+      "label": "AI / LLM Engineer"
+    },
+    {
+      "key": "mlops_ml_platform",
+      "slug": "mlops-engineer",
+      "label": "MLOps / ML Platform"
+    },
+    {
+      "key": "research_scientist",
+      "slug": "research-scientist",
+      "label": "Research Scientist"
+    },
+    {
+      "key": "data_ai_product_manager",
+      "slug": "data-ai-product-manager",
+      "label": "Data / AI Product Manager"
+    },
+    {
+      "key": "data_ai_leadership",
+      "slug": "data-ai-leadership",
+      "label": "Data / AI Leadership"
+    }
+  ],
+  "seniority": [
+    {
+      "key": "intern",
+      "slug": "intern",
+      "label": "Intern"
+    },
+    {
+      "key": "junior",
+      "slug": "junior",
+      "label": "Junior"
+    },
+    {
+      "key": "mid",
+      "slug": "mid-level",
+      "label": "Mid-level"
+    },
+    {
+      "key": "senior",
+      "slug": "senior",
+      "label": "Senior"
+    },
+    {
+      "key": "lead_plus",
+      "slug": "lead",
+      "label": "Lead and above"
+    },
+    {
+      "key": "unknown",
+      "slug": "unspecified",
+      "label": "Not specified"
+    }
+  ],
+  "regions": [
+    {
+      "key": "remote_worldwide",
+      "slug": "remote",
+      "label": "Remote, worldwide"
+    },
+    {
+      "key": "us_ca",
+      "slug": "us-canada",
+      "label": "US and Canada"
+    },
+    {
+      "key": "uk_eu",
+      "slug": "uk-europe",
+      "label": "UK and Europe"
+    },
+    {
+      "key": "africa",
+      "slug": "africa",
+      "label": "Africa"
+    },
+    {
+      "key": "india",
+      "slug": "india",
+      "label": "India"
+    },
+    {
+      "key": "apac",
+      "slug": "asia-pacific",
+      "label": "Asia-Pacific"
+    },
+    {
+      "key": "other",
+      "slug": "other",
+      "label": "Other regions"
+    }
+  ]
+}
