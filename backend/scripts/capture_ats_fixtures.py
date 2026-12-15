@@ -1,6 +1,7 @@
 """Capture real ATS responses as test fixtures (PLAN 2.2). Fixtures are captured, never hand-written (GUARDRAILS 4.8).
 
-Run:  uv run python scripts/capture_ats_fixtures.py
+Run:  uv run python scripts/capture_ats_fixtures.py [name ...] [--force]
+Existing fixtures are NOT overwritten unless --force: tests assert values read from them, and live data moves.
 Writes backend/tests/fixtures/ats/<name>.(json|xml), trimmed to at most 5 jobs, top-level structure untouched.
 Slugs are real companies from job_search/sources/job_sources.json (status active, 2026-10-03 registry).
 """
@@ -28,6 +29,9 @@ CAPTURES = {
     # ottonova/adverity no longer resolve on either TLD (2026-12-15); prewave answers on .de, ada on .com
     "personio": ("https://prewave.jobs.personio.de/xml", "xml"),
     "smartrecruiters": ("https://api.smartrecruiters.com/v1/companies/Nexthink/postings?limit=100&offset=0", "content"),
+    # per-job detail endpoints (2.3): the list endpoints of these two carry no description
+    "workable_detail": ("https://apply.workable.com/api/v2/accounts/huggingface/jobs/81B46579FE", "_none"),
+    "smartrecruiters_detail": ("https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000167132772", "_none"),
     # unknown companies: how each ATS says "no such board" (needed for 5.4 / D12)
     "greenhouse_unknown": (f"https://boards-api.greenhouse.io/v1/boards/{NOT_A_COMPANY}/jobs?content=true", "jobs"),
     "smartrecruiters_unknown": (f"https://api.smartrecruiters.com/v1/companies/{NOT_A_COMPANY}/postings?limit=100", "content"),
@@ -39,8 +43,15 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     s = requests.Session()
     s.headers["User-Agent"] = config.user_agent()
-    summary = {}
+    args = [a for a in sys.argv[1:] if a != "--force"]
+    force = "--force" in sys.argv
+    summary = json.loads((OUT / "_captured.json").read_text(encoding="utf-8")) if (OUT / "_captured.json").exists() else {}
     for name, (url, key) in CAPTURES.items():
+        if args and name not in args:
+            continue
+        if not force and any((OUT / f"{name}.{ext}").exists() for ext in ("json", "xml")):
+            print(f"{name:24} exists, skipped (use --force)")
+            continue
         r = s.get(url, timeout=40, allow_redirects=False)
         meta = {"url": url, "status": r.status_code, "content_type": r.headers.get("content-type", "")}
         if key == "xml":

@@ -1,0 +1,2 @@
+# Captured fixtures are byte-for-byte API responses; never convert line endings
+backend/tests/fixtures/** -text

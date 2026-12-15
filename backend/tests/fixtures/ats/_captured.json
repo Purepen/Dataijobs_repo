@@ -56,5 +56,15 @@
   "url": "https://api.ashbyhq.com/posting-api/job-board/dataijob-no-such-company-x7",
   "status": 404,
   "content_type": "text/plain; charset=utf-8"
+ },
+ "workable_detail": {
+  "url": "https://apply.workable.com/api/v2/accounts/huggingface/jobs/81B46579FE",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8"
+ },
+ "smartrecruiters_detail": {
+  "url": "https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000167132772",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8"
  }
 }

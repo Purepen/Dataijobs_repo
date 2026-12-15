@@ -132,3 +132,27 @@ def test_server_errors_raise_fetch_error_not_empty(monkeypatch):
     with pytest.raises(ats.FetchError):
         ats.fetch("greenhouse", "databricks", stub)
     assert len(stub.calls) == ats.RETRIES
+
+
+# --- 2.3 detail endpoints --------------------------------------------------------------------------------------------
+
+def test_workable_detail_fills_description():
+    job = next(j for j in _one("workable") if j.source_meta["shortcode"] == "81B46579FE")
+    stub = Stub({"api/v2/accounts/huggingface/jobs/81B46579FE": fixture("workable_detail")})
+    job = ats.fetch_detail("workable", "huggingface", job, stub)
+    assert len(job.description_html) > 200
+
+
+def test_smartrecruiters_detail_fills_description_and_canonical_urls():
+    job = next(j for j in _one("smartrecruiters") if j.source_meta["id"] == "744000167132772")
+    stub = Stub({"postings/744000167132772": fixture("smartrecruiters_detail")})
+    job = ats.fetch_detail("smartrecruiters", "Nexthink", job, stub)
+    assert len(job.description_html) > 200 and "<h3>" in job.description_html
+    assert job.url.startswith("https://jobs.smartrecruiters.com/Nexthink/744000167132772-")
+    assert job.apply_url and job.apply_url.endswith("?oga=true")
+
+
+def test_detail_of_a_closed_job_leaves_it_unchanged():
+    job = _one("workable")[0]
+    job = ats.fetch_detail("workable", "huggingface", job, Stub({"api/v2": (404, b"{}")}))
+    assert job.description_html is None
