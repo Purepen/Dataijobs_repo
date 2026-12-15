@@ -1,0 +1,301 @@
+﻿id,title,is_data_ai,role,seniority,reviewed_by,notes,rules_is_data_ai,rules_role,rules_seniority
+1,Forward Deployed Engineer - Tokyo,no,,unknown,user,Generic forward-deployed engineering; title does not establish a core data/AI role.,ambiguous,,unknown
+2,Senior Forward Deployed Product Manager,no,,senior,user,Forward-deployed product management is not clearly a core data/AI product role.,ambiguous,,senior
+3,Senior Consultant (Public Sector),no,,senior,user,,no,,senior
+4,Senior Software Engineer - Grafana Search & Storage | Canada | Remote,no,,senior,user,,no,,senior
+5,Business Data Analyst Finance & Requirements Management (m/w/d),yes,data_analyst,unknown,user,,yes,data_analyst,unknown
+6,AI Support Engineer - Tokyo (Weekend Shift),no,,unknown,user,"AI support is a support function, not a core AI engineering role.",ambiguous,,unknown
+7,Principal / Staff Applied Research Scientist,yes,research_scientist,lead_plus,user,,yes,research_scientist,lead_plus
+8,Freelance Mechanical CAD&Simulation Engineer - AI Trainer,no,,unknown,user,,no,,unknown
+9,AI Marketing Enablement Manager,no,,lead_plus,user,,no,,lead_plus
+10,"Integrated Marketing Manager, AI Impact",no,,lead_plus,user,,no,,lead_plus
+11,"Global Partnerships Lead — Greater China, Hong Kong & Singapore",no,,lead_plus,user,,no,,lead_plus
+12,Machine Learning Innovation Engineer (m/w/d),yes,ml_engineer,unknown,user,,yes,ml_engineer,unknown
+13,Data Analytics Intern (Spring 2027),yes,data_analyst,intern,user,,ambiguous,,intern
+14,Compliance EDD/High Risk Client Analyst ( 12 month contract),no,,unknown,user,,no,,unknown
+15,Senior Data Scientist (Remote Friendly),yes,data_scientist,senior,user,,yes,data_scientist,senior
+16,Senior InfoSec Analyst,no,,senior,user,,ambiguous,,senior
+17,"Program Director, Federal",no,,lead_plus,user,,no,,lead_plus
+18,Director of Data Products,yes,data_ai_leadership,lead_plus,user,,yes,data_ai_leadership,lead_plus
+19,AI Performance Marketing (SEM) Intern,no,,intern,user,,no,,intern
+20,AssumeAI | AI Engineer (£30/hr) and Senior AI Engineer (£50/hr) | Contract | REMOTE (UK) |  https://assume-ai.com  We are a fast-growing AI,yes,ai_llm_engineer,senior,user,,yes,ai_llm_engineer,senior
+21,AI Research Engineer -  3D Computer Vision,yes,research_scientist,unknown,user,,yes,research_scientist,unknown
+22,"Engineering Director, AI Engineering",yes,data_ai_leadership,lead_plus,user,,yes,data_ai_leadership,lead_plus
+23,Pharmacist at Medplus Limited (7 Openings),no,,unknown,user,,no,,unknown
+24,Senior Applied AI/ML Scientist - Compass,yes,research_scientist,senior,user,,ambiguous,,senior
+25,AI Creative Producer,no,,unknown,user,"AI creative production is content production, not a core data/AI role.",ambiguous,,unknown
+26,"Software Engineer, Agent (Italian speaking)",no,,unknown,user,Agent software engineering is not sufficiently specific to AI/data from the title alone.,ambiguous,,unknown
+27,Legal & Compliance Ops,no,,unknown,user,,no,,unknown
+28,Talent Scientist,no,,unknown,user,,ambiguous,,unknown
+29,Corporate Accounting Analyst (Bangalore),no,,unknown,user,,no,,unknown
+30,Senior Business Analyst / Data Steward,yes,data_analyst,senior,user,Business analysis/data stewardship is closest to the data analyst taxonomy.,ambiguous,,senior
+31,Account Manager | Supporto Clienti Post Vendita | Settore Fotovoltaico | Italiano Fluente Obbligatorio (C1/C2),no,,lead_plus,user,,no,,lead_plus
+32,Senior/Staff Data Engineer,yes,data_engineer,lead_plus,user,,yes,data_engineer,lead_plus
+33,"Agent Development Manager, Implementations",no,,lead_plus,user,,ambiguous,,lead_plus
+34,"Forward Deployed Software Engineer, Internship - Defense Tech",no,,intern,user,Forward-deployed software engineering is not explicitly a data/AI role.,ambiguous,,intern
+35,SeniorProduct Manager (Service Agent Team),no,,senior,user,,ambiguous,,unknown
+36,Forward Deployed Engineer | Merchandising,no,,unknown,user,Merchandising forward-deployed engineering is not explicitly a data/AI role.,ambiguous,,unknown
+37,Staff AI Marketing Systems Engineer,no,,lead_plus,user,,no,,lead_plus
+38,Data Scientist Stf - E4,yes,data_scientist,unknown,user,,yes,data_scientist,unknown
+39,Strategic Finance Analyst II,no,,unknown,user,,no,,unknown
+40,"Director, Talent Analytics",yes,data_ai_leadership,lead_plus,user,,yes,data_ai_leadership,lead_plus
+41,Warehouse Associate II,no,,unknown,user,,no,,unknown
+42,"Manager, Finance Systems",no,,lead_plus,user,,no,,lead_plus
+43,Senior Sales Engineer - Enterprise,no,,senior,user,,no,,senior
+44,Senior KI (AI) / C# / .NET / ASP.NET - Entwickler (m/w/d) - remote,yes,ai_llm_engineer,senior,user,,ambiguous,,senior
+45,"Strategic Account Executive, AI Sales",no,,unknown,user,,no,,unknown
+46,Trainee Investment Team (Junior Analyst),no,,junior,user,,no,,junior
+47,"Engineering Manager, Data Center Operations",no,,lead_plus,user,"Data center operations engineering is infrastructure operations, not data/AI work.",ambiguous,,lead_plus
+48,Inhouse Consultant (m/w/divers) - KI & Data Science,yes,data_scientist,unknown,user,,yes,data_scientist,unknown
+49,"Community Engagement Manager, Data Centers (Virginia & West Virginia)",no,,lead_plus,user,,ambiguous,,lead_plus
+50,"HiO (hio.ai) | Growth Marketing Manager | Remote (US, Eastern hours) | Full-time | $140K–$160K + equity HiO is an AI business partner for sm",no,,lead_plus,user,,no,,lead_plus
+51,Senior Forward Deployed Engineer (Spanish Fluency Required),no,,senior,user,Forward-deployed engineering without a stated data/AI specialty.,ambiguous,,senior
+52,"Supplemental Sales Agent - El Paso, TX",no,,unknown,user,,no,,unknown
+53,"Senior Software Engineer, Data Product",no,,senior,user,Data product wording alone does not establish a data engineering or analytics role.,ambiguous,,senior
+54,"Software Engineer, Monetization ML Infrastructure",yes,mlops_ml_platform,unknown,user,,yes,mlops_ml_platform,unknown
+55,Fullstack Software Engineer (x/f/m) - Internal Agentic AI Platform,yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+56,SOC Analyst,no,,unknown,user,,no,,unknown
+57,"Head of Data Analytics & AI, Alnatura Campus Darmstadt",yes,data_ai_leadership,lead_plus,user,,yes,data_ai_leadership,lead_plus
+58,"Research Scientist/Engineer, Biological Safety",yes,research_scientist,unknown,user,,yes,research_scientist,unknown
+59,Marketing AI Engineer,no,,unknown,user,,no,,unknown
+60,Senior Backend Engineer - Databases - Analytics | Sweden | Remote,no,,senior,user,,ambiguous,,senior
+61,"Salesforce Developer - Service Cloud, Experience Cloud & AI (100% Remote within Poland)",no,,unknown,user,,ambiguous,,unknown
+62,Head of Data,yes,data_ai_leadership,lead_plus,user,,yes,data_ai_leadership,lead_plus
+63,"Group Product Manager, Compliance Agent Experience",yes,data_ai_product_manager,unknown,user,,yes,data_ai_product_manager,unknown
+64,Enterprise Applied AI Leader,yes,data_ai_leadership,lead_plus,user,,ambiguous,,unknown
+65,"Senior Product Manager, Acuity Scheduling, Payments",no,,senior,user,,no,,senior
+66,Market Intelligence Analyst,no,,unknown,user,Market intelligence is not clearly a core data/AI role from the title.,ambiguous,,unknown
+67,Associate Fraud Analyst,no,,unknown,user,,no,,unknown
+68,Software Engineer - Voice AI (Inference Runtime),yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+69,AI Solutions Consultant,no,,unknown,user,AI solutions consulting is not one of the core data/AI job families.,ambiguous,,unknown
+70,Analytics Engineering - Team Lead (Fraud & AML),no,,lead_plus,user,,no,,lead_plus
+71,Junior Credit Management Analyst w/ French,no,,junior,user,,no,,junior
+72,MLOps Engineer,yes,mlops_ml_platform,unknown,user,,yes,mlops_ml_platform,unknown
+73,PhD Position in Machine Learning (m/f/d),yes,research_scientist,unknown,user,,ambiguous,,unknown
+74,"VP, AI Services",yes,data_ai_leadership,lead_plus,user,,yes,data_ai_leadership,lead_plus
+75,"Senior Data Analyst, GTM",yes,data_analyst,senior,user,,yes,data_analyst,senior
+76,"Software Engineer, AI Agents",yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+77,"Staff Engineer, Atlas Agent Engine",no,,lead_plus,user,Agent engine wording does not establish a core data/AI role.,ambiguous,,lead_plus
+78,Manager Clinical Data Management,no,,lead_plus,user,"Clinical data management is a clinical operations function, not a core data/AI role.",ambiguous,,lead_plus
+79,Binance Accelerator Program - Data Analyst,yes,data_analyst,unknown,user,,yes,data_analyst,unknown
+80,Data Engineer Databricks - Mexico,yes,data_engineer,unknown,user,,yes,data_engineer,unknown
+81,"Senior Engineering Manager, Core AI Automation (Platform)",yes,data_ai_leadership,lead_plus,user,,ambiguous,,lead_plus
+82,"Data Director (Indonesia, Malaysia)",yes,data_ai_leadership,lead_plus,user,,ambiguous,,lead_plus
+83,"Program Analyst, Legal Ops",no,,unknown,user,,no,,unknown
+84,"Applied Scientist - Research Engineer (Formal Methods), EMEA",yes,research_scientist,unknown,user,,ambiguous,,unknown
+85,"Technical Program Manager, AI Safety & Safeguards",no,,unknown,user,AI safety program management is not a role in the defined taxonomy.,ambiguous,,unknown
+86,"Software Engineer, Forward Deployed Agent Builder",yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+87,Product Finance Analyst,no,,unknown,user,,no,,unknown
+88,Procurement Analyst,no,,unknown,user,,no,,unknown
+89,Staff Software Engineer - AI & Intelligent Tooling,yes,ai_llm_engineer,lead_plus,user,,ambiguous,,lead_plus
+90,Senior Consultant AI Specialist (Financial Services) (w/m/d),no,,senior,user,"AI specialist consulting is a consulting role, not a core data/AI job family.",ambiguous,,senior
+91,"Hestus | Machine Learning Engineer (Python, ML) | Peninsula (Onsite) | Full-time | $150k–$200k + equity | YC-funded We're building AI-powere",yes,ml_engineer,unknown,user,,yes,ml_engineer,unknown
+92,"Software engineer, connectors & MCP",no,,unknown,user,,no,,unknown
+93,"Forward Deployed AI Architect (GenAI, AWS)",yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+94,Quant Developer in AI,yes,ml_engineer,unknown,user,Quant developer role explicitly focuses on AI; closest fit is ML engineering.,ambiguous,,unknown
+95,Sekretär/-in (m/w/d/x),no,,unknown,user,,no,,unknown
+96,CPS Account Program Manager,no,,unknown,user,,no,,unknown
+97,"Software Engineer, Production Engineering",no,,unknown,user,,no,,unknown
+98,Senior Forward Deployed Engineer (AI Agent) - UK,yes,ai_llm_engineer,senior,user,,ambiguous,,senior
+99,"Safeguards Enforcement Analyst, Access Controls & Identity",no,,unknown,user,,ambiguous,,unknown
+100,Software Engineer - Agentic Code Review (Gitar),no,,unknown,user,Agentic code-review software engineering is not sufficiently explicit as a data/AI role.,ambiguous,,unknown
+101,AI Engineer - Integration Architecture (all genders),yes,ai_llm_engineer,unknown,user,,yes,ai_llm_engineer,unknown
+102,Enhanced Due Diligence Investigations Analyst,no,,unknown,user,Due-diligence investigations is not a core data/AI role.,ambiguous,,unknown
+103,"Software Engineering Manager, AI Observability & Evals Platform",yes,mlops_ml_platform,lead_plus,user,,ambiguous,,lead_plus
+104,Head of Engineering - Financial Data Experience,yes,data_ai_leadership,lead_plus,user,,ambiguous,,lead_plus
+105,German-Speaking Telesales Agent,no,,unknown,user,,ambiguous,,unknown
+106,Senior Growth Product Manager AI Native,yes,data_ai_product_manager,senior,user,,yes,data_ai_product_manager,senior
+107,"Member of Technical Staff, Machine Learning Infrastructure",yes,mlops_ml_platform,lead_plus,user,,yes,mlops_ml_platform,lead_plus
+108,"Analyst, Finance Performance - Bulgaria",no,,unknown,user,,ambiguous,,unknown
+109,Digital Native Hunter Account Executive,no,,unknown,user,,no,,unknown
+110,Head of Forward Deployed Engineering - Operations,no,,lead_plus,user,Forward-deployed engineering leadership is not explicitly a data/AI function.,ambiguous,,lead_plus
+111,"Software Engineer, Agent - Healthcare",no,,unknown,user,Agent wording alone does not establish an AI/data engineering role.,ambiguous,,unknown
+112,Senior Consultant AI & Data Engineering Forensics (w/m/d),yes,data_engineer,senior,user,,yes,data_engineer,senior
+113,"Analytics Engineer, GTM",yes,bi_analytics_engineer,unknown,user,,yes,bi_analytics_engineer,unknown
+114,"Software Engineer, Agents Governance",no,,unknown,user,Agent governance software engineering is not clearly a core data/AI job family.,ambiguous,,unknown
+115,"Software Engineer, Model Routing & Inference",yes,mlops_ml_platform,unknown,user,,ambiguous,,unknown
+116,"Pre-Sales Program Lead, Forward Deployed Engineering",no,,lead_plus,user,,no,,lead_plus
+117,"Supplemental Sales Agent - Miami, FL",no,,unknown,user,,no,,unknown
+118,"Senior Financial Analyst, G&A",no,,senior,user,,no,,senior
+119,Senior Manager - Technical Solutions (Big Data / AI),no,,lead_plus,user,"Technical solutions management is not a core data/AI role, despite Big Data/AI keywords.",ambiguous,,lead_plus
+120,"Staff Machine Learning Engineer, Ads Foundational Representations",yes,ml_engineer,lead_plus,user,,yes,ml_engineer,lead_plus
+121,Junior Crypto Analyst & Trader,no,,junior,user,,ambiguous,,junior
+122,"Support Engineer, AI Infrastructure & Tooling",no,,unknown,user,"AI infrastructure support is a support role, not core platform engineering.",ambiguous,,unknown
+123,"Staff Machine Learning Engineer, Voice AI",yes,ml_engineer,lead_plus,user,,yes,ml_engineer,lead_plus
+124,"Engineering Manager, Agent Foundations: Agent Execution",no,,lead_plus,user,Agent foundations engineering manager lacks explicit AI/data specialization in the title.,ambiguous,,lead_plus
+125,Risk & Monitoring Analyst IV,no,,unknown,user,,no,,unknown
+126,Senior Marketing Analyst (m/f/d),no,,senior,user,,no,,senior
+127,"Senior Analyst, Investment Research",no,,senior,user,,ambiguous,,senior
+128,"Applied AI Engineer, Codex | Tokyo",yes,ai_llm_engineer,unknown,user,,yes,ai_llm_engineer,unknown
+129,Junior Early lifecycle Specialist - French,no,,junior,user,,no,,junior
+130,Data Analytics Manager,yes,data_ai_leadership,lead_plus,user,,ambiguous,,lead_plus
+131,"Software Engineer, ML Research",yes,research_scientist,unknown,user,,yes,research_scientist,unknown
+132,Data Analyst at Juwon Electric,yes,data_analyst,unknown,user,,yes,data_analyst,unknown
+133,"Senior Director, Analytics Engineering, Data Analytics & AI",yes,data_ai_leadership,lead_plus,user,,yes,data_ai_leadership,lead_plus
+134,AI First Data Engineer,yes,data_engineer,unknown,user,,yes,data_engineer,unknown
+135,"Deployment Strategist, Internship",no,,intern,user,,no,,intern
+136,"Senior Finance Business Analyst (Safeguarding, Treasury & Accounting)",no,,senior,user,,no,,senior
+137,Sr Business Intelligence Engineer,yes,bi_analytics_engineer,senior,user,,yes,bi_analytics_engineer,senior
+138,Senior Analytics Engineer - Acquisition,yes,bi_analytics_engineer,senior,user,,yes,bi_analytics_engineer,senior
+139,Customer Support Analyst (Temporal +1 año),no,,unknown,user,,no,,unknown
+140,Lead Applied AI Engineer,yes,ai_llm_engineer,lead_plus,user,,yes,ai_llm_engineer,lead_plus
+141,Trust and Safety Associate,no,,unknown,user,,no,,unknown
+142,"Sr. Engagement Manager, Forward Deployed Engineering - Public Sector",no,,lead_plus,user,Engagement management is not a core data/AI job family.,ambiguous,,lead_plus
+143,Sales Development Representative (Africa),no,,unknown,user,,no,,unknown
+144,Technical Business Analyst,no,,unknown,user,,ambiguous,,unknown
+145,"Manager, Delivery Solutions Architects - Toronto, ON",no,,lead_plus,user,,no,,lead_plus
+146,"Data Scientist, B2B Generalist",yes,data_scientist,unknown,user,,yes,data_scientist,unknown
+147,"Solutions Consultant Manager, Enterprise (Sales Leadership)",no,,lead_plus,user,,no,,lead_plus
+148,"Technical Product Marketing Lead, AI Data Cloud",no,,lead_plus,user,,no,,lead_plus
+149,Senior Risk & AI Business Analyst,no,,senior,user,,no,,senior
+150,"Finance Systems Engineer, Tax",no,,unknown,user,,no,,unknown
+151,Binance Accelerator Program -AI Agent Observability  Engineer,yes,mlops_ml_platform,unknown,user,,ambiguous,,unknown
+152,AI Marketing Technologist Lead,no,,lead_plus,user,,no,,lead_plus
+153,Oracle Fusion ERP Trainer (f/m/d) | Freelance | fully remote,no,,unknown,user,,no,,unknown
+154,AI Data Analyst,yes,data_analyst,unknown,user,,yes,data_analyst,unknown
+155,Senior Manager Data & Analytics (Energiewirtschaft / SAP Finance) (all genders),yes,data_ai_leadership,lead_plus,user,,ambiguous,,lead_plus
+156,"Director, Demand Generation Marketing & Analytics",no,,lead_plus,user,,no,,lead_plus
+157,"Senior Solutions Engineer (Technical, Presales, Data & AI, DNB)",no,,senior,user,,no,,senior
+158,Growth Analyst,no,,unknown,user,"Growth analysis is generally a marketing/growth function, excluded from the core taxonomy.",ambiguous,,unknown
+159,"Technical Account Manager, AI User Segment",no,,lead_plus,user,,no,,lead_plus
+160,Business Intelligence Analyst 2,yes,data_analyst,unknown,user,,yes,bi_analytics_engineer,unknown
+161,"Senior Analytics Engineer, Product",yes,bi_analytics_engineer,senior,user,,yes,bi_analytics_engineer,senior
+162,ML Ops Engineer:in / Agent Ops Engineer:in,yes,mlops_ml_platform,unknown,user,,yes,mlops_ml_platform,unknown
+163,"Analyst, Proactive Investigations, FIR, UK (6 month contract)",no,,unknown,user,,ambiguous,,unknown
+164,"Life Insurance Agent - Detroit, MI",no,,unknown,user,,ambiguous,,unknown
+165,Data Entry Operator (HMIS Officer) at INTERSOS Nigeria,no,,unknown,user,,no,,unknown
+166,"Data Center Energy Lead, EMEA",no,,lead_plus,user,Data center energy operations is not a data/AI role.,ambiguous,,lead_plus
+167,Processing cost Analyst,no,,unknown,user,,ambiguous,,unknown
+168,"Software Engineer, Agent Runtime",yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+169,Sales Revenue Analyst - NYC,no,,unknown,user,,no,,unknown
+170,Retention Data Analyst | Junior-Mid,yes,data_analyst,mid,user,,yes,data_analyst,mid
+171,Staff Software Engineer - AI Research Infrastructure,yes,mlops_ml_platform,lead_plus,user,,yes,research_scientist,lead_plus
+172,Head of Finance AI Transformation,no,,lead_plus,user,,yes,data_ai_leadership,lead_plus
+173,"Director, Data & Distribution Partnerships",no,,lead_plus,user,,no,,lead_plus
+174,Senior Software/AI Engineer,yes,ai_llm_engineer,senior,user,,yes,ai_llm_engineer,senior
+175,"Senior Program Manager, Data Operations",no,,senior,user,Data operations program management is not one of the defined core data/AI roles.,ambiguous,,senior
+176,Senior Application Engineer,no,,senior,user,,no,,senior
+177,"Enterprise Hunter Account Executive, Benelux",no,,unknown,user,,no,,unknown
+178,Sr Agent Architect (Italy),no,,senior,user,,ambiguous,,senior
+179,Director Applied AI for Marketing and Commerce,no,,lead_plus,user,,no,,lead_plus
+180,Systems Research Engineer Intern - GPU Programming (Winter 2027),no,,intern,user,,ambiguous,,intern
+181,"Technical Lead / Senior Software Engineer  GenAI, LLM & Agentic Systems (m/w/d)| deutschlandweit",yes,ai_llm_engineer,lead_plus,user,,yes,ai_llm_engineer,lead_plus
+182,Technical Product Lead AI Finance App,yes,data_ai_product_manager,lead_plus,user,,yes,data_ai_product_manager,lead_plus
+183,"Staff Product Manager, AI",yes,data_ai_product_manager,lead_plus,user,,yes,data_ai_product_manager,lead_plus
+184,Corporate Service Centre Agent - French Speaking,no,,unknown,user,,ambiguous,,unknown
+185,Engagement Associate - Chicago,no,,unknown,user,,no,,unknown
+186,"Community Engineer, Toqan (Prosus AI Platform)",no,,unknown,user,,ambiguous,,unknown
+187,Backend Engineer - Data Platform,yes,data_engineer,unknown,user,,ambiguous,,unknown
+188,"Research Scientist, Life Sciences",no,,unknown,user,Life-sciences research is not explicitly a data/AI role from this title.,yes,research_scientist,unknown
+189,Lowbee Technologies Limited Job Recruitment (3 Positions),no,,unknown,user,,no,,unknown
+190,"Staff Platform Software Engineer, AI Enablement",yes,mlops_ml_platform,lead_plus,user,,ambiguous,,lead_plus
+191,Senior Analytics Engineer (Multiple Domains),yes,bi_analytics_engineer,senior,user,,yes,bi_analytics_engineer,senior
+192,"Research Engineer, Pretraining Scaling - London",yes,research_scientist,unknown,user,Pretraining scaling research is directly relevant to AI research.,ambiguous,,unknown
+193,Don't see a role that fits?,no,,unknown,user,,no,,unknown
+194,"Customer Success Lead, US",no,,lead_plus,user,,no,,lead_plus
+195,"Operating Systems Engineer, On-Device Inference | Consumer Devices",yes,ml_engineer,unknown,user,On-device inference is directly relevant to ML systems engineering.,ambiguous,,unknown
+196,"Team lead, Deal Desk (Enterprise)",no,,lead_plus,user,,no,,lead_plus
+197,"Senior Customer Engineer, Enterprise AI  - Bay Area",no,,senior,user,Customer engineering is a customer-facing solutions role.,ambiguous,,senior
+198,Financial Crime Analyst,no,,unknown,user,,no,,unknown
+199,"Technical Program Manager, Knowledge Systems",no,,unknown,user,,no,,unknown
+200,"Associate General Counsel, Privacy",no,,unknown,user,,no,,unknown
+201,"Senior Data Scientist, Product",yes,data_scientist,senior,user,,yes,data_scientist,senior
+202,Junior Data Analyst- Finance and Commercial,yes,data_analyst,junior,user,,yes,data_analyst,junior
+203,Strategic Account Executive - AI Natives - West,no,,unknown,user,,no,,unknown
+204,"SENIOR CONSULTANT DATA PLATFORMS & AI (M/W/D), Hannover",no,,senior,user,Consulting title; data platforms/AI keywords alone do not make it a core role.,ambiguous,,senior
+205,"Member of Technical Staff (Machine Learning Engineer, Search)",yes,ml_engineer,lead_plus,user,,yes,ml_engineer,lead_plus
+206,"Mechanical Engineer, PCBA Test Infrastructure, Robotics",no,,unknown,user,,no,,unknown
+207,Sr. Forward Deployed Engineer (FDE) - Public Sector,no,,senior,user,Forward-deployed engineering without an explicit data/AI specialization.,ambiguous,,senior
+208,Senior Strategy and Data Analyst,yes,data_analyst,senior,user,,yes,data_analyst,senior
+209,"Staff Software Engineer, AI Libraries",yes,ai_llm_engineer,lead_plus,user,,ambiguous,,lead_plus
+210,InDomo | AI & Marketing Transformation Internship,no,,intern,user,,no,,intern
+211,"AI Solutions Manager, East",no,,lead_plus,user,"AI solutions management is a solutions role, not a defined core job family.",ambiguous,,lead_plus
+212,"Senior Manager, Marketing Revenue & Analytics",no,,lead_plus,user,,no,,lead_plus
+213,"Senior Engineering Manager, Product",no,,lead_plus,user,,no,,lead_plus
+214,"PhD Intern, AI Applied Scientist (2027)",yes,research_scientist,intern,user,,ambiguous,,intern
+215,"Product Builder, AI Insights",no,,unknown,user,Product builder is too broad to map to the defined data/AI product manager role.,ambiguous,,unknown
+216,AI Backend Engineer dmGPT (w/m/d),yes,ai_llm_engineer,unknown,user,,yes,ai_llm_engineer,unknown
+217,"Senior Product Designer, Observe by Snowflake",no,,senior,user,,no,,senior
+218,Senior Risk & Business Operations Analyst at CIML Outsourcing,no,,senior,user,,no,,senior
+219,"Manager I, Applied Science - Frontier Agentic Models",yes,research_scientist,lead_plus,user,,ambiguous,,lead_plus
+220,"Data Centre Sales & Business Development Manager, UK (Home Address, GB)",no,,lead_plus,user,,no,,lead_plus
+221,Enterprise AI adoption lead (West),no,,lead_plus,user,"AI adoption leadership is enablement/change management, not core data/AI leadership.",ambiguous,,lead_plus
+222,Deal Desk Analyst - US West,no,,unknown,user,,ambiguous,,unknown
+223,"Senior Machine Learning Product Engineer, Communications, Growth Alliance",yes,ml_engineer,senior,user,,yes,ml_engineer,senior
+224,Software Engineer - Model Performance Systems,yes,mlops_ml_platform,unknown,user,Model performance systems are closest to ML platform/infrastructure engineering.,ambiguous,,unknown
+225,"Associate Research Scientist, Real World Evidence",no,,unknown,user,Real-world-evidence research is not explicitly a data/AI role from this title.,yes,research_scientist,unknown
+226,Enterprise AI adoption lead (East),no,,lead_plus,user,"AI adoption leadership is enablement/change management, not core data/AI leadership.",ambiguous,,lead_plus
+227,(Senior) ML Platform Engineer (m/f/d),yes,mlops_ml_platform,senior,user,,yes,mlops_ml_platform,senior
+228,Senior Staff Frontier Agents Engineer,yes,ai_llm_engineer,lead_plus,user,,ambiguous,,lead_plus
+229,KYCB Analyst - Dutch Market,no,,unknown,user,"KYC/CB analyst is a compliance function, not a data/AI role.",ambiguous,,unknown
+230,"Sr. Manager, AI Forward Deployed Engineering (AI FDE)",no,,lead_plus,user,"Forward-deployed engineering management is delivery/implementation, not a core data/AI role.",ambiguous,,lead_plus
+231,"Product Manager, Agent Development - Financial Services",yes,data_ai_product_manager,unknown,user,,yes,data_ai_product_manager,unknown
+232,AI SOC Solutions Architect - Professional Services,no,,unknown,user,"AI SOC solutions architecture is a security solutions role, not one of the defined core job families.",ambiguous,,unknown
+233,Datenanalyst/Machine Learning Engineer m/w/d,yes,ml_engineer,unknown,user,,yes,ml_engineer,unknown
+234,Senior Enterprise Solutions Manager - Data Labs,no,,lead_plus,user,Enterprise solutions management is customer-facing solutions work.,ambiguous,,lead_plus
+235,Senior Analytics Engineer,yes,bi_analytics_engineer,senior,user,,yes,bi_analytics_engineer,senior
+236,Data Engineer Working Student (m/w/d),yes,data_engineer,intern,user,,yes,data_engineer,intern
+237,Senior Project Engineer – Electrical (Data Centre Retrofit),no,,senior,user,Electrical project engineering for a data center is not data/AI work.,ambiguous,,senior
+238,"Credit Risk Analyst, North American Underwriter",no,,unknown,user,,no,,unknown
+239,Sr. Business Systems Analyst,no,,senior,user,Business systems analysis is not clearly data analysis or AI engineering.,ambiguous,,senior
+240,AI-Native Video Producer,no,,unknown,user,"AI-native video production is content production, not a core data/AI role.",ambiguous,,unknown
+241,Senior Integration Analyst,no,,senior,user,,ambiguous,,senior
+242,Customer Service Representative,no,,unknown,user,,no,,unknown
+243,Data Scientist - Computer Vision,yes,data_scientist,unknown,user,,yes,data_scientist,unknown
+244,Operations Planning & Analytics Lead (All genders),yes,data_analyst,lead_plus,user,Operations planning and analytics is closest to data analysis.,ambiguous,,lead_plus
+245,"Senior Product Manager, Okta for AI Agents",yes,data_ai_product_manager,senior,user,,yes,data_ai_product_manager,senior
+246,Senior Full Stack Developer - AI Team,yes,ai_llm_engineer,senior,user,,ambiguous,,senior
+247,Associate Third-Party Risk Management (TPRM) Risk Analyst,no,,unknown,user,,no,,unknown
+248,Senior Staff Machine Learning Platform Engineer,yes,mlops_ml_platform,lead_plus,user,,yes,mlops_ml_platform,lead_plus
+249,"Software Engineer (ML Infrastructure), London",yes,mlops_ml_platform,unknown,user,,yes,mlops_ml_platform,unknown
+250,Sales Manager - AI Native,no,,lead_plus,user,,no,,lead_plus
+251,Principal Data Engineer (m/w/d) - GIS / Geospatial,yes,data_engineer,lead_plus,user,,yes,data_engineer,lead_plus
+252,Senior GTM Systems AI and Automation Engineer,no,,senior,user,"GTM systems/automation is a revenue operations function, not a core data/AI role.",ambiguous,,senior
+253,RISC-V AI / HPC & Agentic Software Engineer,yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+254,"Principal software developer/Tech Lead, Agent Framework - Observability",yes,ai_llm_engineer,lead_plus,user,,ambiguous,,lead_plus
+255,Business Analytics & Strategic Partnerships (Tokenisation) Manager,no,,lead_plus,user,,no,,lead_plus
+256,"Staff / Senior Machine Learning Engineer, Reinforcement Learning",yes,ml_engineer,lead_plus,user,,yes,ml_engineer,lead_plus
+257,"Staff Data Engineer, Market Data",yes,data_engineer,lead_plus,user,,yes,data_engineer,lead_plus
+258,"Manufacturing Quality Engineer, Data Center Power & Cooling",no,,unknown,user,Manufacturing quality engineering at a data center is not a data/AI role.,ambiguous,,unknown
+259,"Senior Software Engineer, Backend - Data Streaming",yes,data_engineer,senior,user,Backend data-streaming engineering is closest to data engineering.,ambiguous,,senior
+260,"Strategic Accounts Sales Leader, AI GTM",no,,unknown,user,,no,,unknown
+261,Payroll Analyst Fleet,no,,unknown,user,,no,,unknown
+262,Applied AI Engineer - APAC,yes,ai_llm_engineer,unknown,user,,yes,ai_llm_engineer,unknown
+263,Procurement Systems Analyst,no,,unknown,user,,no,,unknown
+264,Data Center Facilities Operations Technician (all genders),no,,unknown,user,Data center facilities operations is not data/AI work.,ambiguous,,unknown
+265,"Manager, Analytics, Fraud, UK",yes,data_ai_leadership,lead_plus,user,Manager of analytics is a data/analytics leadership role.,no,,lead_plus
+266,Clinical AI Researcher,yes,research_scientist,unknown,user,,yes,research_scientist,unknown
+267,Presales Consultant Data Center AI Infrastructures w/m/d | bundesweit,no,,unknown,user,,no,,unknown
+268,Junior Inhouse Consultant / Projektingenieur AI (m/w/d),no,,junior,user,AI consulting/project engineering is not a core data/AI role.,ambiguous,,junior
+269,Forward Deployed Software Engineer - US Government,no,,unknown,user,Forward-deployed software engineering without explicit data/AI scope.,ambiguous,,unknown
+270,"Senior Software Engineer, Data Engineering Platform",yes,data_engineer,senior,user,,yes,data_engineer,senior
+271,Uni Medical Health Care Limited Job Recruitment (3 Positions),no,,unknown,user,,no,,unknown
+272,Customer Support Agent- DE,no,,unknown,user,,no,,unknown
+273,Rust-Softwareentwickler (m/w/d) für AI Coding,yes,ai_llm_engineer,unknown,user,,ambiguous,,unknown
+274,Compliance Analyst,no,,unknown,user,,no,,unknown
+275,"Sr. Partner Marketing Manager, AWS & AI Partners",no,,lead_plus,user,,no,,lead_plus
+276,Product Manager - Data,yes,data_ai_product_manager,unknown,user,,yes,data_ai_product_manager,unknown
+277,Senior Software Engineer - Streaming AI (Remote - Ontario / British Columbia),yes,ai_llm_engineer,senior,user,,ambiguous,,senior
+278,"GTM Data Specialist, Consumption & Revenue Operations",no,,unknown,user,"GTM data/revenue operations is a sales operations function, excluded from the core taxonomy.",ambiguous,,unknown
+279,Working Student - Business Analyst Tech,no,,intern,user,,ambiguous,,intern
+280,"Lead/Senior Software Engineer, Full-Stack – AI Studio",yes,ai_llm_engineer,lead_plus,user,,ambiguous,,lead_plus
+281,"Staff+ Software Engineer, Account Abuse (Machine Learning)",yes,ml_engineer,lead_plus,user,,ambiguous,,lead_plus
+282,"Staff Software Engineer, AI Agents (Python)",yes,ai_llm_engineer,lead_plus,user,,ambiguous,,lead_plus
+283,"Senior Finance Analyst, Corporate",no,,senior,user,,no,,senior
+284,"Director, Product Management - Data Transformation (Frontier Engineering)",yes,data_ai_product_manager,lead_plus,user,,ambiguous,,lead_plus
+285,"Manager, Technical Solutions Spark",no,,lead_plus,user,,ambiguous,,lead_plus
+286,Rental Agent (m/f/d),no,,unknown,user,,ambiguous,,unknown
+287,Field Credit Officer at a Reputable Financial Organization - TeamAce Limited (6 Openings),no,,unknown,user,,no,,unknown
+288,Complaints Analyst II,no,,unknown,user,,ambiguous,,unknown
+289,"Staff Product Analyst (Workday Payroll, Absence & Time Tracking)",no,,lead_plus,user,,no,,lead_plus
+290,Binance Accelerator Program - Product Manager AI Agent & Harness,yes,data_ai_product_manager,unknown,user,,yes,data_ai_product_manager,unknown
+291,"Senior Compliance Analyst, Snowgov Compliance",no,,senior,user,,no,,senior
+292,AI Deployment Manager (Builder) - Tokyo,yes,mlops_ml_platform,lead_plus,user,AI deployment/building is closest to ML platform engineering.,ambiguous,,lead_plus
+293,Python Analytics Engineer,yes,bi_analytics_engineer,unknown,user,,yes,bi_analytics_engineer,unknown
+294,Corporate Controller,no,,unknown,user,,no,,unknown
+295,"Senior Manager, Data Science and Machine Learning",yes,data_scientist,lead_plus,user,,yes,data_scientist,lead_plus
+296,"Data Science Manager, Risk",yes,data_scientist,lead_plus,user,,yes,data_scientist,lead_plus
+297,"Senior Software Engineer, Data Transformation",no,,senior,user,Data transformation wording alone does not establish a core data/AI engineering role.,ambiguous,,senior
+298,"Senior Product Marketing Manager, Agentic Identity Security (Apono)",no,,lead_plus,user,,no,,lead_plus
+299,"Software Engineer New Grad, Machine Learning Platform - Quora",yes,mlops_ml_platform,junior,user,,yes,mlops_ml_platform,junior
+300,Accountant (Contract),no,,unknown,user,,no,,unknown

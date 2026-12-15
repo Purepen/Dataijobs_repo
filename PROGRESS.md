@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 3: 3.1–3.4 passed; **3.5 waiting on the user's review** of `backend/data/golden_titles.csv` (guide: `backend/data/GOLDEN_REVIEW.md`). Day 4 (4.3) cannot start until it is reviewed; 4.1–4.2 can.
+Day 3 complete (all 5 stages). Next: **4.1 API client** (first paid Claude API calls).
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -151,10 +151,22 @@ em/i/h2–h4/a/blockquote, `href` only, http/https/mailto, `rel="nofollow noopen
 dropped with content. Snippet ≤ 300 chars, word boundary, "…". Tested on every captured fixture description across
 8 ATS (≥ 25 descriptions) + hostile HTML → 251 passed.
 
-**3.5 Golden set — NOT DONE: waiting on the user.** `scripts/build_golden_set.py` (seed 20261215, test titles excluded):
+**3.5 Golden set — passed after user review (see addendum).** `scripts/build_golden_set.py` (seed 20261215, test titles excluded):
 300 rows = 80 rules-yes (8 per role), 120 ambiguous (**is_data_ai/role left empty on purpose** — these are the LLM's
 cases; pre-filling them would make 4.3 circular), 60 rules-no with data/AI words, 40 rules-no plain.
 Deviation from PLAN wording ("200 matching data/AI words, 100 not"): 260 rows carry data/AI words; decided because the
 precision traps are the informative "no" rows.
 `tests/test_golden.py` → shape passes; label checks and rules-only report **skip** ("300 of 300 rows lack reviewed_by=user").
 Suite: 254 passed, 2 skipped.
+
+**3.5 addendum — user review received 2026-12-15.** The user saved it as `backend/data/golden_titles_reviewed.csv`
+(original `golden_titles.csv` deleted by the user); `tests/test_golden.py` now points at that name.
+Checked, not assumed: UTF-8 with BOM, comma-delimited, 300 rows, same ids; `title` and `rules_*` columns byte-equal to the
+generated file (`git show HEAD:` comparison); reviewed_by = user on 300/300; 120/120 ambiguous rows filled; all role and
+seniority values valid keys. Labels: yes 123, no 177. User changed 6 of 180 pre-filled rows (e.g. "Research Scientist,
+Life Sciences" yes→no; "Manager, Analytics, Fraud, UK" no→yes/data_ai_leadership) and 2 seniority values; 60 rows have notes.
+`pytest tests/test_golden.py -s` → 3 passed; **rules-only on the 180 decided rows: is_data_ai precision 96.2 %, role
+accuracy 97.4 %, seniority accuracy 99.3 %**; 120 ambiguous rows left for the LLM.
+Open question to the user: whether an AI tool drafted the labels/notes (the notes are uniform in style). If it was
+Claude, 4.3 would measure Claude against Claude; recorded so 4.3's result is read accordingly.
+Not done on purpose: rules were not re-tuned against the golden labels (that would overfit the measure; GUARDRAILS 1.4).

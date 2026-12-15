@@ -11,7 +11,7 @@ import pytest
 from dataijob import config, taxonomy
 from dataijob.classify_rules import AMBIGUOUS, YES, classify
 
-GOLDEN = config.DATA / "golden_titles.csv"
+GOLDEN = config.DATA / "golden_titles_reviewed.csv"   # the user saved the reviewed file under this name (2026-12-15)
 
 
 def load():
