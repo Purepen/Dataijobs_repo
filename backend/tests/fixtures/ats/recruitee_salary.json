@@ -1,0 +1,986 @@
+{
+ "_capture": {
+  "url": "https://ubimet.recruitee.com/api/offers/",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 9
+ },
+ "body": {
+  "offers": [
+   {
+    "position": 55,
+    "options_photo": "off",
+    "hybrid": true,
+    "employment_type_code": "fulltime_permanent",
+    "state_name": "Wien",
+    "min_hours": 40,
+    "sharing_title": "Projektmanager - Meteorologie (m/w/d)",
+    "max_hours": null,
+    "locations_question_type": "multiple_choice",
+    "country_code": "AT",
+    "translations": {
+     "de": {
+      "description": "<p><strong>Standort: Wien |&nbsp;Vollzeit |&nbsp;ab sofort |&nbsp;Internationales Umfeld</strong> </p><p>Sie möchten wissenschaftliche Expertise mit strategischen Aufgaben verbinden und als enge:r Partner:in des Head of Meteorology die Weiterentwicklung unseres meteorologischen Bereichs aktiv mitgestalten? Bei UBIMET übernehmen Sie eine zentrale Rolle an der Schnittstelle von Meteorologie, Datenanalyse, Modellentwicklung und Kundenkommunikation. Sie hinterfragen bestehende Ansätze, erkennen Optimierungspotenziale und bringen eigene Ideen ein. Gleichzeitig übernehmen Sie ausgewählte strategische und operative Themen und haben perspektivisch die Möglichkeit, eine Führungsrolle zu übernehmen.</p><p style=\"min-height: 1.7em;\"></p><p>Als führender Anbieter meteorologischer Lösungen stellt UBIMET Unternehmen und Organisationen weltweit präzise Wetter- und Klimainformationen sowie innovative digitale Lösungen zur Verfügung. Internationale Expert:innen aus Meteorologie, Physik und IT entwickeln individuelle Lösungen für Privat- und Industriekund:innen. Dabei verbinden wir wissenschaftliche Expertise mit moderner Technologie, Data Science und Softwareentwicklung, um unseren Kund:innen fundierte Entscheidungen in einem zunehmend dynamischen Umfeld zu ermöglichen und einen Beitrag zum Umgang mit den Herausforderungen des Klimawandels zu leisten.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Das erwartet Sie — Ihre Aufgaben und Verantwortungsbereiche</strong></p><p><strong>Wissenschaft &amp; Analyse</strong></p><ul><li><p>Meteorologische Informationen, Forschungsergebnisse und Daten aus unterschiedlichen Quellen analysieren, interpretieren und zusammenführen</p></li><li><p>Interne Modellergebnisse kritisch hinterfragen und Optimierungspotenziale in Modellierungs- und Datenverarbeitungsprozessen erkennen</p></li><li><p>Eigene Ideen zur Weiterentwicklung der wissenschaftlichen Qualität, Effizienz und Robustheit unserer Workflows einbringen</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>Präsentation &amp; Kommunikation</strong></p><ul><li><p>Forschungsergebnisse und meteorologische Daten für interne Stakeholder und Kund:innen verständlich aufbereiten und visualisieren</p></li><li><p>Sales und Key Account Management bei Kundenterminen als wissenschaftliche:r Expert:in unterstützen</p></li><li><p>Als Schnittstelle zwischen R&amp;D, Engineering und Meteorologie für eine klare und fachlich korrekte Kommunikation sorgen</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>Strategische &amp; organisatorische Aufgaben</strong></p><ul><li><p>Enge Zusammenarbeit mit dem Head of Meteorology bei der strategischen Ausrichtung und Weiterentwicklung des Fachbereichs</p></li><li><p>Übernahme ausgewählter strategischer und operativer Themen sowie Unterstützung bei der Vorbereitung von Entscheidungen</p></li><li><p>Projekte und bereichsübergreifende Themen koordinieren, Prioritäten im Blick behalten und einen reibungslosen Informationsfluss sicherstellen</p></li></ul>",
+      "title": "Projektmanager - Meteorologie (m/w/d)",
+      "highlight": null,
+      "requirements": "<p><strong>Das bringen Sie mit — Ihr Profil</strong></p><ul><li><p>Abgeschlossenes Studium in Meteorologie, Atmosphärenwissenschaften, Physik, Scientific Computing oder einem vergleichbaren naturwissenschaftlichen oder technischen Bereich</p></li><li><p>3 - 5 Jahre Berufserfahrung in einem Industrieunternehmen oder einem angewandten Forschungsumfeld</p></li><li><p>Erfahrung in der Analyse und Interpretation komplexer meteorologischer Modelle und Daten</p></li><li><p>Ausgeprägtes wissenschaftliches Verständnis sowie Freude daran, bestehende Ansätze zu hinterfragen und neue Lösungen zu entwickeln</p></li><li><p>Fähigkeit, komplexe wissenschaftliche und technische Inhalte klar und verständlich für unterschiedliche Zielgruppen aufzubereiten</p></li><li><p>Souveränes Auftreten und sehr gute Präsentationsfähigkeiten, auch im direkten Kundenkontakt</p></li><li><p>Hohe Eigeninitiative, Verantwortungsbewusstsein, Organisationsstärke und eine strukturierte, pragmatische Arbeitsweise mit Freude an der bereichsübergreifenden Zusammenarbeit</p></li><li><p>Sehr gute Deutsch- und Englischkenntnisse</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p class=\"isSelectedEnd\"><strong>Das bieten wir Ihnen — Ein Umfeld mit Gestaltungsspielraum</strong></p><ul><li><p><strong>Strategische Rolle mit Verantwortung:</strong> Arbeiten Sie direkt mit unserem Head of Meteorology zusammen, übernehmen Sie strategische und operative Verantwortung und gestalten Sie die Weiterentwicklung unseres meteorologischen Bereichs aktiv mit. Perspektivisch haben Sie die Möglichkeit, eine Führungsrolle im Team zu übernehmen.</p></li><li><p><strong>Wissenschaftlich anspruchsvolle Aufgaben:</strong> Arbeiten Sie an komplexen meteorologischen Fragestellungen, hinterfragen Sie bestehende Ansätze und entwickeln Sie gemeinsam mit unseren Expertenteams Modelle, Datenprozesse und Workflows kontinuierlich weiter.</p></li><li><p><strong>Schnittstelle zwischen Wissenschaft und Business:</strong> Bringen Sie Ihre wissenschaftliche Expertise in die Zusammenarbeit mit Meteorologie, Model Development, Data Science, Engineering und Sales ein und unterstützen Sie dabei, komplexe Inhalte für unterschiedliche Zielgruppen verständlich aufzubereiten.</p></li><li><p><strong>Flexibles Arbeiten:</strong> Ein hybrides Arbeitsmodell mit klarem Fokus auf Zusammenarbeit — mindestens 60 % Ihrer Arbeitszeit verbringen Sie gemeinsam mit dem Team in unserem Wiener Office.</p></li><li><p><strong>Modernes Arbeitsumfeld:</strong> Arbeiten Sie in unserem modernen Büro in Wien mit Blick auf die Neue Donau – ein inspirierendes Umfeld für Austausch und Innovation.</p></li><li><p><strong>Attraktive Benefits:</strong> Jahreskarte der Wiener Linien, Gesundheitsangebote sowie regelmäßige Team- und Sportevents.</p></li></ul><p style=\"text-align:start;min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>Interessiert? Dann freuen wir uns auf Ihre Bewerbung</strong></p><p class=\"isSelectedEnd\">Sie möchten wissenschaftliche Expertise mit strategischer Verantwortung verbinden und gemeinsam mit unseren Expert die Zukunft der Meteorologie gestalten? Dann freuen wir uns auf Ihre Bewerbung.</p><p>Für Rückfragen steht Ihnen unsere Talent Acquisiton Mangerin Jasmin Bösel (<a rel=\"noopener\" target=\"_blank\" href=\"mailto:hr@ubimet.com\">hr@ubimet.com</a>) jederzeit gerne zur Verfügung.</p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>Gehalt</strong></p><p style=\"text-align:start;\"><em>Aus rechtlichen Gründen sind wir verpflichtet, das kollektivvertragliche Mindestgehalt von € 3.586,73 brutto pro Monat anzugeben.<br>Je nach Qualifikation und Erfahrung besteht selbstverständlich die Bereitschaft zu einer deutlichen Überzahlung.</em></p>",
+      "sharing_image": null,
+      "sharing_title": "Projektmanager - Meteorologie (m/w/d)",
+      "sharing_description": "Standort: Wien | Vollzeit | ab sofort | Internationales Umfeld Sie möchten wissenschaftliche Expertise mit strategischen Aufgaben verbinden und als enge:r Partner:in des Head of Meteorology die Weiter",
+      "locations_question": "Was ist dein bevorzugter Arbeitsort?"
+     }
+    },
+    "published_at": "2026-12-15 06:16:43 UTC",
+    "postal_code": "1220",
+    "careers_apply_url": "https://jobs.ubimet.com/o/projektmanager-meteorologie-mwd-1/c/new",
+    "category_code": "science",
+    "title": "Projektmanager - Meteorologie (m/w/d)",
+    "department": "R&D Modellentwicklung",
+    "dynamic_fields": [],
+    "careers_url": "https://jobs.ubimet.com/o/projektmanager-meteorologie-mwd-1",
+    "open_questions": [
+     {
+      "id": 4333664,
+      "position": 1,
+      "options": {},
+      "required": true,
+      "body": "Wie sind Sie auf unsere Stelle aufmerksam geworden?",
+      "kind": "single_choice",
+      "translations": {
+       "de": {
+        "body": "Wie sind Sie auf unsere Stelle aufmerksam geworden?"
+       }
+      },
+      "open_question_options": [
+       {
+        "id": 6668452,
+        "position": 0,
+        "body": "LinkedIn",
+        "translations": {
+         "de": {
+          "body": "LinkedIn"
+         }
+        }
+       },
+       {
+        "id": 6668453,
+        "position": 1,
+        "body": "karriere.at",
+        "translations": {
+         "de": {
+          "body": "karriere.at"
+         }
+        }
+       },
+       {
+        "id": 6668454,
+        "position": 2,
+        "body": "UBIMET Karriere-Website",
+        "translations": {
+         "de": {
+          "body": "UBIMET Karriere-Website"
+         }
+        }
+       },
+       {
+        "id": 6668455,
+        "position": 3,
+        "body": "Google",
+        "translations": {
+         "de": {
+          "body": "Google"
+         }
+        }
+       },
+       {
+        "id": 6668456,
+        "position": 4,
+        "body": "Empfehlung durch Mitarbeiter:in",
+        "translations": {
+         "de": {
+          "body": "Empfehlung durch Mitarbeiter:in"
+         }
+        }
+       },
+       {
+        "id": 6668457,
+        "position": 5,
+        "body": "Sonstiges",
+        "translations": {
+         "de": {
+          "body": "Sonstiges"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": 4346652,
+      "position": 2,
+      "options": {},
+      "required": false,
+      "body": "Mitarbeiter:innen-Empfehlung (falls zutreffend):\nName der empfehlenden Person",
+      "kind": "string",
+      "translations": {
+       "de": {
+        "body": "Mitarbeiter:innen-Empfehlung (falls zutreffend):\nName der empfehlenden Person"
+       }
+      },
+      "open_question_options": []
+     }
+    ],
+    "options_cover_letter": "optional",
+    "company_name": "UBIMET GmbH",
+    "locations_question_required": true,
+    "requirements": "<p><strong>Das bringen Sie mit — Ihr Profil</strong></p><ul><li><p>Abgeschlossenes Studium in Meteorologie, Atmosphärenwissenschaften, Physik, Scientific Computing oder einem vergleichbaren naturwissenschaftlichen oder technischen Bereich</p></li><li><p>3 - 5 Jahre Berufserfahrung in einem Industrieunternehmen oder einem angewandten Forschungsumfeld</p></li><li><p>Erfahrung in der Analyse und Interpretation komplexer meteorologischer Modelle und Daten</p></li><li><p>Ausgeprägtes wissenschaftliches Verständnis sowie Freude daran, bestehende Ansätze zu hinterfragen und neue Lösungen zu entwickeln</p></li><li><p>Fähigkeit, komplexe wissenschaftliche und technische Inhalte klar und verständlich für unterschiedliche Zielgruppen aufzubereiten</p></li><li><p>Souveränes Auftreten und sehr gute Präsentationsfähigkeiten, auch im direkten Kundenkontakt</p></li><li><p>Hohe Eigeninitiative, Verantwortungsbewusstsein, Organisationsstärke und eine strukturierte, pragmatische Arbeitsweise mit Freude an der bereichsübergreifenden Zusammenarbeit</p></li><li><p>Sehr gute Deutsch- und Englischkenntnisse</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p class=\"isSelectedEnd\"><strong>Das bieten wir Ihnen — Ein Umfeld mit Gestaltungsspielraum</strong></p><ul><li><p><strong>Strategische Rolle mit Verantwortung:</strong> Arbeiten Sie direkt mit unserem Head of Meteorology zusammen, übernehmen Sie strategische und operative Verantwortung und gestalten Sie die Weiterentwicklung unseres meteorologischen Bereichs aktiv mit. Perspektivisch haben Sie die Möglichkeit, eine Führungsrolle im Team zu übernehmen.</p></li><li><p><strong>Wissenschaftlich anspruchsvolle Aufgaben:</strong> Arbeiten Sie an komplexen meteorologischen Fragestellungen, hinterfragen Sie bestehende Ansätze und entwickeln Sie gemeinsam mit unseren Expertenteams Modelle, Datenprozesse und Workflows kontinuierlich weiter.</p></li><li><p><strong>Schnittstelle zwischen Wissenschaft und Business:</strong> Bringen Sie Ihre wissenschaftliche Expertise in die Zusammenarbeit mit Meteorologie, Model Development, Data Science, Engineering und Sales ein und unterstützen Sie dabei, komplexe Inhalte für unterschiedliche Zielgruppen verständlich aufzubereiten.</p></li><li><p><strong>Flexibles Arbeiten:</strong> Ein hybrides Arbeitsmodell mit klarem Fokus auf Zusammenarbeit — mindestens 60 % Ihrer Arbeitszeit verbringen Sie gemeinsam mit dem Team in unserem Wiener Office.</p></li><li><p><strong>Modernes Arbeitsumfeld:</strong> Arbeiten Sie in unserem modernen Büro in Wien mit Blick auf die Neue Donau – ein inspirierendes Umfeld für Austausch und Innovation.</p></li><li><p><strong>Attraktive Benefits:</strong> Jahreskarte der Wiener Linien, Gesundheitsangebote sowie regelmäßige Team- und Sportevents.</p></li></ul><p style=\"text-align:start;min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>Interessiert? Dann freuen wir uns auf Ihre Bewerbung</strong></p><p class=\"isSelectedEnd\">Sie möchten wissenschaftliche Expertise mit strategischer Verantwortung verbinden und gemeinsam mit unseren Expert die Zukunft der Meteorologie gestalten? Dann freuen wir uns auf Ihre Bewerbung.</p><p>Für Rückfragen steht Ihnen unsere Talent Acquisiton Mangerin Jasmin Bösel (<a rel=\"noopener\" target=\"_blank\" href=\"mailto:hr@ubimet.com\">hr@ubimet.com</a>) jederzeit gerne zur Verfügung.</p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>Gehalt</strong></p><p style=\"text-align:start;\"><em>Aus rechtlichen Gründen sind wir verpflichtet, das kollektivvertragliche Mindestgehalt von € 3.586,73 brutto pro Monat anzugeben.<br>Je nach Qualifikation und Erfahrung besteht selbstverständlich die Bereitschaft zu einer deutlichen Überzahlung.</em></p>",
+    "salary": {
+     "max": "6000",
+     "min": "3500",
+     "period": "month",
+     "currency": "EUR"
+    },
+    "experience_code": "mid_level",
+    "options_cv": "required",
+    "locations_question": "Was ist dein bevorzugter Arbeitsort?",
+    "country": "Österreich",
+    "options_phone": "required",
+    "on_site": true,
+    "updated_at": "2026-12-15 06:16:43 UTC",
+    "highlight": null,
+    "close_at": null,
+    "description": "<p><strong>Standort: Wien |&nbsp;Vollzeit |&nbsp;ab sofort |&nbsp;Internationales Umfeld</strong> </p><p>Sie möchten wissenschaftliche Expertise mit strategischen Aufgaben verbinden und als enge:r Partner:in des Head of Meteorology die Weiterentwicklung unseres meteorologischen Bereichs aktiv mitgestalten? Bei UBIMET übernehmen Sie eine zentrale Rolle an der Schnittstelle von Meteorologie, Datenanalyse, Modellentwicklung und Kundenkommunikation. Sie hinterfragen bestehende Ansätze, erkennen Optimierungspotenziale und bringen eigene Ideen ein. Gleichzeitig übernehmen Sie ausgewählte strategische und operative Themen und haben perspektivisch die Möglichkeit, eine Führungsrolle zu übernehmen.</p><p style=\"min-height: 1.7em;\"></p><p>Als führender Anbieter meteorologischer Lösungen stellt UBIMET Unternehmen und Organisationen weltweit präzise Wetter- und Klimainformationen sowie innovative digitale Lösungen zur Verfügung. Internationale Expert:innen aus Meteorologie, Physik und IT entwickeln individuelle Lösungen für Privat- und Industriekund:innen. Dabei verbinden wir wissenschaftliche Expertise mit moderner Technologie, Data Science und Softwareentwicklung, um unseren Kund:innen fundierte Entscheidungen in einem zunehmend dynamischen Umfeld zu ermöglichen und einen Beitrag zum Umgang mit den Herausforderungen des Klimawandels zu leisten.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Das erwartet Sie — Ihre Aufgaben und Verantwortungsbereiche</strong></p><p><strong>Wissenschaft &amp; Analyse</strong></p><ul><li><p>Meteorologische Informationen, Forschungsergebnisse und Daten aus unterschiedlichen Quellen analysieren, interpretieren und zusammenführen</p></li><li><p>Interne Modellergebnisse kritisch hinterfragen und Optimierungspotenziale in Modellierungs- und Datenverarbeitungsprozessen erkennen</p></li><li><p>Eigene Ideen zur Weiterentwicklung der wissenschaftlichen Qualität, Effizienz und Robustheit unserer Workflows einbringen</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>Präsentation &amp; Kommunikation</strong></p><ul><li><p>Forschungsergebnisse und meteorologische Daten für interne Stakeholder und Kund:innen verständlich aufbereiten und visualisieren</p></li><li><p>Sales und Key Account Management bei Kundenterminen als wissenschaftliche:r Expert:in unterstützen</p></li><li><p>Als Schnittstelle zwischen R&amp;D, Engineering und Meteorologie für eine klare und fachlich korrekte Kommunikation sorgen</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>Strategische &amp; organisatorische Aufgaben</strong></p><ul><li><p>Enge Zusammenarbeit mit dem Head of Meteorology bei der strategischen Ausrichtung und Weiterentwicklung des Fachbereichs</p></li><li><p>Übernahme ausgewählter strategischer und operativer Themen sowie Unterstützung bei der Vorbereitung von Entscheidungen</p></li><li><p>Projekte und bereichsübergreifende Themen koordinieren, Prioritäten im Blick behalten und einen reibungslosen Informationsfluss sicherstellen</p></li></ul>",
+    "education_code": "high_school_coursework",
+    "state_code": "9",
+    "location_question_visible": false,
+    "options_salutation": "off",
+    "remote": false,
+    "tags": [],
+    "slug": "projektmanager-meteorologie-mwd-1",
+    "cover_image": null,
+    "locations": [
+     {
+      "id": 74935,
+      "name": "Wien",
+      "state": "Wien",
+      "country": "Österreich",
+      "city": "Wien",
+      "translations": {
+       "de": {
+        "name": "Wien",
+        "city": "Wien",
+        "postal_code": "1220",
+        "street": "Donau-City-Straße",
+        "note": null
+       }
+      },
+      "country_code": "AT",
+      "state_code": "9",
+      "postal_code": "1220",
+      "street": "Donau-City-Straße",
+      "note": null
+     }
+    ],
+    "sharing_image": null,
+    "sharing_description": "Standort: Wien | Vollzeit | ab sofort | Internationales Umfeld Sie möchten wissenschaftliche Expertise mit strategischen Aufgaben verbinden und als enge:r Partner:in des Head of Meteorology die Weiter",
+    "id": 2871659,
+    "min_hours_per_week": "40",
+    "max_hours_per_week": null,
+    "city": "Wien",
+    "mailbox_email": "job.nvk54@ubimet.recruitee.com",
+    "guid": "nvk54",
+    "created_at": "2026-12-15 06:16:00 UTC",
+    "status": "published",
+    "location": "Wien, Wien, Österreich",
+    "options_title": "off"
+   },
+   {
+    "position": 54,
+    "options_photo": "off",
+    "hybrid": false,
+    "employment_type_code": "parttime_permanent",
+    "state_name": "Wien",
+    "min_hours": 30,
+    "sharing_title": "Office Manager (m/w/d)",
+    "max_hours": 40,
+    "locations_question_type": "multiple_choice",
+    "country_code": "AT",
+    "translations": {
+     "de": {
+      "description": "<p><strong>Standort: Wien | ab 30h | ab sofort</strong></p><p>Sie behalten gerne den Überblick, organisieren mit Leidenschaft und tauschen sich gern mit Menschen aus? </p><p>Als Office Manager sind Sie die erste Anlaufstelle für Kolleg:innen, Kunden und Geschäftspartner. </p><p>Mit Ihrem Organisationstalent sorgen Sie dafür, dass unser Büroalltag am Wiener Standort reibungslos funktioniert.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Das erwartet Sie bei uns</strong></p><ul><li><p><strong>Erste Anlaufstelle:</strong> Sie empfangen und betreuen Kunden, Geschäftspartner und Besucher und bearbeiten telefonische Anfragen.</p></li><li><p><strong>Zentrale Schnittstelle:</strong> Sie vernetzen interne Teams mit Dienstleistern und Lieferanten.</p></li><li><p><strong>Administration:</strong> Sie organisieren Termine, Geschäftsreisen, Post und Büromaterial.</p></li><li><p><strong>Events:</strong> Sie planen und betreuen gemeinsam mit unserer HR-Abteilung interne Firmenevents.</p></li><li><p><strong>Weiterentwicklung:</strong> Sie gestalten unsere Büroprozesse aktiv mit und verbessern sie laufend.</p></li></ul>",
+      "title": "Office Manager (all genders)",
+      "highlight": null,
+      "requirements": "<p><strong>Das bringen Sie mit</strong></p><ul><li><p>Erste Berufserfahrung im Office Management, in der Administration oder in einer vergleichbaren Position</p></li><li><p>Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift</p></li><li><p>Sicherer Umgang mit MS Office</p></li><li><p>Eine strukturierte, zuverlässige und lösungsorientierte Arbeitsweise</p></li><li><p>Serviceorientierung, ein freundliches Auftreten und Freude am Umgang mit Menschen</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Das bieten wir Ihnen</strong></p><ul><li><p><strong>Flexible Arbeitszeit:</strong> Gleitzeit bei einer 5-Tage-Woche, ab 30 Wochenstunden möglich.</p></li><li><p><strong>Präsenz im Büro:</strong> Die Rolle lebt vom Kontakt vor Ort, daher arbeiten Sie an unserem Wiener Standort.</p></li><li><p><strong>Modernes Büro:</strong> Im Ares Tower mit Blick auf die Neue Donau.</p></li></ul><ul><li><p><strong>Internationales Team:</strong> Enger Austausch mit Kolleg:innen aus unterschiedlichen Fachbereichen.</p></li><li><p><strong>Benefits:</strong> Jahreskarte der Wiener Linien, Gesundheitsangebote sowie gemeinsame Team- und Sportveranstaltungen.</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Interessiert? Dann freuen wir uns auf Ihre Bewerbung</strong></p><p>Sie haben Freude an Organisation, Kommunikation und einem abwechslungsreichen Arbeitsalltag und dafür sorgen, dass bei UBIMET alles rund läuft? </p><p>Dann freuen wir uns darauf, Sie kennenzulernen! Übermitteln Sie uns Ihren Lebenslauf inklusive relevanter Unterlagen ganz einfach über unser Online-Tool. </p><p>Für Rückfragen steht Ihnen unsere Talent Acquisition Managerin Jasmin Bösel (<a rel=\"noopener\" target=\"_blank\" href=\"mailto:hr@ubimet.com\">hr@ubimet.com</a>) jederzeit gerne zur Verfügung.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Gehalt</strong></p><p>Das kollektivvertragliche Mindestgehalt für diese Position beträgt €32.416,44 brutto pro Jahr. Je nach Qualifikation und Berufserfahrung bieten wir eine deutliche Überzahlung</p>",
+      "sharing_image": "https://recruitee-main.s3.eu-central-1.amazonaws.com/offers/2825331/normal_sharing_h2p923b93crb.jpg",
+      "sharing_title": "Office Manager (m/w/d)",
+      "sharing_description": "Sie sind ein Organisationstalent, lieben Vielseitigkeit im Arbeitsalltag und möchten Teil eines internationalen Teams sein? Wir freuen uns auf Ihre Bewerbung! \nWeather matters. You matter! ",
+      "locations_question": "Was ist dein bevorzugter Arbeitsort?"
+     }
+    },
+    "published_at": "2026-11-18 07:51:48 UTC",
+    "postal_code": "1220",
+    "careers_apply_url": "https://jobs.ubimet.com/o/office-manager-all-genders/c/new",
+    "category_code": "administrative",
+    "title": "Office Manager (all genders)",
+    "department": "Administration",
+    "dynamic_fields": [],
+    "careers_url": "https://jobs.ubimet.com/o/office-manager-all-genders",
+    "open_questions": [
+     {
+      "id": 4333664,
+      "position": 1,
+      "options": {},
+      "required": true,
+      "body": "Wie sind Sie auf unsere Stelle aufmerksam geworden?",
+      "kind": "single_choice",
+      "translations": {
+       "de": {
+        "body": "Wie sind Sie auf unsere Stelle aufmerksam geworden?"
+       }
+      },
+      "open_question_options": [
+       {
+        "id": 6668452,
+        "position": 0,
+        "body": "LinkedIn",
+        "translations": {
+         "de": {
+          "body": "LinkedIn"
+         }
+        }
+       },
+       {
+        "id": 6668453,
+        "position": 1,
+        "body": "karriere.at",
+        "translations": {
+         "de": {
+          "body": "karriere.at"
+         }
+        }
+       },
+       {
+        "id": 6668454,
+        "position": 2,
+        "body": "UBIMET Karriere-Website",
+        "translations": {
+         "de": {
+          "body": "UBIMET Karriere-Website"
+         }
+        }
+       },
+       {
+        "id": 6668455,
+        "position": 3,
+        "body": "Google",
+        "translations": {
+         "de": {
+          "body": "Google"
+         }
+        }
+       },
+       {
+        "id": 6668456,
+        "position": 4,
+        "body": "Empfehlung durch Mitarbeiter:in",
+        "translations": {
+         "de": {
+          "body": "Empfehlung durch Mitarbeiter:in"
+         }
+        }
+       },
+       {
+        "id": 6668457,
+        "position": 5,
+        "body": "Sonstiges",
+        "translations": {
+         "de": {
+          "body": "Sonstiges"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": 4346652,
+      "position": 2,
+      "options": {},
+      "required": false,
+      "body": "Mitarbeiter:innen-Empfehlung (falls zutreffend):\nName der empfehlenden Person",
+      "kind": "string",
+      "translations": {
+       "de": {
+        "body": "Mitarbeiter:innen-Empfehlung (falls zutreffend):\nName der empfehlenden Person"
+       }
+      },
+      "open_question_options": []
+     }
+    ],
+    "options_cover_letter": "optional",
+    "company_name": "UBIMET GmbH",
+    "locations_question_required": true,
+    "requirements": "<p><strong>Das bringen Sie mit</strong></p><ul><li><p>Erste Berufserfahrung im Office Management, in der Administration oder in einer vergleichbaren Position</p></li><li><p>Sehr gute Deutsch- und Englischkenntnisse in Wort und Schrift</p></li><li><p>Sicherer Umgang mit MS Office</p></li><li><p>Eine strukturierte, zuverlässige und lösungsorientierte Arbeitsweise</p></li><li><p>Serviceorientierung, ein freundliches Auftreten und Freude am Umgang mit Menschen</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Das bieten wir Ihnen</strong></p><ul><li><p><strong>Flexible Arbeitszeit:</strong> Gleitzeit bei einer 5-Tage-Woche, ab 30 Wochenstunden möglich.</p></li><li><p><strong>Präsenz im Büro:</strong> Die Rolle lebt vom Kontakt vor Ort, daher arbeiten Sie an unserem Wiener Standort.</p></li><li><p><strong>Modernes Büro:</strong> Im Ares Tower mit Blick auf die Neue Donau.</p></li></ul><ul><li><p><strong>Internationales Team:</strong> Enger Austausch mit Kolleg:innen aus unterschiedlichen Fachbereichen.</p></li><li><p><strong>Benefits:</strong> Jahreskarte der Wiener Linien, Gesundheitsangebote sowie gemeinsame Team- und Sportveranstaltungen.</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Interessiert? Dann freuen wir uns auf Ihre Bewerbung</strong></p><p>Sie haben Freude an Organisation, Kommunikation und einem abwechslungsreichen Arbeitsalltag und dafür sorgen, dass bei UBIMET alles rund läuft? </p><p>Dann freuen wir uns darauf, Sie kennenzulernen! Übermitteln Sie uns Ihren Lebenslauf inklusive relevanter Unterlagen ganz einfach über unser Online-Tool. </p><p>Für Rückfragen steht Ihnen unsere Talent Acquisition Managerin Jasmin Bösel (<a rel=\"noopener\" target=\"_blank\" href=\"mailto:hr@ubimet.com\">hr@ubimet.com</a>) jederzeit gerne zur Verfügung.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Gehalt</strong></p><p>Das kollektivvertragliche Mindestgehalt für diese Position beträgt €32.416,44 brutto pro Jahr. Je nach Qualifikation und Berufserfahrung bieten wir eine deutliche Überzahlung</p>",
+    "salary": {
+     "max": "3571",
+     "min": "2316",
+     "period": "month",
+     "currency": "EUR"
+    },
+    "experience_code": "mid_level",
+    "options_cv": "required",
+    "locations_question": "Was ist dein bevorzugter Arbeitsort?",
+    "country": "Österreich",
+    "options_phone": "required",
+    "on_site": true,
+    "updated_at": "2026-11-20 10:27:48 UTC",
+    "highlight": null,
+    "close_at": null,
+    "description": "<p><strong>Standort: Wien | ab 30h | ab sofort</strong></p><p>Sie behalten gerne den Überblick, organisieren mit Leidenschaft und tauschen sich gern mit Menschen aus? </p><p>Als Office Manager sind Sie die erste Anlaufstelle für Kolleg:innen, Kunden und Geschäftspartner. </p><p>Mit Ihrem Organisationstalent sorgen Sie dafür, dass unser Büroalltag am Wiener Standort reibungslos funktioniert.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Das erwartet Sie bei uns</strong></p><ul><li><p><strong>Erste Anlaufstelle:</strong> Sie empfangen und betreuen Kunden, Geschäftspartner und Besucher und bearbeiten telefonische Anfragen.</p></li><li><p><strong>Zentrale Schnittstelle:</strong> Sie vernetzen interne Teams mit Dienstleistern und Lieferanten.</p></li><li><p><strong>Administration:</strong> Sie organisieren Termine, Geschäftsreisen, Post und Büromaterial.</p></li><li><p><strong>Events:</strong> Sie planen und betreuen gemeinsam mit unserer HR-Abteilung interne Firmenevents.</p></li><li><p><strong>Weiterentwicklung:</strong> Sie gestalten unsere Büroprozesse aktiv mit und verbessern sie laufend.</p></li></ul>",
+    "education_code": "vocational",
+    "state_code": "9",
+    "location_question_visible": false,
+    "options_salutation": "off",
+    "remote": false,
+    "tags": [],
+    "slug": "office-manager-all-genders",
+    "cover_image": {
+     "url": "https://careers.recruiteecdn.com/image/upload/ats-production/offers/2825331/offer_cover_image_89akyo9owtlm.jpg"
+    },
+    "locations": [
+     {
+      "id": 74935,
+      "name": "Wien",
+      "state": "Wien",
+      "country": "Österreich",
+      "city": "Wien",
+      "translations": {
+       "de": {
+        "name": "Wien",
+        "city": "Wien",
+        "postal_code": "1220",
+        "street": "Donau-City-Straße",
+        "note": null
+       }
+      },
+      "country_code": "AT",
+      "state_code": "9",
+      "postal_code": "1220",
+      "street": "Donau-City-Straße",
+      "note": null
+     }
+    ],
+    "sharing_image": "https://recruitee-main.s3.eu-central-1.amazonaws.com/offers/2825331/normal_sharing_h2p923b93crb.jpg",
+    "sharing_description": "Sie sind ein Organisationstalent, lieben Vielseitigkeit im Arbeitsalltag und möchten Teil eines internationalen Teams sein? Wir freuen uns auf Ihre Bewerbung! \nWeather matters. You matter! ",
+    "id": 2825331,
+    "min_hours_per_week": "30",
+    "max_hours_per_week": "40",
+    "city": "Wien",
+    "mailbox_email": "job.ocb1e@ubimet.recruitee.com",
+    "guid": "ocb1e",
+    "created_at": "2026-11-12 12:24:10 UTC",
+    "status": "published",
+    "location": "Wien, Wien, Österreich",
+    "options_title": "off"
+   },
+   {
+    "position": 53,
+    "options_photo": "off",
+    "hybrid": true,
+    "employment_type_code": "fulltime_permanent",
+    "state_name": "Wien",
+    "min_hours": 40,
+    "sharing_title": "Scientific Developer C++ (m/f/d)",
+    "max_hours": 40,
+    "locations_question_type": "multiple_choice",
+    "country_code": "AT",
+    "translations": {
+     "en": {
+      "description": "<p><strong>Linux Environment | Location: Vienna | Full-time | Start: as soon as possible</strong></p><p>Do you want to work on high-performance software that processes complex environmental data in real time? At UBIMET, you will develop systems that turn meteorological data into precise, scalable solutions — contributing directly to better forecasting and a deeper understanding of weather and climate phenomena.</p><p style=\"min-height: 1.7em;\"></p><p>As a leading provider of meteorological solutions, UBIMET delivers precise weather and climate information and innovative digital solutions to businesses worldwide. By combining meteorological expertise with advanced technology and data-driven insights, we enable our customers to make informed decisions, optimize operations, and navigate an increasingly dynamic and climate-conscious world. Our solutions help businesses strengthen resilience, improve efficiency, and make better-informed decisions across industries.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Your role — Build high-performance scientific software</strong></p><ul><li><p><strong>Develop data processing systems: </strong>You design and implement software for processing and analyzing meteorological data, including high-frequency datasets such as lightning detection.</p></li><li><p><strong>C++ expertise:</strong> Apply your strong C++ programming skills where needed to develop, optimize, and maintain performance-critical components. Programming is only one part of the role, which covers a much broader range of technical responsibilities.</p></li><li><p><strong>Work on complex systems: </strong>Develop and maintain robust, scalable solutions with a strong focus on performance, reliability, and long-term maintainability.</p></li><li><p><strong>Apply mathematical models: </strong>Translate complex mathematical and physical concepts into efficient, production-ready code.</p></li><li><p><strong>Maintain and improve software: </strong>Ensure code quality through clean design, solid documentation, and continuous optimization of existing systems.</p></li><li><p><strong>Use modern tools and practices: </strong>You apply best practices in software development and continuously improve workflows and technologies. You work largely independently, take ownership of your tasks, and drive technical topics forward proactively.</p></li></ul>",
+      "title": "Scientific Developer C++ (m/f/d)",
+      "highlight": null,
+      "requirements": "<p><strong>What you bring — Your profile</strong></p><ul><li><p>5+ years of professional experience in software development</p></li><li><p>Strong programming skills in <strong>C++</strong> (Python is a plus)</p></li><li><p>Solid understanding of software development, including writing, maintaining, and optimizing code</p></li><li><p>Independent and structured working style, with the ability to take ownership of complex tasks and drive them forward autonomously.</p></li><li><p>Strong foundation in higher mathematics and analytical thinking</p></li><li><p>Background in natural sciences (e.g., physics, meteorology) is an advantage, not a requirement</p></li><li><p>Experience working in Linux environments</p></li><li><p>Industry experience in data-intensive or technical environments is a strong plus</p></li><li><p>Experience with SQL/PostgreSQL or geospatial data is a plus</p></li><li><p>Very good English skills; German is a plus</p></li></ul><p>&nbsp;</p><p style=\"min-height: 1.7em;\"></p><p><strong>What we offer — A technical environment with impact</strong></p><ul><li><p><strong>Meaningful work: </strong>Contribute to systems that improve weather forecasting and support climate-related decision-making.</p></li><li><p><strong>High-performance tech focus: </strong>Work on complex, performance-critical systems with real-world impact.</p></li><li><p><strong>Stable development environment: </strong>Linux-based infrastructure designed for reliability and efficiency.</p></li><li><p><strong>Flexibility: </strong>A hybrid work model with a clear focus on collaboration — <strong>at least 60% of your working time is spent in our Vienna office</strong>.</p></li><li><p><strong>Modern workplace: </strong>Work in a modern office in Vienna with a view over the New Danube — an inspiring environment for focused development.</p></li><li><p><strong>Team &amp; culture: </strong>Flat hierarchies, short decision-making paths, and a collaborative setup.</p></li><li><p><strong>Additional benefits: </strong>Annual public transport pass, health programs, and regular team events.</p></li></ul><p>&nbsp;</p><p><strong>Interested? We look forward to your application</strong></p><p>Do you want to apply your technical expertise to complex, meaningful challenges? Then we would love to hear from you.</p><p>Please submit your CV and relevant documents via our online application tool. Our recruiting team is happy to answer any questions you may have.</p><p>&nbsp;</p><p><strong>Salary</strong></p><p>The annual gross salary for this position starts at <strong>€40,347.58</strong> in accordance with the applicable collective agreement. Depending on your experience and qualifications, we offer a significantly higher salary, with typical salaries starting at <strong>€56,000</strong> gross per year.</p>",
+      "sharing_image": null,
+      "sharing_title": "Scientific Developer C++ (m/f/d)",
+      "sharing_description": "Linux Environment | Location: Vienna | Full-time | Start: as soon as possible Do you want to work on high-performance software that processes complex environmental data in real time? At UBIMET, you wi",
+      "locations_question": "What is your preferred work location?"
+     }
+    },
+    "published_at": "2026-11-05 09:21:29 UTC",
+    "postal_code": "1220",
+    "careers_apply_url": "https://jobs.ubimet.com/o/scientific-developer-c-mfd-4/c/new",
+    "category_code": "internet",
+    "title": "Scientific Developer C++ (m/f/d)",
+    "department": "Coredevelopment",
+    "dynamic_fields": [],
+    "careers_url": "https://jobs.ubimet.com/o/scientific-developer-c-mfd-4",
+    "open_questions": [
+     {
+      "id": 4333594,
+      "position": 1,
+      "options": {},
+      "required": true,
+      "body": "How did you hear about this position?",
+      "kind": "single_choice",
+      "translations": {
+       "en": {
+        "body": "How did you hear about this position?"
+       }
+      },
+      "open_question_options": [
+       {
+        "id": 6668301,
+        "position": 0,
+        "body": "LinkedIn",
+        "translations": {
+         "en": {
+          "body": "LinkedIn"
+         }
+        }
+       },
+       {
+        "id": 6668302,
+        "position": 1,
+        "body": "karriere.at",
+        "translations": {
+         "en": {
+          "body": "karriere.at"
+         }
+        }
+       },
+       {
+        "id": 6668303,
+        "position": 2,
+        "body": "UBIMET Careers Website",
+        "translations": {
+         "en": {
+          "body": "UBIMET Careers Website"
+         }
+        }
+       },
+       {
+        "id": 6668304,
+        "position": 3,
+        "body": "Google",
+        "translations": {
+         "en": {
+          "body": "Google"
+         }
+        }
+       },
+       {
+        "id": 6668305,
+        "position": 4,
+        "body": "Employee referral",
+        "translations": {
+         "en": {
+          "body": "Employee referral"
+         }
+        }
+       },
+       {
+        "id": 6668306,
+        "position": 5,
+        "body": "Other",
+        "translations": {
+         "en": {
+          "body": "Other"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": 4333716,
+      "position": 2,
+      "options": {},
+      "required": true,
+      "body": "Do you have a valid work permit for Austria?",
+      "kind": "boolean",
+      "translations": {
+       "en": {
+        "body": "Do you have a valid work permit for Austria?"
+       }
+      },
+      "open_question_options": []
+     },
+     {
+      "id": 4346653,
+      "position": 3,
+      "options": {},
+      "required": false,
+      "body": "Employee Referral (if applicable):\nName of referring employee",
+      "kind": "string",
+      "translations": {
+       "en": {
+        "body": "Employee Referral (if applicable):\nName of referring employee"
+       }
+      },
+      "open_question_options": []
+     }
+    ],
+    "options_cover_letter": "optional",
+    "company_name": "UBIMET GmbH",
+    "locations_question_required": true,
+    "requirements": "<p><strong>What you bring — Your profile</strong></p><ul><li><p>5+ years of professional experience in software development</p></li><li><p>Strong programming skills in <strong>C++</strong> (Python is a plus)</p></li><li><p>Solid understanding of software development, including writing, maintaining, and optimizing code</p></li><li><p>Independent and structured working style, with the ability to take ownership of complex tasks and drive them forward autonomously.</p></li><li><p>Strong foundation in higher mathematics and analytical thinking</p></li><li><p>Background in natural sciences (e.g., physics, meteorology) is an advantage, not a requirement</p></li><li><p>Experience working in Linux environments</p></li><li><p>Industry experience in data-intensive or technical environments is a strong plus</p></li><li><p>Experience with SQL/PostgreSQL or geospatial data is a plus</p></li><li><p>Very good English skills; German is a plus</p></li></ul><p>&nbsp;</p><p style=\"min-height: 1.7em;\"></p><p><strong>What we offer — A technical environment with impact</strong></p><ul><li><p><strong>Meaningful work: </strong>Contribute to systems that improve weather forecasting and support climate-related decision-making.</p></li><li><p><strong>High-performance tech focus: </strong>Work on complex, performance-critical systems with real-world impact.</p></li><li><p><strong>Stable development environment: </strong>Linux-based infrastructure designed for reliability and efficiency.</p></li><li><p><strong>Flexibility: </strong>A hybrid work model with a clear focus on collaboration — <strong>at least 60% of your working time is spent in our Vienna office</strong>.</p></li><li><p><strong>Modern workplace: </strong>Work in a modern office in Vienna with a view over the New Danube — an inspiring environment for focused development.</p></li><li><p><strong>Team &amp; culture: </strong>Flat hierarchies, short decision-making paths, and a collaborative setup.</p></li><li><p><strong>Additional benefits: </strong>Annual public transport pass, health programs, and regular team events.</p></li></ul><p>&nbsp;</p><p><strong>Interested? We look forward to your application</strong></p><p>Do you want to apply your technical expertise to complex, meaningful challenges? Then we would love to hear from you.</p><p>Please submit your CV and relevant documents via our online application tool. Our recruiting team is happy to answer any questions you may have.</p><p>&nbsp;</p><p><strong>Salary</strong></p><p>The annual gross salary for this position starts at <strong>€40,347.58</strong> in accordance with the applicable collective agreement. Depending on your experience and qualifications, we offer a significantly higher salary, with typical salaries starting at <strong>€56,000</strong> gross per year.</p>",
+    "salary": {
+     "max": "5000",
+     "min": "2881",
+     "period": "month",
+     "currency": "EUR"
+    },
+    "experience_code": "experienced",
+    "options_cv": "required",
+    "locations_question": "What is your preferred work location?",
+    "country": "Österreich",
+    "options_phone": "required",
+    "on_site": true,
+    "updated_at": "2026-11-05 09:21:29 UTC",
+    "highlight": null,
+    "close_at": null,
+    "description": "<p><strong>Linux Environment | Location: Vienna | Full-time | Start: as soon as possible</strong></p><p>Do you want to work on high-performance software that processes complex environmental data in real time? At UBIMET, you will develop systems that turn meteorological data into precise, scalable solutions — contributing directly to better forecasting and a deeper understanding of weather and climate phenomena.</p><p style=\"min-height: 1.7em;\"></p><p>As a leading provider of meteorological solutions, UBIMET delivers precise weather and climate information and innovative digital solutions to businesses worldwide. By combining meteorological expertise with advanced technology and data-driven insights, we enable our customers to make informed decisions, optimize operations, and navigate an increasingly dynamic and climate-conscious world. Our solutions help businesses strengthen resilience, improve efficiency, and make better-informed decisions across industries.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Your role — Build high-performance scientific software</strong></p><ul><li><p><strong>Develop data processing systems: </strong>You design and implement software for processing and analyzing meteorological data, including high-frequency datasets such as lightning detection.</p></li><li><p><strong>C++ expertise:</strong> Apply your strong C++ programming skills where needed to develop, optimize, and maintain performance-critical components. Programming is only one part of the role, which covers a much broader range of technical responsibilities.</p></li><li><p><strong>Work on complex systems: </strong>Develop and maintain robust, scalable solutions with a strong focus on performance, reliability, and long-term maintainability.</p></li><li><p><strong>Apply mathematical models: </strong>Translate complex mathematical and physical concepts into efficient, production-ready code.</p></li><li><p><strong>Maintain and improve software: </strong>Ensure code quality through clean design, solid documentation, and continuous optimization of existing systems.</p></li><li><p><strong>Use modern tools and practices: </strong>You apply best practices in software development and continuously improve workflows and technologies. You work largely independently, take ownership of your tasks, and drive technical topics forward proactively.</p></li></ul>",
+    "education_code": "high_school_coursework",
+    "state_code": "9",
+    "location_question_visible": false,
+    "options_salutation": "off",
+    "remote": false,
+    "tags": [],
+    "slug": "scientific-developer-c-mfd-4",
+    "cover_image": null,
+    "locations": [
+     {
+      "id": 74935,
+      "name": "Vienna",
+      "state": "Wien",
+      "country": "Austria",
+      "city": "Vienna",
+      "translations": {
+       "en": {
+        "name": "Vienna",
+        "city": "Vienna",
+        "postal_code": "1220",
+        "street": "Donau-City-Straße 11",
+        "note": null
+       }
+      },
+      "country_code": "AT",
+      "state_code": "9",
+      "postal_code": "1220",
+      "street": "Donau-City-Straße 11",
+      "note": null
+     }
+    ],
+    "sharing_image": null,
+    "sharing_description": "Linux Environment | Location: Vienna | Full-time | Start: as soon as possible Do you want to work on high-performance software that processes complex environmental data in real time? At UBIMET, you wi",
+    "id": 2815528,
+    "min_hours_per_week": "40",
+    "max_hours_per_week": "40",
+    "city": "Wien",
+    "mailbox_email": "job.hnund@ubimet.recruitee.com",
+    "guid": "hnund",
+    "created_at": "2026-11-04 14:29:24 UTC",
+    "status": "published",
+    "location": "Wien, Wien, Österreich",
+    "options_title": "off"
+   },
+   {
+    "position": 51,
+    "options_photo": "off",
+    "hybrid": true,
+    "employment_type_code": "fulltime_permanent",
+    "state_name": "Wien",
+    "min_hours": 40,
+    "sharing_title": "Senior Software Engineer – DevOps & Operations (m/f/d)",
+    "max_hours": 40,
+    "locations_question_type": "multiple_choice",
+    "country_code": "AT",
+    "translations": {
+     "en": {
+      "description": "<p><strong>Linux Environment | Location: Vienna | Full-time | Start: as soon as possible</strong></p><p> Are you passionate about software development, reliable infrastructure, and improving the way software is developed and deployed? UBIMET, you will play a key role in evolving our DevOps environment, driving automation, containerization, and modern deployment practices. You will work closely with development teams to improve our infrastructure, establish efficient processes, and ensure the reliability and scalability of the platforms behind our weather services.</p><p style=\"min-height: 1.7em;\"></p><p>As a leading provider of meteorological solutions, UBIMET delivers precise weather and climate information and innovative digital solutions to businesses worldwide. By combining meteorological expertise with advanced technology and data-driven insights, we enable our customers to make informed decisions, optimize operations, and navigate an increasingly dynamic and climate-conscious world. Our solutions help businesses strengthen resilience, improve efficiency, and make better-informed decisions across industries.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Your role — Lead and evolve our DevOps infrastructure</strong></p><ul><li><p>Drive the migration of our existing VM-based environment towards containerized and orchestrated infrastructure using technologies such as Podman, Kubernetes, and Elastic.</p></li><li><p>Develop and improve automation and deployment processes using GitOps and infrastructure-as-code.</p></li><li><p>Build, maintain, and optimize CI/CD pipelines to enable reliable and efficient software delivery.</p></li><li><p>Work closely with software developers to improve how applications are developed, deployed, and operated.</p></li><li><p>Take ownership of our Linux-based infrastructure and self-managed Kubernetes environment.</p></li><li><p>Monitor, troubleshoot, and continuously improve system performance, reliability, and security.</p></li><li><p>Document technical solutions, configurations, and processes and share your knowledge with the team.</p></li><li><p>Help establish and further develop DevOps practices and standards across the organization.</p></li></ul><p style=\"min-height: 1.7em;\"></p>",
+      "title": "Senior Software Engineer – DevOps & Operations (m/f/d)",
+      "highlight": null,
+      "requirements": "<p><strong>What you bring — Your profile</strong></p><ul><li><p>Several years of professional experience in software development, DevOps, systems engineering, or a comparable technical role.</p></li><li><p>Strong knowledge of Linux and hands-on experience with containerization and orchestration, ideally Podman and Kubernetes.</p></li><li><p>Experience with on-premise infrastructure, self-managed Kubernetes clusters, and infrastructure-as-code, ideally Terraform.</p></li><li><p>Good understanding of CI/CD, Git, and modern software delivery practices.</p></li><li><p>Strong interest in automation, operations, and improving developer workflows, combined with a solution-oriented and hands-on mindset.</p></li><li><p>Fluency in English; German is a plus.</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>What we offer — A technical environment with impact</strong></p><ul><li><p><strong>Meaningful work: </strong>Contribute to systems that improve weather forecasting and support climate-related decision-making.</p></li><li><p><strong>High-performance tech focus: </strong>Work on complex, performance-critical systems with real-world impact.</p></li><li><p><strong>Stable development environment: </strong>Linux-based infrastructure designed for reliability and efficiency.</p></li><li><p><strong>Flexibility: </strong>A hybrid work model with a clear focus on collaboration — <strong>at least 60% of your working time is spent in our Vienna office</strong>.</p></li><li><p><strong>Modern workplace: </strong>Work in a modern office in Vienna with a view over the New Danube — an inspiring environment for focused development.</p></li><li><p><strong>Team &amp; culture: </strong>Flat hierarchies, short decision-making paths, and a collaborative setup.</p></li><li><p><strong>Additional benefits: </strong>Annual public transport pass, health programs, and regular team events.</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>Interested? We look forward to your application</strong></p><p>Do you want to apply your technical expertise to complex, meaningful challenges? Then we would love to hear from you.</p><p>Please submit your CV and relevant documents via our online application tool. Our recruiting team is happy to answer any questions you may have.</p><p>&nbsp;</p><p><strong>Salary</strong></p><p>The annual gross salary for this position starts at <strong>€62,557.74</strong> in accordance with the applicable collective agreement. Depending on your experience and qualifications, we offer a significantly higher salary, with typical salaries starting at <strong>€70,000</strong> gross per year.</p>",
+      "sharing_image": null,
+      "sharing_title": "Senior Software Engineer – DevOps & Operations (m/f/d)",
+      "sharing_description": "Linux Environment | Location: Vienna | Full-time | Start: as soon as possible Are you passionate about software development, reliable infrastructure, and improving the way software is developed and de",
+      "locations_question": "What is your preferred work location?"
+     }
+    },
+    "published_at": "2026-10-08 06:39:35 UTC",
+    "postal_code": "1220",
+    "careers_apply_url": "https://jobs.ubimet.com/o/senior-software-engineer-devops-operations-mfd/c/new",
+    "category_code": "internet",
+    "title": "Senior Software Engineer – DevOps & Operations (m/f/d)",
+    "department": "IT-Infrastructure",
+    "dynamic_fields": [],
+    "careers_url": "https://jobs.ubimet.com/o/senior-software-engineer-devops-operations-mfd",
+    "open_questions": [
+     {
+      "id": 4333594,
+      "position": 1,
+      "options": {},
+      "required": true,
+      "body": "How did you hear about this position?",
+      "kind": "single_choice",
+      "translations": {
+       "en": {
+        "body": "How did you hear about this position?"
+       }
+      },
+      "open_question_options": [
+       {
+        "id": 6668301,
+        "position": 0,
+        "body": "LinkedIn",
+        "translations": {
+         "en": {
+          "body": "LinkedIn"
+         }
+        }
+       },
+       {
+        "id": 6668302,
+        "position": 1,
+        "body": "karriere.at",
+        "translations": {
+         "en": {
+          "body": "karriere.at"
+         }
+        }
+       },
+       {
+        "id": 6668303,
+        "position": 2,
+        "body": "UBIMET Careers Website",
+        "translations": {
+         "en": {
+          "body": "UBIMET Careers Website"
+         }
+        }
+       },
+       {
+        "id": 6668304,
+        "position": 3,
+        "body": "Google",
+        "translations": {
+         "en": {
+          "body": "Google"
+         }
+        }
+       },
+       {
+        "id": 6668305,
+        "position": 4,
+        "body": "Employee referral",
+        "translations": {
+         "en": {
+          "body": "Employee referral"
+         }
+        }
+       },
+       {
+        "id": 6668306,
+        "position": 5,
+        "body": "Other",
+        "translations": {
+         "en": {
+          "body": "Other"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": 4333716,
+      "position": 2,
+      "options": {},
+      "required": true,
+      "body": "Do you have a valid work permit for Austria?",
+      "kind": "boolean",
+      "translations": {
+       "en": {
+        "body": "Do you have a valid work permit for Austria?"
+       }
+      },
+      "open_question_options": []
+     },
+     {
+      "id": 4346653,
+      "position": 3,
+      "options": {},
+      "required": false,
+      "body": "Employee Referral (if applicable):\nName of referring employee",
+      "kind": "string",
+      "translations": {
+       "en": {
+        "body": "Employee Referral (if applicable):\nName of referring employee"
+       }
+      },
+      "open_question_options": []
+     }
+    ],
+    "options_cover_letter": "optional",
+    "company_name": "UBIMET GmbH",
+    "locations_question_required": true,
+    "requirements": "<p><strong>What you bring — Your profile</strong></p><ul><li><p>Several years of professional experience in software development, DevOps, systems engineering, or a comparable technical role.</p></li><li><p>Strong knowledge of Linux and hands-on experience with containerization and orchestration, ideally Podman and Kubernetes.</p></li><li><p>Experience with on-premise infrastructure, self-managed Kubernetes clusters, and infrastructure-as-code, ideally Terraform.</p></li><li><p>Good understanding of CI/CD, Git, and modern software delivery practices.</p></li><li><p>Strong interest in automation, operations, and improving developer workflows, combined with a solution-oriented and hands-on mindset.</p></li><li><p>Fluency in English; German is a plus.</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>What we offer — A technical environment with impact</strong></p><ul><li><p><strong>Meaningful work: </strong>Contribute to systems that improve weather forecasting and support climate-related decision-making.</p></li><li><p><strong>High-performance tech focus: </strong>Work on complex, performance-critical systems with real-world impact.</p></li><li><p><strong>Stable development environment: </strong>Linux-based infrastructure designed for reliability and efficiency.</p></li><li><p><strong>Flexibility: </strong>A hybrid work model with a clear focus on collaboration — <strong>at least 60% of your working time is spent in our Vienna office</strong>.</p></li><li><p><strong>Modern workplace: </strong>Work in a modern office in Vienna with a view over the New Danube — an inspiring environment for focused development.</p></li><li><p><strong>Team &amp; culture: </strong>Flat hierarchies, short decision-making paths, and a collaborative setup.</p></li><li><p><strong>Additional benefits: </strong>Annual public transport pass, health programs, and regular team events.</p></li></ul><p style=\"min-height: 1.7em;\"></p><p><strong>Interested? We look forward to your application</strong></p><p>Do you want to apply your technical expertise to complex, meaningful challenges? Then we would love to hear from you.</p><p>Please submit your CV and relevant documents via our online application tool. Our recruiting team is happy to answer any questions you may have.</p><p>&nbsp;</p><p><strong>Salary</strong></p><p>The annual gross salary for this position starts at <strong>€62,557.74</strong> in accordance with the applicable collective agreement. Depending on your experience and qualifications, we offer a significantly higher salary, with typical salaries starting at <strong>€70,000</strong> gross per year.</p>",
+    "salary": {
+     "max": "5800",
+     "min": "4469",
+     "period": "month",
+     "currency": "EUR"
+    },
+    "experience_code": "manager",
+    "options_cv": "required",
+    "locations_question": "What is your preferred work location?",
+    "country": "Österreich",
+    "options_phone": "required",
+    "on_site": true,
+    "updated_at": "2026-10-09 07:24:55 UTC",
+    "highlight": null,
+    "close_at": null,
+    "description": "<p><strong>Linux Environment | Location: Vienna | Full-time | Start: as soon as possible</strong></p><p> Are you passionate about software development, reliable infrastructure, and improving the way software is developed and deployed? UBIMET, you will play a key role in evolving our DevOps environment, driving automation, containerization, and modern deployment practices. You will work closely with development teams to improve our infrastructure, establish efficient processes, and ensure the reliability and scalability of the platforms behind our weather services.</p><p style=\"min-height: 1.7em;\"></p><p>As a leading provider of meteorological solutions, UBIMET delivers precise weather and climate information and innovative digital solutions to businesses worldwide. By combining meteorological expertise with advanced technology and data-driven insights, we enable our customers to make informed decisions, optimize operations, and navigate an increasingly dynamic and climate-conscious world. Our solutions help businesses strengthen resilience, improve efficiency, and make better-informed decisions across industries.</p><p style=\"min-height: 1.7em;\"></p><p><strong>Your role — Lead and evolve our DevOps infrastructure</strong></p><ul><li><p>Drive the migration of our existing VM-based environment towards containerized and orchestrated infrastructure using technologies such as Podman, Kubernetes, and Elastic.</p></li><li><p>Develop and improve automation and deployment processes using GitOps and infrastructure-as-code.</p></li><li><p>Build, maintain, and optimize CI/CD pipelines to enable reliable and efficient software delivery.</p></li><li><p>Work closely with software developers to improve how applications are developed, deployed, and operated.</p></li><li><p>Take ownership of our Linux-based infrastructure and self-managed Kubernetes environment.</p></li><li><p>Monitor, troubleshoot, and continuously improve system performance, reliability, and security.</p></li><li><p>Document technical solutions, configurations, and processes and share your knowledge with the team.</p></li><li><p>Help establish and further develop DevOps practices and standards across the organization.</p></li></ul><p style=\"min-height: 1.7em;\"></p>",
+    "education_code": "high_school_coursework",
+    "state_code": "9",
+    "location_question_visible": false,
+    "options_salutation": "off",
+    "remote": false,
+    "tags": [],
+    "slug": "senior-software-engineer-devops-operations-mfd",
+    "cover_image": null,
+    "locations": [
+     {
+      "id": 74935,
+      "name": "Vienna",
+      "state": "Wien",
+      "country": "Austria",
+      "city": "Vienna",
+      "translations": {
+       "en": {
+        "name": "Vienna",
+        "city": "Vienna",
+        "postal_code": "1220",
+        "street": "Donau-City-Straße 11",
+        "note": null
+       }
+      },
+      "country_code": "AT",
+      "state_code": "9",
+      "postal_code": "1220",
+      "street": "Donau-City-Straße 11",
+      "note": null
+     }
+    ],
+    "sharing_image": null,
+    "sharing_description": "Linux Environment | Location: Vienna | Full-time | Start: as soon as possible Are you passionate about software development, reliable infrastructure, and improving the way software is developed and de",
+    "id": 2773117,
+    "min_hours_per_week": "40",
+    "max_hours_per_week": "40",
+    "city": "Wien",
+    "mailbox_email": "job.vdm86@ubimet.recruitee.com",
+    "guid": "vdm86",
+    "created_at": "2026-10-06 12:36:38 UTC",
+    "status": "published",
+    "location": "Wien, Wien, Österreich",
+    "options_title": "off"
+   },
+   {
+    "position": 50,
+    "options_photo": "off",
+    "hybrid": true,
+    "employment_type_code": "fulltime_permanent",
+    "state_name": "Wien",
+    "min_hours": 40,
+    "sharing_title": "Senior Full Stack Developer (m/f/d)",
+    "max_hours": 40,
+    "locations_question_type": "multiple_choice",
+    "country_code": "AT",
+    "translations": {
+     "en": {
+      "description": "<p><strong>Linux Environment | Location: Vienna | Full-time</strong></p><p>Do you bring extensive experience in fullstack software development and enjoy taking ownership of technically challenging topics? Are you someone who not only writes excellent code, but also thinks in terms of architecture, scalability, maintainability, and the bigger picture?</p><p>At UBIMET, you will play an important role in building and evolving applications that transform complex meteorological and geospatial data into powerful, user-friendly web and mobile solutions — with real impact on industries, society, and climate resilience.</p><p style=\"min-height: 1.7em;\"></p><p>As a leading provider of meteorological solutions, UBIMET delivers precise weather and climate information and innovative digital solutions to businesses worldwide. By combining meteorological expertise with advanced technology and data-driven insights, we enable our customers to make informed decisions, optimize operations, and navigate an increasingly dynamic and climate-conscious world. Our solutions help businesses strengthen resilience, improve efficiency, and make better-informed decisions across industries.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Your role — Build, shape, and improve</strong></p><ul><li><p><strong>Product-minded engineer:</strong> Design, develop, and maintain sophisticated applications and services using Angular, TypeScript, <a rel=\"noopener\" target=\"_blank\" href=\"http://Node.js\">Node.js</a>, and PostgreSQL.</p></li><li><p><strong>Cross-team collaboration:</strong> Work closely with developers, product managers, and other stakeholders and communicate complex technical topics clearly and effectively.</p></li><li><p><strong>Technical ownership:</strong> Take ownership of complex technical topics and drive them from concept through implementation, making well-founded technical decisions.</p></li><li><p><strong>Architecture &amp; scalability:</strong> Contribute to the evolution of our software architecture and build scalable, maintainable, and high-performance solutions.</p></li><li><p><strong>Modernize our systems:</strong> Play a key role in evolving our systems towards modern architectures and development practices, leveraging your experience with agentic SDLC.</p></li><li><p><strong>Mentoring &amp; knowledge sharing:</strong> Support and mentor less experienced peers, share your expertise, and contribute to a strong engineering culture.</p></li></ul>",
+      "title": "Senior Full Stack Developer (m/f/d)",
+      "highlight": null,
+      "requirements": "<p><strong>What you bring — Your profile</strong></p><ul><li><p>6+ years of professional experience in software development, ideally with complex web applications</p></li><li><p>Expertise in Angular, TypeScript, and <a rel=\"noopener\" target=\"_blank\" href=\"http://Node.js\">Node.js</a></p></li><li><p>Solid understanding of core web technologies (HTML, CSS, JavaScript) and software architecture</p></li><li><p>Strong experience working in Linux environments and with databases, ideally PostgreSQL</p></li><li><p>Strong communication skills, technical problem-solving abilities, and experience mentoring less experienced developers</p></li><li><p>Experience with geospatial data is a plus</p></li><li><p>Very good English skills, German is a plus</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>What we offer — A place to grow</strong></p><ul><li><p><strong>Meaningful impact: </strong>Work on products with global reach and contribute to addressing climate change.</p></li><li><p><strong>Modern technology environment:</strong> Work with a modern tech stack in a pure Linux environment and continuously develop your skills in a reliable and efficient setup.</p></li><li><p><strong>Flexible working: </strong>A hybrid work model with a clear focus on collaboration — <strong>at least 60% of your working time is spent in our Vienna office</strong>.</p></li><li><p><strong>Modern workplace: </strong>Work in a modern office in Vienna with a view over the New Danube — an inspiring setting for focus and collaboration.</p></li><li><p><strong>Strong team culture: </strong>Short decision-making paths, open communication, and a collaborative environment.</p></li><li><p><strong>Attractive benefits: </strong>Annual public transport pass, health programs, and regular team and sports events.</p></li></ul><p style=\"text-align:start;\">&nbsp;</p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>Interested? We look forward to your application</strong></p><p style=\"text-align:start;\">Do you want to further develop your skills while working on meaningful, future-oriented solutions? Then we would love to hear from you.</p><p style=\"text-align:start;\">Please submit your CV and relevant documents via our online application tool. Our recruiting team is happy to answer any questions you may have.</p><p style=\"text-align:start;\">&nbsp;</p><p style=\"min-height: 1.7em;\"></p><p><strong>Salary</strong></p><p>The annual gross salary for this position starts at <strong>€62,557.74</strong> in accordance with the applicable collective agreement. Depending on your experience and qualifications, we offer a significantly higher salary, with typical salaries starting at <strong>€70,000</strong> gross per year.</p>",
+      "sharing_image": null,
+      "sharing_title": "Senior Full Stack Developer (m/f/d)",
+      "sharing_description": "Linux Environment | Location: Vienna | Full-timeDo you bring extensive experience in fullstack software development and enjoy taking ownership of technically challenging topics? Are you someone who no",
+      "locations_question": "What is your preferred work location?"
+     }
+    },
+    "published_at": "2026-10-08 06:39:25 UTC",
+    "postal_code": "1220",
+    "careers_apply_url": "https://jobs.ubimet.com/o/senior-full-stack-developer-mfd/c/new",
+    "category_code": "internet",
+    "title": "Senior Full Stack Developer (m/f/d)",
+    "department": "Web Development",
+    "dynamic_fields": [],
+    "careers_url": "https://jobs.ubimet.com/o/senior-full-stack-developer-mfd",
+    "open_questions": [
+     {
+      "id": 4333594,
+      "position": 1,
+      "options": {},
+      "required": true,
+      "body": "How did you hear about this position?",
+      "kind": "single_choice",
+      "translations": {
+       "en": {
+        "body": "How did you hear about this position?"
+       }
+      },
+      "open_question_options": [
+       {
+        "id": 6668301,
+        "position": 0,
+        "body": "LinkedIn",
+        "translations": {
+         "en": {
+          "body": "LinkedIn"
+         }
+        }
+       },
+       {
+        "id": 6668302,
+        "position": 1,
+        "body": "karriere.at",
+        "translations": {
+         "en": {
+          "body": "karriere.at"
+         }
+        }
+       },
+       {
+        "id": 6668303,
+        "position": 2,
+        "body": "UBIMET Careers Website",
+        "translations": {
+         "en": {
+          "body": "UBIMET Careers Website"
+         }
+        }
+       },
+       {
+        "id": 6668304,
+        "position": 3,
+        "body": "Google",
+        "translations": {
+         "en": {
+          "body": "Google"
+         }
+        }
+       },
+       {
+        "id": 6668305,
+        "position": 4,
+        "body": "Employee referral",
+        "translations": {
+         "en": {
+          "body": "Employee referral"
+         }
+        }
+       },
+       {
+        "id": 6668306,
+        "position": 5,
+        "body": "Other",
+        "translations": {
+         "en": {
+          "body": "Other"
+         }
+        }
+       }
+      ]
+     },
+     {
+      "id": 4333716,
+      "position": 2,
+      "options": {},
+      "required": true,
+      "body": "Do you have a valid work permit for Austria?",
+      "kind": "boolean",
+      "translations": {
+       "en": {
+        "body": "Do you have a valid work permit for Austria?"
+       }
+      },
+      "open_question_options": []
+     },
+     {
+      "id": 4346653,
+      "position": 3,
+      "options": {},
+      "required": false,
+      "body": "Employee Referral (if applicable):\nName of referring employee",
+      "kind": "string",
+      "translations": {
+       "en": {
+        "body": "Employee Referral (if applicable):\nName of referring employee"
+       }
+      },
+      "open_question_options": []
+     }
+    ],
+    "options_cover_letter": "optional",
+    "company_name": "UBIMET GmbH",
+    "locations_question_required": true,
+    "requirements": "<p><strong>What you bring — Your profile</strong></p><ul><li><p>6+ years of professional experience in software development, ideally with complex web applications</p></li><li><p>Expertise in Angular, TypeScript, and <a rel=\"noopener\" target=\"_blank\" href=\"http://Node.js\">Node.js</a></p></li><li><p>Solid understanding of core web technologies (HTML, CSS, JavaScript) and software architecture</p></li><li><p>Strong experience working in Linux environments and with databases, ideally PostgreSQL</p></li><li><p>Strong communication skills, technical problem-solving abilities, and experience mentoring less experienced developers</p></li><li><p>Experience with geospatial data is a plus</p></li><li><p>Very good English skills, German is a plus</p></li></ul><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>What we offer — A place to grow</strong></p><ul><li><p><strong>Meaningful impact: </strong>Work on products with global reach and contribute to addressing climate change.</p></li><li><p><strong>Modern technology environment:</strong> Work with a modern tech stack in a pure Linux environment and continuously develop your skills in a reliable and efficient setup.</p></li><li><p><strong>Flexible working: </strong>A hybrid work model with a clear focus on collaboration — <strong>at least 60% of your working time is spent in our Vienna office</strong>.</p></li><li><p><strong>Modern workplace: </strong>Work in a modern office in Vienna with a view over the New Danube — an inspiring setting for focus and collaboration.</p></li><li><p><strong>Strong team culture: </strong>Short decision-making paths, open communication, and a collaborative environment.</p></li><li><p><strong>Attractive benefits: </strong>Annual public transport pass, health programs, and regular team and sports events.</p></li></ul><p style=\"text-align:start;\">&nbsp;</p><p style=\"min-height: 1.7em;\"></p><p style=\"text-align:start;\"><strong>Interested? We look forward to your application</strong></p><p style=\"text-align:start;\">Do you want to further develop your skills while working on meaningful, future-oriented solutions? Then we would love to hear from you.</p><p style=\"text-align:start;\">Please submit your CV and relevant documents via our online application tool. Our recruiting team is happy to answer any questions you may have.</p><p style=\"text-align:start;\">&nbsp;</p><p style=\"min-height: 1.7em;\"></p><p><strong>Salary</strong></p><p>The annual gross salary for this position starts at <strong>€62,557.74</strong> in accordance with the applicable collective agreement. Depending on your experience and qualifications, we offer a significantly higher salary, with typical salaries starting at <strong>€70,000</strong> gross per year.</p>",
+    "salary": {
+     "max": "5800",
+     "min": "4469",
+     "period": "month",
+     "currency": "EUR"
+    },
+    "experience_code": "manager",
+    "options_cv": "required",
+    "locations_question": "What is your preferred work location?",
+    "country": "Österreich",
+    "options_phone": "required",
+    "on_site": true,
+    "updated_at": "2026-10-09 07:25:06 UTC",
+    "highlight": null,
+    "close_at": null,
+    "description": "<p><strong>Linux Environment | Location: Vienna | Full-time</strong></p><p>Do you bring extensive experience in fullstack software development and enjoy taking ownership of technically challenging topics? Are you someone who not only writes excellent code, but also thinks in terms of architecture, scalability, maintainability, and the bigger picture?</p><p>At UBIMET, you will play an important role in building and evolving applications that transform complex meteorological and geospatial data into powerful, user-friendly web and mobile solutions — with real impact on industries, society, and climate resilience.</p><p style=\"min-height: 1.7em;\"></p><p>As a leading provider of meteorological solutions, UBIMET delivers precise weather and climate information and innovative digital solutions to businesses worldwide. By combining meteorological expertise with advanced technology and data-driven insights, we enable our customers to make informed decisions, optimize operations, and navigate an increasingly dynamic and climate-conscious world. Our solutions help businesses strengthen resilience, improve efficiency, and make better-informed decisions across industries.</p><p style=\"min-height: 1.7em;\"></p><p style=\"min-height: 1.7em;\"></p><p><strong>Your role — Build, shape, and improve</strong></p><ul><li><p><strong>Product-minded engineer:</strong> Design, develop, and maintain sophisticated applications and services using Angular, TypeScript, <a rel=\"noopener\" target=\"_blank\" href=\"http://Node.js\">Node.js</a>, and PostgreSQL.</p></li><li><p><strong>Cross-team collaboration:</strong> Work closely with developers, product managers, and other stakeholders and communicate complex technical topics clearly and effectively.</p></li><li><p><strong>Technical ownership:</strong> Take ownership of complex technical topics and drive them from concept through implementation, making well-founded technical decisions.</p></li><li><p><strong>Architecture &amp; scalability:</strong> Contribute to the evolution of our software architecture and build scalable, maintainable, and high-performance solutions.</p></li><li><p><strong>Modernize our systems:</strong> Play a key role in evolving our systems towards modern architectures and development practices, leveraging your experience with agentic SDLC.</p></li><li><p><strong>Mentoring &amp; knowledge sharing:</strong> Support and mentor less experienced peers, share your expertise, and contribute to a strong engineering culture.</p></li></ul>",
+    "education_code": "professional",
+    "state_code": "9",
+    "location_question_visible": false,
+    "options_salutation": "off",
+    "remote": false,
+    "tags": [],
+    "slug": "senior-full-stack-developer-mfd",
+    "cover_image": null,
+    "locations": [
+     {
+      "id": 74935,
+      "name": "Vienna",
+      "state": "Wien",
+      "country": "Austria",
+      "city": "Vienna",
+      "translations": {
+       "en": {
+        "name": "Vienna",
+        "city": "Vienna",
+        "postal_code": "1220",
+        "street": "Donau-City-Straße 11",
+        "note": null
+       }
+      },
+      "country_code": "AT",
+      "state_code": "9",
+      "postal_code": "1220",
+      "street": "Donau-City-Straße 11",
+      "note": null
+     }
+    ],
+    "sharing_image": null,
+    "sharing_description": "Linux Environment | Location: Vienna | Full-timeDo you bring extensive experience in fullstack software development and enjoy taking ownership of technically challenging topics? Are you someone who no",
+    "id": 2772323,
+    "min_hours_per_week": "40",
+    "max_hours_per_week": "40",
+    "city": "Wien",
+    "mailbox_email": "job.8e3h5@ubimet.recruitee.com",
+    "guid": "8e3h5",
+    "created_at": "2026-10-06 08:03:42 UTC",
+    "status": "published",
+    "location": "Wien, Wien, Österreich",
+    "options_title": "off"
+   }
+  ]
+ }
+}

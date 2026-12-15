@@ -83,5 +83,17 @@
   "status": 200,
   "content_type": "application/rss+xml; charset=utf-8",
   "jobs_total": 10
+ },
+ "recruitee_salary": {
+  "url": "https://ubimet.recruitee.com/api/offers/",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 9
+ },
+ "lever_salary": {
+  "url": "https://api.lever.co/v0/postings/provectus?mode=json",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 32
  }
 }

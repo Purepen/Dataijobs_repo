@@ -135,7 +135,7 @@ Local git from Day 1.1; remote is a private GitHub repo the user creates. Commit
 | D15 | Classifier bar | Rules + LLM must reach ≥ 90 % role accuracy and ≥ 95 % precision on "is data/AI" against the user-reviewed golden set | Chosen, not derived; fixed now so it is not moved later |
 | D16 | Registry target | 3,000 companies is the **aim**, not a check. The check is the computed count, reported as-is | Findings 7–8: reachable count unknown until probed |
 | D17 | User-Agent | `Dataijob-bot/0.1 (+https://<domain>/about/bot)` with the domain left as an env var; empty until a domain exists | Finding 3; no personal data |
-| D18 | Teamtailor | Included only if 2.4 verifies a public endpoint on ≥ 2 real customers | Finding 9 |
+| D18 | Teamtailor | Included only if 2.4 verifies a public endpoint on ≥ 2 real customers — **verified 2026-12-15**: `{slug}.teamtailor.com/jobs.rss` on tibber, backtick, career; included | Finding 9 |
 | D19 | Design authority | The unvibe skill, loaded at the start of every session that touches `web/`. Order: user's brief ("very professional, updates itself, newest on top") > its 11 house rules > its principles > its finish defaults | User, 2026-12-15 |
 
 ## How a stage works
@@ -275,7 +275,7 @@ Pace: work a stage, show the Check output, commit, continue; stop at each day bo
 ### 5.4 Expiry
 **Do.** D12: increment `missed_fetches` only for sources whose fetch succeeded; expire at 2.
 **Check.** Test: source fetch raises → 0 jobs expired; source returns its list minus one job twice → exactly that job expired.
-**Watch.** Greenhouse returns 200 with `jobs: []` for a removed board, and SmartRecruiters returns 200 for unknown companies (job_search `probe_sources.py` comment). A board that suddenly returns zero after having jobs is treated as a failed fetch, not "all closed".
+**Watch.** SmartRecruiters returns 200 + `totalFound: 0` for unknown companies (fixture `smartrecruiters_unknown`), so a live company that breaks looks "empty". Greenhouse, Ashby, Lever, Workable, Recruitee and Teamtailor return 404 for unknown boards (fixtures / curl, 2026-12-15) — *corrected: this plan first claimed Greenhouse returns an empty 200; that was not observed*. Personio boards vanish from DNS (ottonova, adverity). A company that had jobs and now returns empty **or** not_found is treated as a failed fetch, not "all closed".
 
 ### 5.5 Worker loop
 **Do.** `worker.py`: loop every `REFRESH_HOURS`, Postgres advisory lock, write `runs` start/finish/error. Compose service `worker`.

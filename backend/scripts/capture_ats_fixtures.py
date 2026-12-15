@@ -32,6 +32,9 @@ CAPTURES = {
     # Teamtailor (2.4): public RSS per career site; verified on tibber, backtick, career (2026-12-15)
     "teamtailor": ("https://career.teamtailor.com/jobs.rss", "rss"),
     "teamtailor_tibber": ("https://tibber.teamtailor.com/jobs.rss", "rss"),     # custom domain jobs.tibber.com
+    # salary fixtures (2.5): boards where live data had filled salary fields on 2026-12-15
+    "recruitee_salary": ("https://ubimet.recruitee.com/api/offers/", "offers"),
+    "lever_salary": ("https://api.lever.co/v0/postings/provectus?mode=json", None),
     # per-job detail endpoints (2.3): the list endpoints of these two carry no description
     "workable_detail": ("https://apply.workable.com/api/v2/accounts/huggingface/jobs/81B46579FE", "_none"),
     "smartrecruiters_detail": ("https://api.smartrecruiters.com/v1/companies/Nexthink/postings/744000167132772", "_none"),
@@ -78,6 +81,13 @@ def main() -> int:
                 body = r.json()
             except ValueError:
                 body = {"_non_json_body": r.text[:2000]}
+            def _has_pay(j):
+                return bool(isinstance(j, dict) and (j.get("salaryRange") or any(v is not None for v in (j.get("salary") or {}).values())))
+            if name.endswith("_salary"):
+                if isinstance(body, list):
+                    body.sort(key=lambda j: not _has_pay(j))
+                elif isinstance(body, dict) and isinstance(body.get(key), list):
+                    body[key].sort(key=lambda j: not _has_pay(j))
             if key is None and isinstance(body, list):
                 meta["jobs_total"] = len(body)
                 body = body[:KEEP]

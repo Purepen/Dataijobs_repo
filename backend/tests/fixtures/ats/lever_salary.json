@@ -1,0 +1,315 @@
+{
+ "_capture": {
+  "url": "https://api.lever.co/v0/postings/provectus?mode=json",
+  "status": 200,
+  "content_type": "application/json; charset=utf-8",
+  "jobs_total": 32
+ },
+ "body": [
+  {
+   "additional": "",
+   "additionalPlain": "",
+   "categories": {
+    "commitment": "Full-time",
+    "department": "General and Administration",
+    "location": "New York, New York",
+    "team": "Marketing",
+    "allLocations": [
+     "New York, New York",
+     "San Francisco Bay Area, California"
+    ]
+   },
+   "createdAt": 1789552145405,
+   "description": "",
+   "descriptionPlain": "",
+   "id": "b02a4818-cffc-452e-86e5-6350fd9ad187",
+   "lists": [
+    {
+     "text": "",
+     "content": "<div>We build production AI systems for enterprises. Financial services, healthcare companies, PE-backed operators. We are a Select-tier partner in Anthropic's Claude Partner Network, among the first integrators selected.<br><br>Every one of those systems has two stories. What we built, and why it changed the economics of the business that bought it. Most technical marketing tells the first and bores the buyer.<br><br>We want one person who can tell both, and build things themselves. Not a marketer who uses AI tools. Not an engineer who writes copy. Someone who moves between the two without noticing the border.</div>"
+    },
+    {
+     "text": "What you will do:",
+     "content": "<div>Tell both halves of the story. Sit close to the teams shipping these systems, understand what was actually hard, and translate it into video, writing, and demos that travel. Then go a level up: what the system changed for the operator, what it cost, what it replaced, why the CFO signed.<br aria-hidden=\"true\">Shape how Provectus is positioned. Not just the case studies but the argument above them. What we stand for, which problems we claim, where we say no. You will have a real hand in that, not a style guide to follow.<br><br>Build the tools that make the marketing work. A scraper that watches what our market is saying. An agent that drafts case studies from delivery artifacts. A microsite for a launch. A dashboard showing which stories moved pipeline. You write the code. You do not file a ticket and wait.<br aria-hidden=\"true\">Own channels outright. Write, publish, and measure across LinkedIn, YouTube, X, and whatever channel matters six months from now that does not matter today.<br><br>Run experiments and kill the ones that lose. Real budget, real autonomy, in exchange for showing your numbers.</div>"
+    },
+    {
+     "text": "What we are looking for:",
+     "content": "<div>\n<div style=\"list-style-type: revert;\">You have shipped things people used. A side project, a channel with an audience, a tool, a launch. We care more about what you made than where you worked.<br aria-hidden=\"true\">You write well, and you have a point of view. You can hold attention for 90 seconds on video and 900 words on a page.<br aria-hidden=\"true\">You are curious about how companies make money. You can read a business case and find the part that actually matters. You can sit with a CFO or a PE operator and not reach for features.<br aria-hidden=\"true\">You code. Python or TypeScript, comfortably. You use Claude Code, Cursor, or equivalent every day and you have opinions about them. You have built something agentic that does actual work.<br aria-hidden=\"true\">You are interested in AI for real. You read the papers, or the people who read the papers, and you have changed your mind about something in the last six months.<br aria-hidden=\"true\">You are anywhere from your first job to your tenth year. Three levels, one bar: what have you made. If you are early, show us an internship where the bar was high and a portfolio with range. If you are senior, tell us what you built with your own hands in the last 90 days.<br aria-hidden=\"true\">You are in New York or San Francisco, or you will be.</div>\n</div>"
+    },
+    {
+     "text": "What we offer:",
+     "content": "\n<li>Base salary of $80,000 to $180,000 depending on level and location, plus a performance bonus.</li>\n<li>Direct access to the people building the systems and the executives selling them. Small team, no layers between you and the work.</li>\n<li>A budget for tools, models, and experiments, with no approval chain under a threshold.</li>\n<li>Promotion tied to output, not tenure.</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">401(k) profit sharing plan after probation period</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">Unlimited PTO policy</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">Medical, Visual and Dental insurance</li>\n"
+    },
+    {
+     "text": "How to apply:",
+     "content": "<div>\n<div>No cover letter. Send three links: something you wrote, something you built, and something you posted that got a reaction. One paragraph on why the third one worked.<br aria-hidden=\"true\">Then, two sentences on a company whose positioning you think is wrong and what you would change.</div>\n</div>"
+    }
+   ],
+   "salaryRange": {
+    "min": 95000,
+    "max": 180000,
+    "currency": "USD",
+    "interval": "per-year-salary"
+   },
+   "salaryDescription": "<div>\n<div>Base salary depends on level and location, plus a performance bonus.</div>\n</div>",
+   "salaryDescriptionPlain": "Base salary depends on level and location, plus a performance bonus.\n",
+   "text": "Creative Technologist, Marketing",
+   "country": "US",
+   "workplaceType": "remote",
+   "opening": "",
+   "openingPlain": "",
+   "descriptionBody": "",
+   "descriptionBodyPlain": "",
+   "hostedUrl": "https://jobs.lever.co/provectus/b02a4818-cffc-452e-86e5-6350fd9ad187",
+   "applyUrl": "https://jobs.lever.co/provectus/b02a4818-cffc-452e-86e5-6350fd9ad187/apply"
+  },
+  {
+   "additional": "",
+   "additionalPlain": "",
+   "categories": {
+    "commitment": "Full-time",
+    "department": "General and Administration",
+    "location": "New York, New York",
+    "team": "Marketing",
+    "allLocations": [
+     "New York, New York",
+     "San Francisco Bay Area, California"
+    ]
+   },
+   "createdAt": 1795795442555,
+   "description": "",
+   "descriptionPlain": "",
+   "id": "74ecef43-3ef6-4c8b-8f98-de805a467161",
+   "lists": [
+    {
+     "text": "",
+     "content": "<div>We build production AI systems for enterprises. Financial services, healthcare companies, PE-backed operators. We are a Select-tier partner in Anthropic's Claude Partner Network, among the first integrators selected.<br><br>Every one of those systems has two stories. What we built, and why it changed the economics of the business that bought it. Most technical marketing tells the first and bores the buyer.<br><br>We want one person who can tell both, and build things themselves. Not a marketer who uses AI tools. Not an engineer who writes copy. Someone who moves between the two without noticing the border.</div>"
+    },
+    {
+     "text": "What you will do:",
+     "content": "<div>Tell both halves of the story. Sit close to the teams shipping these systems, understand what was actually hard, and translate it into video, writing, and demos that travel. Then go a level up: what the system changed for the operator, what it cost, what it replaced, why the CFO signed.<br aria-hidden=\"true\">Shape how Provectus is positioned. Not just the case studies but the argument above them. What we stand for, which problems we claim, where we say no. You will have a real hand in that, not a style guide to follow.<br><br>Build the tools that make the marketing work. A scraper that watches what our market is saying. An agent that drafts case studies from delivery artifacts. A microsite for a launch. A dashboard showing which stories moved pipeline. You write the code. You do not file a ticket and wait.<br aria-hidden=\"true\">Own channels outright. Write, publish, and measure across LinkedIn, YouTube, X, and whatever channel matters six months from now that does not matter today.<br><br>Run experiments and kill the ones that lose. Real budget, real autonomy, in exchange for showing your numbers.</div>"
+    },
+    {
+     "text": "What we are looking for:",
+     "content": "<div>\n<div style=\"list-style-type: revert;\">You have shipped things people used. A side project, a channel with an audience, a tool, a launch. We care more about what you made than where you worked.<br aria-hidden=\"true\">You write well, and you have a point of view. You can hold attention for 90 seconds on video and 900 words on a page.<br aria-hidden=\"true\">You are curious about how companies make money. You can read a business case and find the part that actually matters. You can sit with a CFO or a PE operator and not reach for features.<br aria-hidden=\"true\">You code. Python or TypeScript, comfortably. You use Claude Code, Cursor, or equivalent every day and you have opinions about them. You have built something agentic that does actual work.<br aria-hidden=\"true\">You are interested in AI for real. You read the papers, or the people who read the papers, and you have changed your mind about something in the last six months.<br aria-hidden=\"true\">You are anywhere from your first job to your tenth year. Three levels, one bar: what have you made. If you are early, show us an internship where the bar was high and a portfolio with range. If you are senior, tell us what you built with your own hands in the last 90 days.<br aria-hidden=\"true\">You are in New York or San Francisco, or you will be.</div>\n</div>"
+    },
+    {
+     "text": "What we offer:",
+     "content": "\n<li>Base salary of $80,000 to $180,000 depending on level and location, plus a performance bonus.</li>\n<li>Direct access to the people building the systems and the executives selling them. Small team, no layers between you and the work.</li>\n<li>A budget for tools, models, and experiments, with no approval chain under a threshold.</li>\n<li>Promotion tied to output, not tenure.</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">401(k) profit sharing plan after probation period</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">Unlimited PTO policy</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">Medical, Visual and Dental insurance</li>\n"
+    },
+    {
+     "text": "How to apply:",
+     "content": "<div>\n<div>No cover letter. Send three links: something you wrote, something you built, and something you posted that got a reaction. One paragraph on why the third one worked.<br aria-hidden=\"true\">Then, two sentences on a company whose positioning you think is wrong and what you would change.</div>\n</div>"
+    }
+   ],
+   "salaryRange": {
+    "min": 95000,
+    "max": 180000,
+    "currency": "USD",
+    "interval": "per-year-salary"
+   },
+   "salaryDescription": "<div>\n<div>Base salary depends on level and location, plus a performance bonus.</div>\n</div>",
+   "salaryDescriptionPlain": "Base salary depends on level and location, plus a performance bonus.\n",
+   "text": "Growth Marketer, AI-Native",
+   "country": "US",
+   "workplaceType": "remote",
+   "opening": "",
+   "openingPlain": "",
+   "descriptionBody": "",
+   "descriptionBodyPlain": "",
+   "hostedUrl": "https://jobs.lever.co/provectus/74ecef43-3ef6-4c8b-8f98-de805a467161",
+   "applyUrl": "https://jobs.lever.co/provectus/74ecef43-3ef6-4c8b-8f98-de805a467161/apply"
+  },
+  {
+   "additional": "",
+   "additionalPlain": "",
+   "categories": {
+    "commitment": "Full-time",
+    "department": "General and Administration",
+    "location": "New York, New York",
+    "team": "Marketing",
+    "allLocations": [
+     "New York, New York",
+     "San Francisco Bay Area, California"
+    ]
+   },
+   "createdAt": 1794341027028,
+   "description": "",
+   "descriptionPlain": "",
+   "id": "9c3c7b0f-eb44-44f4-a765-e13eecd2b891",
+   "lists": [
+    {
+     "text": "",
+     "content": "<div>We build production AI systems for enterprises. Financial services, healthcare companies, PE-backed operators. We are a Select-tier partner in Anthropic's Claude Partner Network, among the first integrators selected.<br><br>Every one of those systems has two stories. What we built, and why it changed the economics of the business that bought it. Most technical marketing tells the first and bores the buyer.<br><br>We want one person who can tell both, and build things themselves. Not a marketer who uses AI tools. Not an engineer who writes copy. Someone who moves between the two without noticing the border.</div>"
+    },
+    {
+     "text": "What you will do:",
+     "content": "<div>Tell both halves of the story. Sit close to the teams shipping these systems, understand what was actually hard, and translate it into video, writing, and demos that travel. Then go a level up: what the system changed for the operator, what it cost, what it replaced, why the CFO signed.<br aria-hidden=\"true\">Shape how Provectus is positioned. Not just the case studies but the argument above them. What we stand for, which problems we claim, where we say no. You will have a real hand in that, not a style guide to follow.<br><br>Build the tools that make the marketing work. A scraper that watches what our market is saying. An agent that drafts case studies from delivery artifacts. A microsite for a launch. A dashboard showing which stories moved pipeline. You write the code. You do not file a ticket and wait.<br aria-hidden=\"true\">Own channels outright. Write, publish, and measure across LinkedIn, YouTube, X, and whatever channel matters six months from now that does not matter today.<br><br>Run experiments and kill the ones that lose. Real budget, real autonomy, in exchange for showing your numbers.</div>"
+    },
+    {
+     "text": "What we are looking for:",
+     "content": "<div>\n<div style=\"list-style-type: revert;\">You have shipped things people used. A side project, a channel with an audience, a tool, a launch. We care more about what you made than where you worked.<br aria-hidden=\"true\">You write well, and you have a point of view. You can hold attention for 90 seconds on video and 900 words on a page.<br aria-hidden=\"true\">You are curious about how companies make money. You can read a business case and find the part that actually matters. You can sit with a CFO or a PE operator and not reach for features.<br aria-hidden=\"true\">You code. Python or TypeScript, comfortably. You use Claude Code, Cursor, or equivalent every day and you have opinions about them. You have built something agentic that does actual work.<br aria-hidden=\"true\">You are interested in AI for real. You read the papers, or the people who read the papers, and you have changed your mind about something in the last six months.<br aria-hidden=\"true\">You are anywhere from your first job to your tenth year. Three levels, one bar: what have you made. If you are early, show us an internship where the bar was high and a portfolio with range. If you are senior, tell us what you built with your own hands in the last 90 days.<br aria-hidden=\"true\">You are in New York or San Francisco, or you will be.</div>\n</div>"
+    },
+    {
+     "text": "What we offer:",
+     "content": "\n<li>Base salary of $80,000 to $180,000 depending on level and location, plus a performance bonus.</li>\n<li>Direct access to the people building the systems and the executives selling them. Small team, no layers between you and the work.</li>\n<li>A budget for tools, models, and experiments, with no approval chain under a threshold.</li>\n<li>Promotion tied to output, not tenure.</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">401(k) profit sharing plan after probation period</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">Unlimited PTO policy</li>\n<li style=\"list-style-type: revert;\" dir=\"ltr\">Medical, Visual and Dental insurance</li>\n"
+    },
+    {
+     "text": "How to apply:",
+     "content": "<div>\n<div>No cover letter. Send three links: something you wrote, something you built, and something you posted that got a reaction. One paragraph on why the third one worked.<br aria-hidden=\"true\">Then, two sentences on a company whose positioning you think is wrong and what you would change.</div>\n</div>"
+    }
+   ],
+   "salaryRange": {
+    "min": 95000,
+    "max": 180000,
+    "currency": "USD",
+    "interval": "per-year-salary"
+   },
+   "salaryDescription": "<div>\n<div>Base salary depends on level and location, plus a performance bonus.</div>\n</div>",
+   "salaryDescriptionPlain": "Base salary depends on level and location, plus a performance bonus.\n",
+   "text": "Growth Marketer, AI-Native",
+   "country": "US",
+   "workplaceType": "remote",
+   "opening": "",
+   "openingPlain": "",
+   "descriptionBody": "",
+   "descriptionBodyPlain": "",
+   "hostedUrl": "https://jobs.lever.co/provectus/9c3c7b0f-eb44-44f4-a765-e13eecd2b891",
+   "applyUrl": "https://jobs.lever.co/provectus/9c3c7b0f-eb44-44f4-a765-e13eecd2b891/apply"
+  },
+  {
+   "additional": "",
+   "additionalPlain": "",
+   "categories": {
+    "commitment": "Full-time",
+    "department": "Engineering",
+    "location": "New York",
+    "team": "Full stack practice - Mgrdich Minasian",
+    "allLocations": [
+     "New York",
+     "New Jersey",
+     "Connecticut",
+     "Pennsylvania"
+    ]
+   },
+   "createdAt": 1796228963517,
+   "description": "",
+   "descriptionPlain": "",
+   "id": "02c52b79-5407-49d7-9b48-04971ba647fb",
+   "lists": [
+    {
+     "text": "About Provectus:",
+     "content": "<div><strong>Full-time ·&nbsp;</strong><strong>Base $150,000–$200,000&nbsp;</strong></div>\n<p><strong>2 days/week onsite NYC (Soho), Up to 25% at customer sites</strong></p>\n<div><strong>No Visa sponsorship</strong></div>\n<div>&nbsp;</div>\n<div><strong>You build and run the AI system inside a customer engagement, and you are trusted to do it with little supervision.</strong></div>\n<div>&nbsp;</div>\n<div><strong>Provectus</strong> is a boutique AI-first systems integrator and an Anthropic Preferred Partner. We work in small, senior teams, close to each customer, and have deep experience in financial services, insurance, healthcare and life sciences. We are about 380 people in more than eight countries, and we are building New York into our East Coast hub. Service consultancy, low ego: people own the problem and care more about getting it right than about who gets the credit.</div>\n<div>&nbsp;</div>\n<div>&nbsp;</div>"
+    },
+    {
+     "text": "The role:",
+     "content": "<div>\n<div><strong>What you own.</strong></div>\n<div>The applications and integrations you build inside an engagement. You own their quality and reliability from prototype to production and after launch.</div>\n<div>&nbsp;</div>\n<div><strong>You work with.</strong></div>\n<div>End users and customer engineers; the FDE on your engagement.</div>\n</div>"
+    },
+    {
+     "text": "Why join:",
+     "content": "<div>\n<div><strong>Real AI work, for real customers, in a team you help build.</strong></div>\n<div>\n<div>\n<div>\n<div>\n<p>We are an Anthropic Preferred Partner, so Claude is at the core of the work you will do here.</p>\n<a rel=\"noopener\" href=\"https://partnerhub.claude.com/directory/partner/1784260014754x278422424249657800\">Our Claude partner profile<span aria-hidden=\"true\">→</span></a></div>\n</div>\n</div>\n\n<li><strong>Production AI at real enterprises. </strong>Your systems go live at banks, insurers and healthcare companies, built with Claude and AWS. You stay with them after launch and see what they change.</li>\n<li><strong>Anthropic Preferred Partner.</strong>&nbsp;Claude is at the core of our work, not a side experiment. You get Anthropic's partner training and certification path.</li>\n<li><strong>Varied work across industries.&nbsp;</strong>You work on many kinds of problems across financial services, insurance, healthcare and life sciences, and build experience that one product could never give you.</li>\n<li><strong>Ownership and a founding role.</strong>&nbsp;Small senior teams and direct work with the customer, so you make the calls. Early hires shape the New York hub and its culture.</li>\n\n</div>\n</div>"
+    },
+    {
+     "text": "What you will do:",
+     "content": "<p><strong>Discover and define.</strong></p>\n\n<li>Work directly with the people who use a customer’s workflow. Learn how they do the work today and what a good result looks like, then turn that into a buildable spec.</li>\n\n<div>\n<div style=\"list-style-type: none;\">\n<p><strong>Build and Deliver</strong></p>\n\n<li>Build applications and agents with Claude and other models:&nbsp;tool use, MCP servers, retrieval, and integrations with the customer’s data, identity and systems of record.</li>\n<li>Own an application from prototype to production. Write the evals first, handle failures and edge cases, and deploy with monitoring, logging and access controls in place.</li>\n<li>Test new model capabilities on real examples from the workflow, and tell the team when something new changes what is possible.</li>\n\n<div><strong>After Launch</strong></div>\n\n<li>Follow up with users after launch.&nbsp;Check the application against the agreed criteria, fix what breaks, and improve it based on what you learn.</li>\n\n<p><strong>Team and practice</strong></p>\n<div>\n\n<li>Turn what you build into reusable components, starter repos and patterns the next engagement can start from.</li>\n<li>Help shape the New York team: interviews, knowledge sharing, and how we work together in the office.</li>\n\n</div>\n</div>\n</div>"
+    },
+    {
+     "text": "Who we look for:",
+     "content": "<div>\n<div>\n<div><strong>4+ years building production software.&nbsp;</strong></div>\n<div>Software you built and operated for real users after launch, not only prototypes.</div>\n<div>&nbsp;</div>\n</div>\n<div>\n<div><strong>2+&nbsp;years in a&nbsp;customer-facing role.</strong>&nbsp;</div>\n<div>&nbsp;</div>\n<div><strong>Typical backgrounds: </strong>Consulting, Professional services, startup where you sold and shipped, an embedded team</div>\n<div>&nbsp;</div>\n</div>\n<div>\n<div><strong>AI and engineering:</strong></div>\n\n<li>Hands-on experience building with LLMs and agents, including</li>\n<li>Claude and Claude Code: prompting, tool use, retrieval, evals.&nbsp;</li>\n<li>Production work is best; serious side projects count.</li>\n<li>Strong Python plus one more language such as TypeScript or Java.</li>\n<li>CI/CD, containers, infrastructure as code, and deep experience with AWS (Azure or GCP is a plus).</li>\n<li>Daily use of AI coding tools, with the judgment to review and steer what they produce.</li>\n\n<div>\n<div><strong>Customer judgment</strong></div>\n\n<li>You can run a discovery conversation with a business user and explain a technical trade-off to a manager without slides.</li>\n<li>High agency, low ego: you take a vague problem, ask the right questions, and come back with something working.</li>\n\n<div><strong>Will be a strong plus:</strong></div>\n<div>\n\n<li>Depth in at least one of the following industries: Financial services, Insurance, Healthcare, Life sciences</li>\n\n</div>\n</div>\n</div>\n</div>"
+    },
+    {
+     "text": "Where this goes:",
+     "content": "<div>\n\n<li>AI Engineer → Tech Lead → FDE → Forward Deployed Executive, if you’d rather own the business outcome.</li>\n\n</div>"
+    },
+    {
+     "text": "What we offer:",
+     "content": "<div>\n<div style=\"list-style-type: revert;\"><strong>Build products</strong>, not only client projects.</div>\n<div style=\"list-style-type: revert;\"><strong>Full-time.</strong></div>\n<div style=\"list-style-type: revert;\"><strong>Logistics. </strong>Hybrid model -&nbsp;at least 2 days a week in our NYC office (Soho).&nbsp;</div>\n<div><strong>US work authorization required</strong>; we do not sponsor visas.</div>\n<div style=\"list-style-type: revert;\"><strong>Base salary </strong>$150k–$200k. The salary range is determined through interviews and a review of the education, experience, knowledge, skills, and abilities of the applicant, and alignment with market data.</div>\n<div style=\"list-style-type: revert;\"><strong>Health Insurance:&nbsp;</strong></div>\n\n<li>&nbsp;Medical: $0 in-network deductible, no referral needed for specialists, preventive care and virtual visits at no charge.</li>\n<li>&nbsp;Dental: up to $3,500 per person each year, orthodontics for adults and children.</li>\n<li>&nbsp;Vision: yearly eye exam plus a frame or contact lens allowance.</li>\n\n<div><strong>Life and AD&amp;D, short- and long-term disability</strong>, paid 100% by Provectus.</div>\n\n<li>&nbsp;Life and AD&amp;D: $150,000.</li>\n<li>&nbsp;Disability: 60% of your pay, up to $2,500 a week short-term and $15,000 a month long-term.</li>\n\n<div><strong>401(k) plan</strong> — the company contributes 3% of your salary regardless of whether you contribute yourself.&nbsp;</div>\n<div style=\"list-style-type: revert;\"><strong>Unlimited Paid Time Off and a sick leave policy.&nbsp;</strong></div>\n<div style=\"list-style-type: revert;\"><strong>Paid Company Holidays.</strong></div>\n<div style=\"list-style-type: revert;\"><strong>Professional Development:</strong> Coverage for AWS and Anthropic certifications.</div>\n<div style=\"list-style-type: revert;\"><strong>Growth.</strong> Provectus pays for certifications such as AWS and Claude. Customer workshops, events and meetups.</div>\n</div>"
+    },
+    {
+     "text": "We’re real:",
+     "content": "\n<li style=\"list-style-type: revert;\">A person reads your application.&nbsp;We filter out AI-generated and fraudulent submissions automatically. Every application that clears that filter is read by someone on our team.</li>\n<li style=\"list-style-type: revert;\">We may ask for a quick ID verification.&nbsp;Fraudulent applications are common, and this protects real candidates.</li>\n<li style=\"list-style-type: revert;\">You’ll meet the people you’d work with. We host AI engineering events in New York and San Francisco. We'd be happy to talk in person. Your interviews are with our FDEs, and Stepan Pushkarev, Co-Founder &amp; CEO.</li>\n"
+    },
+    {
+     "text": "How we hire:",
+     "content": "\n<li>Recruitment interview.</li>\n<li>Intro conversation with one of our technical leaders (30 min). We get to know each other, tell you about Provectus and our work, and hear about your experience.</li>\n<li>A live engineering building session (1.5 hours). You analyze a business function and propose what to build and how to measure success. We expect you to use AI; we'll look at how you use it.</li>\n<li>Soft skills interview. How you work with a team and with customers.</li>\n<li>Offer discussion.</li>\n\n<div>An additional final conversation onsite with our Executive team may apply.</div>\n<div>&nbsp;</div>"
+    }
+   ],
+   "text": "AI Engineer",
+   "country": "US",
+   "workplaceType": "hybrid",
+   "opening": "",
+   "openingPlain": "",
+   "descriptionBody": "",
+   "descriptionBodyPlain": "",
+   "hostedUrl": "https://jobs.lever.co/provectus/02c52b79-5407-49d7-9b48-04971ba647fb",
+   "applyUrl": "https://jobs.lever.co/provectus/02c52b79-5407-49d7-9b48-04971ba647fb/apply"
+  },
+  {
+   "additional": "",
+   "additionalPlain": "",
+   "categories": {
+    "commitment": "Full-time",
+    "department": "Engineering",
+    "location": "New York",
+    "team": "Full stack practice - Mgrdich Minasian",
+    "allLocations": [
+     "New York",
+     "New Jersey",
+     "Connecticut",
+     "Pennsylvania"
+    ]
+   },
+   "createdAt": 1796215510765,
+   "description": "",
+   "descriptionPlain": "",
+   "id": "2165f0df-0215-4abf-81f0-72d44e059e34",
+   "lists": [
+    {
+     "text": "About Provectus:",
+     "content": "<div><strong>Full-time ·&nbsp;</strong><strong>Base $150,000–$200,000&nbsp;</strong></div>\n<p><strong>2 days/week onsite NYC (Soho), Up to 25% at customer sites</strong></p>\n<div><strong>No Visa sponsorship</strong></div>\n<div>&nbsp;</div>\n<div><strong>You build and run the AI system inside a customer engagement, and you are trusted to do it with little supervision.</strong></div>\n<div>&nbsp;</div>\n<div><strong>Provectus</strong> is a boutique AI-first systems integrator and an Anthropic Preferred Partner. We work in small, senior teams, close to each customer, and have deep experience in financial services, insurance, healthcare and life sciences. We are about 380 people in more than eight countries, and we are building New York into our East Coast hub. Service consultancy, low ego: people own the problem and care more about getting it right than about who gets the credit.</div>\n<div>&nbsp;</div>\n<div>&nbsp;</div>"
+    },
+    {
+     "text": "The role:",
+     "content": "<div>\n<div><strong>What you own.</strong></div>\n<div>The applications and integrations you build inside an engagement. You own their quality and reliability from prototype to production and after launch.</div>\n<div>&nbsp;</div>\n<div><strong>You work with.</strong></div>\n<div>End users and customer engineers; the FDE on your engagement.</div>\n</div>"
+    },
+    {
+     "text": "Why join:",
+     "content": "<div>\n<div><strong>Real AI work, for real customers, in a team you help build.</strong></div>\n<div>\n<div>\n<div>\n<div>\n<p>We are an Anthropic Preferred Partner, so Claude is at the core of the work you will do here.</p>\n<a rel=\"noopener\" href=\"https://partnerhub.claude.com/directory/partner/1784260014754x278422424249657800\">Our Claude partner profile<span aria-hidden=\"true\">→</span></a></div>\n</div>\n</div>\n\n<li><strong>Production AI at real enterprises. </strong>Your systems go live at banks, insurers and healthcare companies, built with Claude and AWS. You stay with them after launch and see what they change.</li>\n<li><strong>Anthropic Preferred Partner.</strong>&nbsp;Claude is at the core of our work, not a side experiment. You get Anthropic's partner training and certification path.</li>\n<li><strong>Varied work across industries.&nbsp;</strong>You work on many kinds of problems across financial services, insurance, healthcare and life sciences, and build experience that one product could never give you.</li>\n<li><strong>Ownership and a founding role.</strong>&nbsp;Small senior teams and direct work with the customer, so you make the calls. Early hires shape the New York hub and its culture.</li>\n\n</div>\n</div>"
+    },
+    {
+     "text": "What you will do:",
+     "content": "<p><strong>Discover and define.</strong></p>\n\n<li>Work directly with the people who use a customer’s workflow. Learn how they do the work today and what a good result looks like, then turn that into a buildable spec.</li>\n\n<div>\n<div style=\"list-style-type: none;\">\n<p><strong>Build and Deliver</strong></p>\n\n<li>Build applications and agents with Claude and other models:&nbsp;tool use, MCP servers, retrieval, and integrations with the customer’s data, identity and systems of record.</li>\n<li>Own an application from prototype to production. Write the evals first, handle failures and edge cases, and deploy with monitoring, logging and access controls in place.</li>\n<li>Test new model capabilities on real examples from the workflow, and tell the team when something new changes what is possible.</li>\n\n<div><strong>After Launch</strong></div>\n\n<li>Follow up with users after launch.&nbsp;Check the application against the agreed criteria, fix what breaks, and improve it based on what you learn.</li>\n\n<p><strong>Team and practice</strong></p>\n<div>\n\n<li>Turn what you build into reusable components, starter repos and patterns the next engagement can start from.</li>\n<li>Help shape the New York team: interviews, knowledge sharing, and how we work together in the office.</li>\n\n</div>\n</div>\n</div>"
+    },
+    {
+     "text": "Who we look for:",
+     "content": "<div>\n<div><strong>4+ years building production software.&nbsp;</strong></div>\n<div>Software you built and operated for real users after launch, not only prototypes.</div>\n<div>&nbsp;</div>\n</div>\n<div>\n<div><strong>2+&nbsp;years in a&nbsp;customer-facing role.</strong>&nbsp;</div>\n<div>&nbsp;</div>\n<div><strong>Typical backgrounds: </strong>Consulting, Professional services, startup where you sold and shipped, an embedded team</div>\n<div>&nbsp;</div>\n</div>\n<div>\n<div><strong>AI and engineering:</strong></div>\n\n<li>Hands-on experience building with LLMs and agents, including</li>\n<li>Claude and Claude Code: prompting, tool use, retrieval, evals.&nbsp;</li>\n<li>Production work is best; serious side projects count.</li>\n<li>Strong Python plus one more language such as TypeScript or Java.</li>\n<li>CI/CD, containers, infrastructure as code, and deep experience with AWS (Azure or GCP is a plus).</li>\n<li>Daily use of AI coding tools, with the judgment to review and steer what they produce.</li>\n\n<div>\n<div><strong>Customer judgment</strong></div>\n\n<li>You can run a discovery conversation with a business user and explain a technical trade-off to a manager without slides.</li>\n<li>High agency, low ego: you take a vague problem, ask the right questions, and come back with something working.</li>\n\n<div><strong>Will be a strong plus:</strong></div>\n<div>\n\n<li>Depth in at least one of the following industries: Financial services, Insurance, Healthcare, Life sciences</li>\n\n</div>\n</div>\n</div>"
+    },
+    {
+     "text": "Where this goes:",
+     "content": "<div>\n\n<li>AI Engineer → Tech Lead → FDE → Forward Deployed Executive, if you’d rather own the business outcome.</li>\n\n</div>"
+    },
+    {
+     "text": "What we offer:",
+     "content": "<div style=\"list-style-type: revert;\"><strong>Build products</strong>, not only client projects.</div>\n<div style=\"list-style-type: revert;\"><strong>Full-time.</strong></div>\n<div style=\"list-style-type: revert;\"><strong>Logistics. </strong>Hybrid model -&nbsp;at least 2 days a week in our NYC office (Soho).&nbsp;</div>\n<div><strong>US work authorization required</strong>; we do not sponsor visas.</div>\n<div style=\"list-style-type: revert;\"><strong>Base salary </strong>$150k–$200k. The salary range is determined through interviews and a review of the education, experience, knowledge, skills, and abilities of the applicant, and alignment with market data.</div>\n<div style=\"list-style-type: revert;\"><strong>Health Insurance:&nbsp;</strong></div>\n\n<li>&nbsp;Medical: $0 in-network deductible, no referral needed for specialists, preventive care and virtual visits at no charge.</li>\n<li>&nbsp;Dental: up to $3,500 per person each year, orthodontics for adults and children.</li>\n<li>&nbsp;Vision: yearly eye exam plus a frame or contact lens allowance.</li>\n\n<div><strong>Life and AD&amp;D, short- and long-term disability</strong>, paid 100% by Provectus.</div>\n\n<li>&nbsp;Life and AD&amp;D: $150,000.</li>\n<li>&nbsp;Disability: 60% of your pay, up to $2,500 a week short-term and $15,000 a month long-term.</li>\n\n<div><strong>401(k) plan</strong> — the company contributes 3% of your salary regardless of whether you contribute yourself.&nbsp;</div>\n<div style=\"list-style-type: revert;\"><strong>Unlimited Paid Time Off and a sick leave policy.&nbsp;</strong></div>\n<div style=\"list-style-type: revert;\"><strong>Paid Company Holidays.</strong></div>\n<div style=\"list-style-type: revert;\"><strong>Professional Development:</strong> Coverage for AWS and Anthropic certifications.</div>\n<div style=\"list-style-type: revert;\"><strong>Growth.</strong> Provectus pays for certifications such as AWS and Claude. Customer workshops, events and meetups.</div>"
+    },
+    {
+     "text": "We’re real:",
+     "content": "<div>\n\n<li style=\"list-style-type: revert;\">A person reads your application.&nbsp;We filter out AI-generated and fraudulent submissions automatically. Every application that clears that filter is read by someone on our team.</li>\n<li style=\"list-style-type: revert;\">We automatically filter fraudulent and fully AI-written applications. Use AI however you like in your work and in our interview; write your application answers yourself.</li>\n<li style=\"list-style-type: revert;\">We may ask for a quick ID verification.&nbsp;Fraudulent applications are common, and this protects real candidates.</li>\n<li style=\"list-style-type: revert;\">You’ll meet the people you’d work with. We host AI engineering events in New York and San Francisco. We'd be happy to talk in person. Your interviews are with our FDEs, and Stepan Pushkarev, Co-Founder &amp; CEO.</li>\n\n</div>"
+    },
+    {
+     "text": "How we hire:",
+     "content": "\n<li>Recruitment interview.</li>\n<li>Intro conversation with one of our technical leaders (30 min). We get to know each other, tell you about Provectus and our work, and hear about your experience.</li>\n<li>A live engineering building session (1.5 hours). You analyze a business function and propose what to build and how to measure success. We expect you to use AI; we'll look at how you use it.</li>\n<li>Soft skills interview. How you work with a team and with customers.</li>\n<li>Offer discussion.</li>\n\n<div>An additional final conversation onsite with our Executive team may apply.</div>\n<div>&nbsp;</div>"
+    }
+   ],
+   "text": "AI Engineer",
+   "country": "US",
+   "workplaceType": "hybrid",
+   "opening": "",
+   "openingPlain": "",
+   "descriptionBody": "",
+   "descriptionBodyPlain": "",
+   "hostedUrl": "https://jobs.lever.co/provectus/2165f0df-0215-4abf-81f0-72d44e059e34",
+   "applyUrl": "https://jobs.lever.co/provectus/2165f0df-0215-4abf-81f0-72d44e059e34/apply"
+  }
+ ]
+}
