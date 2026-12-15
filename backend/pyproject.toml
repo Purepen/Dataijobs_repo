@@ -1,0 +1,29 @@
+[project]
+name = "dataijob"
+version = "0.1.0"
+description = "Dataijob backend: job ingestion pipeline and public API"
+authors = [
+    { name = "Purepen", email = "66730885+Purepen@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.21.0",
+    "fastapi>=0.168.1",
+    "geonamescache>=3.0.2",
+    "psycopg[binary]>=3.3.10",
+    "pycountry>=26.2.16",
+    "requests>=2.34.2",
+    "uvicorn>=0.57.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.25,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

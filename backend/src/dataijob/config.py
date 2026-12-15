@@ -1,0 +1,56 @@
+"""Settings from the environment, with .env in the repo root as a fallback (real environment variables win).
+
+Rule (GUARDRAILS 1.2): a value that does not exist yet stays empty/None. Nothing here invents a URL, key or cap.
+"""
+import os
+from pathlib import Path
+
+PACKAGE = Path(__file__).resolve().parent          # backend/src/dataijob
+BACKEND = PACKAGE.parent.parent                    # backend/
+ROOT = BACKEND.parent                              # repo root (holds .env)
+DATA = BACKEND / "data"                            # versioned registry files (companies.json, golden set)
+
+
+def _load_dotenv(path: Path) -> None:
+    """KEY=value lines; '#' comments and blank values ignored. Same behaviour as job_search's loader."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        key, sep, value = line.strip().partition("=")
+        value = value.strip().strip("\"'")
+        if sep and key and not key.startswith("#") and value:
+            os.environ.setdefault(key.strip(), value)
+
+
+_load_dotenv(ROOT / ".env")
+
+
+def _str(name: str) -> str | None:
+    v = os.environ.get(name, "").strip()
+    return v or None
+
+
+def _num(name: str, cast, default=None):
+    v = _str(name)
+    return cast(v) if v is not None else default
+
+
+DATABASE_URL = _str("DATABASE_URL")
+ANTHROPIC_API_KEY = _str("ANTHROPIC_API_KEY")
+LLM_DAILY_CAP = _num("LLM_DAILY_CAP", int)          # None until set from the Day 4.4 estimate
+REFRESH_HOURS = _num("REFRESH_HOURS", float, 6.0)   # D8: chosen default
+SITE_URL = _str("SITE_URL")                         # D17: empty until a domain exists
+BOT_CONTACT_URL = _str("BOT_CONTACT_URL")
+
+ADZUNA_APP_ID = _str("ADZUNA_APP_ID")
+ADZUNA_APP_KEY = _str("ADZUNA_APP_KEY")
+CAREERJET_AFFID = _str("CAREERJET_AFFID")
+JOOBLE_KEY = _str("JOOBLE_KEY")
+
+INGEST_WORKERS = _num("INGEST_WORKERS", int, 6)     # job_search OOM'd a 1 GB container at 16 (2026-10-12)
+
+
+def user_agent() -> str:
+    """D17: no personal data. The contact URL is appended only when it exists."""
+    ua = "Dataijob-bot/0.1"
+    return f"{ua} (+{BOT_CONTACT_URL})" if BOT_CONTACT_URL else ua
