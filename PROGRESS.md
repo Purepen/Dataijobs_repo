@@ -17,11 +17,11 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 2 complete (2026-12-15). Next: **3.1 Taxonomy module**.
+Day 3: 3.1–3.4 passed; **3.5 waiting on the user's review** of `backend/data/golden_titles.csv` (guide: `backend/data/GOLDEN_REVIEW.md`). Day 4 (4.3) cannot start until it is reviewed; 4.1–4.2 can.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
-- Repo `https://github.com/Purepen/Dataijobs_repo.git` added as `origin`, **not pushed**: an unauthenticated request to its GitHub page returned HTTP 200, i.e. the repo is **public**, while the plan assumed private. User to decide: make it private, or confirm pushing publicly.
+- Repo `https://github.com/Purepen/Dataijobs_repo.git` added as `origin`, **not pushed**. User asked (2026-12-15) to make it private; Claude cannot (no `gh`, no token). Re-checked at end of Day 3: page still returns HTTP 200 without login = still public. Push only after it returns 404.
 - ~~`ANTHROPIC_API_KEY` for Day 4~~ — present in `.env` (length checked only; not yet used in a call).
 - Review the golden set at 3.5.
 - Adzuna / Careerjet / Jooble keys for 12.4 (optional; skipped if absent).
@@ -111,3 +111,50 @@ interval, several Salary components, min > max, or bad currency → None. `uv ru
 Unverified: Recruitee periods other than `month`, Lever intervals other than `per-year-salary` (they return None until seen).
 
 Corrected in PLAN: 5.4 Watch claimed Greenhouse returns an empty 200 for removed boards — not observed; it returns 404.
+
+## Day 3 — Taxonomy and normalisation — 2026-12-15 — 3.1–3.4 passed, 3.5 waiting on user
+
+job_search: HEAD `aac0fc6`, 0 changed files at end of day. All job_search reads were `?mode=ro`.
+
+**3.1 Taxonomy — passed.** `taxonomy.py`: 10 roles (D5), 6 seniority keys (D6 incl. `unknown`), 7 region keys.
+`python -m dataijob.taxonomy --export > web/src/taxonomy.json` → `{'roles': 10, 'seniority': 6, 'regions': 7}`;
+`tests/test_taxonomy.py` → 3 passed (counts, unique URL-safe slugs, role/region slugs don't collide).
+Decided: slugs (`ai-engineer`, `mlops-engineer`, …) — they become public URLs.
+
+**3.2 Title rules — passed.** Survey: 28,878 distinct titles in job_search; "agent" 390, "analyst" 800,
+head/director/VP 1,658, annotation/trainer/rater 129. `classify_rules.py` precision-first; job_search `RELEVANT` and
+`EXCLUDE_TITLE` not ported (reasons in module docstring).
+Sampling rule output found real false positives ("AI Sales Engineer, EMEA", "Director, Enterprise Sales (AI & Digital
+Natives)", "Director, AI-Enabled Fraud Prevention…", "Solutions Architect, AI/Cloudflare Developer Platform") → rules
+tightened; all kept as regression tests. A failing test caught "Data Annotation Specialist, Data Science" labelled
+data_scientist → split ALWAYS_OUT from context exclusions (code was wrong, not the test).
+Integrity incident: I had shortened one real title in a test ("Head of Sales Data Science & Analytics"); restored the
+verbatim "Senior Manager, Head of Sales Data Science & Analytics " and added a check: 66/66 test titles exist verbatim
+in the DB. Final distribution over 28,878 titles: yes 1,625, ambiguous 2,884 (10.0 %), no 24,369.
+Seniority bug found while building 3.5: "Product Manager" counted as lead_plus via "manager" → fixed, 2 real-title tests.
+
+**3.3 Location normaliser — passed.** 6,880 distinct location strings surveyed. Libraries inspected, not assumed:
+geonamescache 34,006 cities (min pop 0 → filtered to ≥ 15,000), continent codes, 51 US states; pycountry 13 CA
+subdivisions; pycountry lookup fails for "UK", "Turkey", "Russia", "Ivory Coast", "Perú", "Deutschland" → small alias
+table limited to spellings seen in data + geonames country names.
+Decided (logged in module): city→country only if top population ≥ 10× the next (Cambridge UK 145,674 / CA 129,920 / US
+110,402 → unknown); bare "Remote" = no region (only worldwide/anywhere/global → remote_worldwide); Western Asia (UN M49,
+18 codes) → `other`, not APAC.
+**Schema change:** `migrations/002_regions_array.sql` — `region text` → `regions text[]` + GIN (a job can be in several
+regions). migrate → applied 1, then 0.
+Review of 90 real outputs found 5 bugs (UK as 2-letter code, "Remote- Canada", "+ 3 more", "Office", word-strip) → fixed.
+Over all 6,880 strings (before fixes): 969 without a country, 853 without a region; run time 0.9 s after a 2.1 s index build.
+`tests/test_normalise_location.py`: 66 distinct verbatim strings (verbatim check passes) → 187 passed in total.
+
+**3.4 Description cleaning — passed.** `nh3` 0.3.8 (API read via `help(nh3.clean)`), allow-list p/br/ul/ol/li/strong/b/
+em/i/h2–h4/a/blockquote, `href` only, http/https/mailto, `rel="nofollow noopener noreferrer"`; script/style/iframe/svg…
+dropped with content. Snippet ≤ 300 chars, word boundary, "…". Tested on every captured fixture description across
+8 ATS (≥ 25 descriptions) + hostile HTML → 251 passed.
+
+**3.5 Golden set — NOT DONE: waiting on the user.** `scripts/build_golden_set.py` (seed 20261215, test titles excluded):
+300 rows = 80 rules-yes (8 per role), 120 ambiguous (**is_data_ai/role left empty on purpose** — these are the LLM's
+cases; pre-filling them would make 4.3 circular), 60 rules-no with data/AI words, 40 rules-no plain.
+Deviation from PLAN wording ("200 matching data/AI words, 100 not"): 260 rows carry data/AI words; decided because the
+precision traps are the informative "no" rows.
+`tests/test_golden.py` → shape passes; label checks and rules-only report **skip** ("300 of 300 rows lack reviewed_by=user").
+Suite: 254 passed, 2 skipped.

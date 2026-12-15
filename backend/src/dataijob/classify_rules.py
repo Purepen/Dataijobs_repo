@@ -89,8 +89,9 @@ NON_DATA_ANALYST = _rx(r"\b(security|soc|threat|fp&a|financial|finance|credit|ri
 
 SENIORITY_RULES: list[tuple[str, re.Pattern]] = [   # priority order; the first match wins
     ("intern", _rx(r"\bintern(ship)?\b|\bwerkstudent\w*|\bworking student\b|\bpraktik\w*|\bco-?op\b|\bapprentice\w*")),
-    ("lead_plus", _rx(r"\b(lead|principal|staff|head|director|vp|vice president|chief|distinguished|fellow|manager)\b|"
-                      r"\bstaff\+")),
+    # "manager" counts only for people managers: a Product / Program / Project Manager is a role, not a level
+    ("lead_plus", _rx(r"\b(lead|principal|staff|head|director|vp|vice president|chief|distinguished|fellow)\b|\bstaff\+|"
+                      r"(?<!product )(?<!program )(?<!programme )(?<!project )\bmanager\b")),
     ("senior", _rx(r"\bsenior\b|\bsr\.?(?=\s|$|/)|\bsnr\b")),
     ("mid", _rx(r"\bmid([- ]level)?\b|\bintermediate\b")),
     ("junior", _rx(r"\bjunior\b|\bjr\.?(?=\s|$)|\bentry[- ]level\b|\bgraduate\b|\bnew grad\b|\btrainee\b")),

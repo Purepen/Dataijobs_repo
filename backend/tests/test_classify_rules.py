@@ -95,6 +95,8 @@ def test_at_least_forty_real_titles():
     ("Data Scientist Manager", "lead_plus"),
     ("Intermediate Security Analyst, Vulnerability Operations  (North America)", "mid"),
     ("Data Engineer", "unknown"),
+    ("Senior Forward Deployed Product Manager", "senior"),        # product manager is a role, not a level
+    ("Senior Engineering Manager, Grafana Frontend | USA | Remote", "lead_plus"),
 ])
 def test_seniority(title, level):
     assert seniority(title) == level
