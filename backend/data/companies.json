@@ -2986,6 +2986,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Abundant",
+   "ats": "ashby",
+   "slug": "abundant",
+   "website": "abundant.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Accord",
    "ats": "ashby",
    "slug": "accord",
@@ -3082,6 +3090,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Anara",
+   "ats": "ashby",
+   "slug": "anara",
+   "website": "anara.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Andromeda Surgical",
    "ats": "ashby",
    "slug": "andromedasurgical",
@@ -3114,6 +3130,22 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Anthrogen",
+   "ats": "ashby",
+   "slug": "anthrogen",
+   "website": "anthrogen.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Apolink",
+   "ats": "ashby",
+   "slug": "apolink",
+   "website": "apolink.space",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Apollo.io",
    "ats": "ashby",
    "slug": "apollo",
@@ -3135,6 +3167,14 @@
    "slug": "aragorn",
    "website": "aragorn.ai",
    "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Archil",
+   "ats": "ashby",
+   "slug": "archil",
+   "website": "archil.com",
+   "status": "active",
    "discovered_via": "yc"
   },
   {
@@ -3362,6 +3402,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Bild AI",
+   "ats": "ashby",
+   "slug": "bild-ai",
+   "website": "bild.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "BillionToOne",
    "ats": "ashby",
    "slug": "billiontoone",
@@ -3466,6 +3514,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Brighterway",
+   "ats": "ashby",
+   "slug": "brighterway",
+   "website": "brighterway.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Broccoli AI",
    "ats": "ashby",
    "slug": "broccoli",
@@ -3543,6 +3599,14 @@
    "slug": "captivateiq",
    "website": "captivateiq.com",
    "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Capy",
+   "ats": "ashby",
+   "slug": "capy",
+   "website": "capy.ai",
+   "status": "active",
    "discovered_via": "yc"
   },
   {
@@ -3650,6 +3714,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "ClaimSorted",
+   "ats": "ashby",
+   "slug": "claimsorted",
+   "website": "claimsorted.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Clarion",
    "ats": "ashby",
    "slug": "clarion",
@@ -3662,6 +3734,14 @@
    "ats": "ashby",
    "slug": "classdojo",
    "website": "classdojo.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Clearly AI",
+   "ats": "ashby",
+   "slug": "clearly-ai",
+   "website": "clearly-ai.com",
    "status": "watchlist",
    "discovered_via": "yc"
   },
@@ -3778,6 +3858,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Conveo",
+   "ats": "ashby",
+   "slug": "conveo",
+   "website": "conveo.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Converge",
    "ats": "teamtailor",
    "slug": "converge",
@@ -3826,6 +3914,30 @@
    "discovered_via": "yc"
   },
   {
+   "name": "CrowdVolt",
+   "ats": "ashby",
+   "slug": "crowdvolt",
+   "website": "crowdvolt.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Crustdata",
+   "ats": "ashby",
+   "slug": "crustdata",
+   "website": "crustdata.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "CTGT",
+   "ats": "ashby",
+   "slug": "ctgt",
+   "website": "ctgt.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Culdesac",
    "ats": "lever",
    "slug": "culdesac",
@@ -3854,6 +3966,22 @@
    "ats": "ashby",
    "slug": "datafold",
    "website": "datafold.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Dataleap",
+   "ats": "ashby",
+   "slug": "dataleap",
+   "website": "dataleap.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "David AI",
+   "ats": "ashby",
+   "slug": "david-ai",
+   "website": "withdavid.ai",
    "status": "active",
    "discovered_via": "yc"
   },
@@ -3914,10 +4042,34 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Diode Computers, Inc.",
+   "ats": "ashby",
+   "slug": "diode",
+   "website": "diode.computer",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "d_model",
+   "ats": "ashby",
+   "slug": "dmodel",
+   "website": "dmodel.ai",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Docker",
    "ats": "ashby",
    "slug": "docker",
    "website": "docker.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Dodo",
+   "ats": "ashby",
+   "slug": "dodo",
+   "website": "dodo.ai",
    "status": "active",
    "discovered_via": "yc"
   },
@@ -4098,6 +4250,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Fazeshift",
+   "ats": "ashby",
+   "slug": "fazeshift",
+   "website": "fazeshift.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Feanix Biotechnologies",
    "ats": "greenhouse",
    "slug": "feanixbiotechnologies",
@@ -4138,6 +4298,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "FINNY AI",
+   "ats": "ashby",
+   "slug": "finny",
+   "website": "finny.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Fintual",
    "ats": "lever",
    "slug": "fintual",
@@ -4150,6 +4318,14 @@
    "ats": "ashby",
    "slug": "firecrawl",
    "website": "firecrawl.dev",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "FirstWork",
+   "ats": "ashby",
+   "slug": "firstwork",
+   "website": "firstwork.com",
    "status": "active",
    "discovered_via": "yc"
   },
@@ -4202,6 +4378,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Flowtel",
+   "ats": "ashby",
+   "slug": "flowtel",
+   "website": "flowtel.ai",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
    "name": "FlutterFlow",
    "ats": "ashby",
    "slug": "flutterflow",
@@ -4214,6 +4398,14 @@
    "ats": "lever",
    "slug": "fly",
    "website": "fly.io",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Forerunner",
+   "ats": "ashby",
+   "slug": "forerunner",
+   "website": "tryforerunner.com",
    "status": "watchlist",
    "discovered_via": "yc"
   },
@@ -4626,6 +4818,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Innate",
+   "ats": "ashby",
+   "slug": "innate",
+   "website": "innate.bot",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Instacart",
    "ats": "greenhouse",
    "slug": "instacart",
@@ -4710,6 +4910,14 @@
    "ats": "ashby",
    "slug": "kalshi",
    "website": "kalshi.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Kastle",
+   "ats": "ashby",
+   "slug": "kastle",
+   "website": "kastle.ai",
    "status": "active",
    "discovered_via": "yc"
   },
@@ -4978,6 +5186,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Mem0",
+   "ats": "ashby",
+   "slug": "mem0",
+   "website": "mem0.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Meru Health",
    "ats": "greenhouse",
    "slug": "meruhealth",
@@ -5086,6 +5302,14 @@
    "ats": "recruitee",
    "slug": "momomedical",
    "website": "momomedical.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Moreta",
+   "ats": "ashby",
+   "slug": "moreta",
+   "website": "moretapay.com",
    "status": "watchlist",
    "discovered_via": "yc"
   },
@@ -5474,6 +5698,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Pharos",
+   "ats": "ashby",
+   "slug": "pharos",
+   "website": "pharos.health",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Phase Biolabs",
    "ats": "ashby",
    "slug": "phasebiolabs",
@@ -5666,6 +5898,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Pulse",
+   "ats": "ashby",
+   "slug": "pulse",
+   "website": "runpulse.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Pure",
    "ats": "ashby",
    "slug": "pure",
@@ -5686,6 +5926,14 @@
    "ats": "lever",
    "slug": "quartzy",
    "website": "quartzy.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Quetzal",
+   "ats": "greenhouse",
+   "slug": "quetzal",
+   "website": "getquetzal.com",
    "status": "watchlist",
    "discovered_via": "yc"
   },
@@ -5786,6 +6034,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Reform",
+   "ats": "ashby",
+   "slug": "reform",
+   "website": "reformhq.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Relace",
    "ats": "ashby",
    "slug": "relace",
@@ -5842,6 +6098,22 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Revise Robotics",
+   "ats": "ashby",
+   "slug": "reviserobotics",
+   "website": "reviserobotics.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Revyl",
+   "ats": "ashby",
+   "slug": "revyl",
+   "website": "revyl.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Rigetti Computing",
    "ats": "lever",
    "slug": "rigetti",
@@ -5878,6 +6150,30 @@
    "ats": "ashby",
    "slug": "safetykit",
    "website": "safetykit.com",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Saffron",
+   "ats": "teamtailor",
+   "slug": "saffron",
+   "website": "saffron.sh",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Sage Care",
+   "ats": "ashby",
+   "slug": "sagecare",
+   "website": "sagecare.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "SalesPatriot",
+   "ats": "ashby",
+   "slug": "salespatriot",
+   "website": "salespatriot.com",
    "status": "active",
    "discovered_via": "yc"
   },
@@ -5986,6 +6282,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Simple AI",
+   "ats": "ashby",
+   "slug": "simple-ai",
+   "website": "usesimple.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Simplify",
    "ats": "ashby",
    "slug": "simplify",
@@ -6090,11 +6394,27 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Sorcerer",
+   "ats": "ashby",
+   "slug": "sorcerer",
+   "website": "sorcerer.earth",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "SOUNDBOKS",
    "ats": "recruitee",
    "slug": "soundboks",
    "website": "soundboks.com",
    "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Spaceium Inc",
+   "ats": "greenhouse",
+   "slug": "spaceium",
+   "website": "spaceium.com",
+   "status": "active",
    "discovered_via": "yc"
   },
   {
@@ -6274,6 +6594,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Symphony",
+   "ats": "greenhouse",
+   "slug": "symphony",
+   "website": "getsymphony.co",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Synapticure",
    "ats": "lever",
    "slug": "synapticure",
@@ -6346,6 +6674,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "telli",
+   "ats": "ashby",
+   "slug": "telli",
+   "website": "telli.com",
+   "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
    "name": "Tennr",
    "ats": "ashby",
    "slug": "tennr",
@@ -6383,6 +6719,14 @@
    "slug": "thndr",
    "website": "thndr.app",
    "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Thunder Compute",
+   "ats": "ashby",
+   "slug": "thundercompute",
+   "website": "thundercompute.com",
+   "status": "active",
    "discovered_via": "yc"
   },
   {
@@ -6498,6 +6842,14 @@
    "discovered_via": "yc"
   },
   {
+   "name": "Unusual",
+   "ats": "lever",
+   "slug": "unusual",
+   "website": "unusual.ai",
+   "status": "active",
+   "discovered_via": "yc"
+  },
+  {
    "name": "UpCodes",
    "ats": "ashby",
    "slug": "upcodes",
@@ -6519,6 +6871,14 @@
    "slug": "usergems",
    "website": "usergems.com",
    "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Usul",
+   "ats": "ashby",
+   "slug": "usul",
+   "website": "usul.com",
+   "status": "active",
    "discovered_via": "yc"
   },
   {
@@ -6551,6 +6911,14 @@
    "slug": "Vendease",
    "website": "vendease.com",
    "status": "watchlist",
+   "discovered_via": "yc"
+  },
+  {
+   "name": "Vera Health",
+   "ats": "ashby",
+   "slug": "verahealth",
+   "website": "vera-health.ai",
+   "status": "active",
    "discovered_via": "yc"
   },
   {

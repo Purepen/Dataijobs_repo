@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. **Day 5 complete (all 5 stages).** Worker running in Docker every 6 h. Next: **6.1 Probe runner**.
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). Registry: 554 active / 332 watchlist. Next: resume the YC probe, then **7.1 Common Crawl**.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -326,3 +326,56 @@ in runs 2 and 3 (1,950 vs 1,947; 1,962 vs 1,959); the 40 largest feeds have no r
 probably a repeated URL in a smaller feed — not verified.
 Claude's answers vary for near-identical "Forward Deployed Engineer" postings (16 yes / 9 no across 25 descriptions) —
 the classifier risk already recorded in PLAN.
+
+## Day 6 — Company discovery I — 2026-12-16 — 6.1, 6.3, 6.4 passed; 6.2 partial
+
+**6.1 Probe runner — passed.** `discovery/probe.py` (+ migration 004 `discovery_state`): slug variants from name,
+website domain and job_search's own hints (`candidates.py`, read with `ast.literal_eval`, never executed); per-host
+limits; each candidate saved as it finishes. Resume check: 15 seeds probed, re-run → "already probed 15; to probe 0".
+Seed reproduction (definitions fixed before measuring: reproduced = same ATS + slug as job_search recorded; rate over
+recorded boards still alive today): **339 / 348 = 97.4 %** (worst case with the 2 still-rate-limited Workable seeds
+counted as failures: 339 / 350 = 96.9 %) ≥ 95 %. 21 recorded boards are gone since October; 9 mismatches are companies
+with a second live board (Binance lever→greenhouse, Ramp ashby→greenhouse, Webflow, Visier …).
+
+**6.2 YC candidates — PARTIAL (stopped by the user's request to finish now; resumable).** yc-oss list: 6,416 companies
+(was 6,417 on 2026-12-14); decided: probe only status Active/Public (4,409) — inactive/acquired companies don't hire.
+Probed **2,975 / 4,409**: found 679, empty 90, not_found 2,194, error 12. Found per ATS: ashby 412, greenhouse 125,
+lever 50, smartrecruiters 29, personio 26, teamtailor 22, recruitee 14, lever_eu 1. Hit rate 25.8 % (found+empty).
+Remaining 1,434 resume with: `uv run python -m dataijob.discovery.probe --source yc --keep-awake`, then `reverify`,
+then `promote`.
+Problems found and fixed during the run:
+- Workable: 30 × HTTP 429 in the seed run, then 429 with `Retry-After: 0` for every request (temporary block). Fixes:
+  429 waits Retry-After (0/missing → back off 5 s, 10 s … ≤ 30 s, 5 extra tries), Workable 1 request at a time ≥ 1 s
+  apart, and **Workable excluded from YC probing** (≈ 13,000 guesses at 1/s); Workable boards come via 7.1 (known slugs).
+- Throughput collapse (3–20 candidates/min): (a) every worker queued on the first ATS → per-candidate shuffled order
+  (seeded by key); (b) **each new TLS connection reloaded the CA bundle: `load_verify_locations` ≈ 1.7 s CPU each**
+  (cProfile: one not-found candidate 52.3 s wall / 13.6 s CPU). Fix: one shared SSL context in `ats.session()`;
+  self-signed / wrong-host / expired badssl.com certificates still rejected; same candidate now 16.3 s / 0.1 s CPU.
+  Also speeds up the 6-hourly pipeline (worker rebuilt).
+- The PC slept at 16:00:54 UTC (Kernel-Power event 42) and resumed 19:00; the probe hung on dead connections →
+  `--keep-awake` (SetThreadExecutionState for the process only; power settings unchanged).
+- Teamtailor drops connections under bursts → 2 at a time, ≥ 0.15 s apart. Final pace ~20–30 candidates/min, limited
+  by the network (requests 1–1.5 s; google.com took 9.9 s once).
+
+**6.3 Identity check — passed.** `discovery/verify.py`: candidate's own domain on the board → accepted; distinctive
+board-name match → accepted; short single-word names (≤ 6 letters) never accepted on a name alone; mismatched board
+name → rejected. Regression test with job_search's 5 wrong matches, using board names fetched live (greenhouse/grey
+"GREY ", greenhouse/remote "General Assembly Remote Jobs ", greenhouse/celonis "Celonis", greenhouse/carbon 404,
+lever/copia no name) → all 5 rejected or needs_review. A test caught a bug (all-generic "Remote Inc" counted as
+distinctive) — code fixed.
+First pass left 315 of 693 YC boards in needs_review (185 Ashby: no board name, domain absent from descriptions).
+Found: public board pages link the company site (legora/exa/kalshi on Ashby, palantir on Lever, prewave on Personio all
+contain their domain) → board page added as evidence + `discovery/reverify.py`: 127 + 20 boards accepted on domain
+evidence; random sample of 10 checked by eye, all correct. Held back correctly e.g. two YC "Clear" companies
+(getclearapp.com, clear.in) vs greenhouse/clear = "CLEAR - Corporate".
+YC identity now: accepted 546, needs_review 209, rejected 14.
+
+**6.4 Relevance filter + registry — passed.** `discovery/promote.py`: active = accepted + (≥ 1 rules-data/AI title or a
+YC AI/data tag; tag list read from the data, "Data Labeling" and "AI-Enhanced Learning" excluded); watchlist = accepted
+without signal or empty; rejected/needs_review never added → `backend/data/discovery_review.json` (223 boards, incl.
+non-YC). Idempotent (ON CONFLICT DO NOTHING). **Registry: 554 active / 332 watchlist** (seed 299 + 72; YC 255 + 260).
+`companies.json` regenerated. Suite: 295+ passed.
+
+Unverified / open: seed rows can't be identity-checked by domain (job_search kept no websites) — they keep their
+October status; 223 boards await a human look; Ramp/Webflow/Visier-style second boards were not added for seed
+companies (dedupe would merge their jobs anyway).
