@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). 4.3a passed (development). Next: user picks the prompt to freeze, then **4.3b**.
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). 4.3a passed; prompt **v2 frozen** (user). 4.3b: `golden_v2.csv` built, **waiting on the user's review**. Next: 4.3c.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -236,3 +236,14 @@ reliably. Remaining errors are near-identical titles the user labelled different
 Tokyo" no vs "Senior Forward Deployed Engineer (AI Agent)" yes) — further prompt tuning would fit the dev set itself.
 Spend today: ledger 20 calls, 59,397 input / 19,878 output tokens (≈ $0.016 at the skill's listed prices) + the
 4,417-token call's unknown output.
+
+**Prompt frozen (user, 2026-12-16):** v2 "strict" chosen for 4.3c over v3; `PROMPT_VERSION = 2`.
+
+**4.3b Golden set v2 — built, waiting on user review.** `scripts/build_golden_v2.py` (seed 20261216): live fetch of
+the 284 active seed companies on ATS with list descriptions → 284/284 fetched, 0 failed, 14,330 candidate titles (dev
+titles excluded, description ≥ 300 chars). Sample: 120 rules-ambiguous + 30 rules-yes + 30 rules-no-with-signal = 180
+rows from 98 companies. Verified: 0 overlap with dev, 0 duplicate titles, ≤ 3 per company, excerpts 978–999 chars,
+180/180 labels empty (no pre-fill at all this time). Guide: `backend/data/GOLDEN_V2_REVIEW.md` (asks the user to name any
+AI tool that assists). Tests: v2 shape/no-overlap passes; label validity skips until reviewed. Suite passes.
+Known limitation, recorded before the test: excerpts are the first ~1,000 characters and often begin with company
+boilerplate ("About Anthropic …"), so the classifier may see little of the role itself. Not changed after the freeze.

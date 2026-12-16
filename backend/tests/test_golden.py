@@ -52,3 +52,25 @@ def test_rules_only_report():
     sen_acc = sum(r["seniority"] == classify(r["title"]).seniority for r in rows) / len(rows)
     print(f"\nrules decided {len(decided)}/300 (ambiguous {300 - len(decided)}); "
           f"is_data_ai precision {precision:.1%}; role accuracy {role_acc:.1%}; seniority accuracy {sen_acc:.1%}")
+
+
+# --- golden set v2 (PLAN 4.3b): held-out acceptance set ---------------------------------------------------------------
+GOLDEN_V2 = config.DATA / "golden_v2.csv"
+
+
+def test_golden_v2_shape_and_no_dev_overlap():
+    from dataijob.classify_llm import norm_title
+    rows = list(csv.DictReader(open(GOLDEN_V2, encoding="utf-8-sig", newline="")))
+    assert len(rows) == 180
+    dev = {norm_title(r["title"]) for r in load()}
+    assert not [r["title"] for r in rows if norm_title(r["title"]) in dev]
+    assert all(len(r["description_excerpt"]) >= 300 for r in rows)
+
+
+def test_golden_v2_labels_valid_once_reviewed():
+    rows = list(csv.DictReader(open(GOLDEN_V2, encoding="utf-8-sig", newline="")))
+    _reviewed_or_skip(rows)
+    for r in rows:
+        assert r["is_data_ai"] in ("yes", "no"), r
+        assert (r["role"] in taxonomy.ROLE_KEYS) if r["is_data_ai"] == "yes" else r["role"] == "", r
+        assert r["seniority"] in taxonomy.SENIORITY_KEYS, r
