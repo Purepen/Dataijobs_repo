@@ -8,6 +8,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "anthropic>=2.21.0",
+    "duckdb>=2.0.1",
     "fastapi>=0.168.1",
     "geonamescache>=3.0.2",
     "nh3>=0.3.8",

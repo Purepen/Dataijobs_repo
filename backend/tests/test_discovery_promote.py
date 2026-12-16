@@ -22,3 +22,8 @@ def test_unverified_or_missing_boards_are_never_added():
 
 def test_empty_accepted_board_is_watchlist():
     assert decide(r(status="empty", data_ai_yes=0)) == "watchlist"
+
+
+def test_ai_list_companies_count_as_tagged():
+    assert decide(r(meta={"ai_list": True})) == "active"
+    assert decide(r(meta={"ai_list": False})) == "watchlist"

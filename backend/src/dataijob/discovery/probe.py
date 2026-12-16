@@ -248,14 +248,23 @@ def keep_awake() -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--keep-awake", action="store_true")
-    ap.add_argument("--source", choices=["seed", "yc"], required=True)
+    ap.add_argument("--source", choices=["seed", "yc", "lists"], required=True)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--order", choices=list(ORDERS), default="default")
     ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args(argv)
     if a.keep_awake:
         keep_awake()
-    cands = seed_candidates() if a.source == "seed" else yc_candidates()
+    if a.source == "lists":
+        from .lists import candidates as list_candidates
+        with db.connect() as conn:
+            probed = {r["domain"] for r in conn.execute(
+                "SELECT domain FROM discovery_state WHERE domain IS NOT NULL").fetchall()}
+        cands, report = list_candidates(probed)
+        for repo, r in report.items():
+            print(f"list {repo} @ {r['commit'][:12]}: parsed {r['parsed']}, new candidates {r['new_candidates']}")
+    else:
+        cands = seed_candidates() if a.source == "seed" else yc_candidates()
     if a.limit:
         cands = cands[: a.limit]
     run(cands, ORDERS[a.order], a.workers, shuffle=a.order == "default")

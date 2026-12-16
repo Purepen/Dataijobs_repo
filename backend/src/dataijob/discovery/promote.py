@@ -27,7 +27,8 @@ def decide(row: dict) -> str | None:
         return None
     if row["status"] == "empty":
         return "watchlist"
-    tagged = bool(AI_TAGS & set((row.get("meta") or {}).get("tags") or []))
+    meta = row.get("meta") or {}
+    tagged = bool(AI_TAGS & set(meta.get("tags") or [])) or bool(meta.get("ai_list"))   # YC tags, or an AI list (7.3)
     return "active" if (row["data_ai_yes"] or 0) >= 1 or tagged else "watchlist"
 
 
