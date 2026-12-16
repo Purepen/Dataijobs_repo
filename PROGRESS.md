@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). Registry: 1,708 active / 3,239 watchlist. **Day 7 PAUSED by the user (low battery), 2026-12-16 ~21:00 UTC** — worker stopped, nothing running. Next when the user says go: `docker compose start worker`, then 7.4 run.
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). **Day 7R (package refactor) complete.** Day 7 continues in 20-minute chunks (D21). Order (D20): **Day 9 next**, chunks in between; 7.4 when on power. Worker still stopped (user's battery pause).
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -410,3 +410,41 @@ skipping") was stopped at the user's request (low battery) during fetching; noth
 would later get listed_at = first_seen and flood "newest", D7); run 7 marked interrupted. Docker worker stopped so no
 scheduled run starts. LLM_WORKERS raised 4 → 8 for the bigger registry (not yet exercised).
 Known gap: Ashby/Lever/Personio CC boards are named by slug (e.g. "openai") until a display name is fetched.
+
+## Day 7R — Package refactor — 2026-12-16 — all 5 stages passed
+
+User: "run the chunks and continue … factor the refactoring in our plans". PLAN gained D20 (work order), D21 (chunked
+network jobs, "@pause@"), D22 (package layout) and Day 7R. `probe --max-minutes` added (test: an expired time box
+starts nothing and saves nothing).
+
+**7R.1 Baseline — passed.** `pytest -q` → 315 passed, 1 skipped. Entry points: `python -m dataijob.{db, pipeline,
+taxonomy, worker}`, `python -m dataijob.discovery.{probe, promote, reverify, common_crawl}`, 5 scripts, Docker CMD.
+
+**7R.2 Move into packages — passed.** A script cut every top-level definition out of the old modules byte-for-byte
+(with its preceding comments, via `ast` line spans) into: `core/` (config, db, dates, taxonomy), `sources/` (`http`,
+`types`, `ats/<vendor>` × 8, `ats/detail`, `ats/_common`), `normalise/` (location, description, salary), `classify/`
+(rules, prompts, ledger, llm), `pipeline/` (types, collect, label, store, expire, run, worker, `__main__`), `discovery/`
+(+ `pacing`, `candidates`). Two deliberate edits only: `core/config.PACKAGE` one level up; taxonomy's `__main__` block
+became `main()`. Old paths are aliases that put the NEW module object into `sys.modules`, so a monkeypatch through either
+name patches the code that runs (verified `is` identity for all 8). `ruff --select F` clean; 315 passed, 1 skipped.
+Watch line honoured with mutations: 429 wait forced to 0 → `test_429_waits…` FAILED; cap check disabled →
+`test_no_cap_configured_refuses_to_call` (patches through the old `config` alias) FAILED; both mutations reverted and
+verified (0 markers; suite 315 passed).
+Incident: running each script with `--help` to check it executed them (they had no argument parser): `seed_registry`
+rewrote `companies.json` with the 371-entry seed (DB untouched, inserted 0) and `build_golden_set` created a new
+unreviewed `golden_titles.csv`. Repaired: `companies.json` restored from git (4,947), stray CSV removed, reviewed golden
+file unchanged (`git diff --quiet`). Prevention: all four scripts now print their docstring and exit on `-h/--help`.
+
+**7R.3 Imports at their new homes — passed.** 5 internal imports + 13 test/script files repointed; grep finds no
+internal import of an alias; 2 pre-existing unused imports removed (test_compensation); all 53 modules import in a
+fresh process (no cycles); 315 passed, 1 skipped.
+
+**7R.4 Live + Docker — passed.** Through `sources.ats.fetch`: greenhouse/databricks 778, ashby/openai 905,
+lever/palantir 312, workable/huggingface 7, recruitee/bunq 20, personio/prewave 8, smartrecruiters/Nexthink 56,
+teamtailor/career 13; unknown slug → not_found. First image build failed (Docker VM DNS: "lookup registry-1.docker.io:
+no such host"; Windows resolved it and the registry answered 401); retry built. In the NEW image: `migrate` → applied 0,
+exit 0; `dataijob.worker is dataijob.pipeline.worker` → True; 9 fetchers. Worker service left stopped.
+
+**7R.5 Docs — passed.** No stale module paths in `src` (only "moved from sources/ats.py in Day 7R" provenance notes).
+
+**Day 7 chunk 1 (Common Crawl, 20 min):** cc probed 4,217 → 5,943 of 11,844; promotion re-run afterwards.
