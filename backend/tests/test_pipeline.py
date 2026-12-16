@@ -1,0 +1,152 @@
+"""Pipeline (PLAN 5.2–5.4) against a SEPARATE database, dataijob_test: real tables, fake feeds, no network.
+The production database is never touched (GUARDRAILS: test data reaching production)."""
+from datetime import datetime, timezone
+
+import pytest
+
+from dataijob import config, db, pipeline
+from dataijob.sources import ats
+
+pytestmark = pytest.mark.skipif(not config.DATABASE_URL, reason="needs the local Postgres")
+TEST_URL = (config.DATABASE_URL or "").rsplit("/", 1)[0] + "/dataijob_test"
+
+
+@pytest.fixture
+def test_db(monkeypatch):
+    monkeypatch.setattr(config, "DATABASE_URL", TEST_URL)
+    db.migrate()
+    with db.connect() as c:
+        c.execute("TRUNCATE jobs, companies, runs, llm_cache, llm_usage RESTART IDENTITY CASCADE")
+        c.execute("INSERT INTO companies (name, ats, slug, status) VALUES ('Acme AI', 'greenhouse', 'acme', 'active')")
+    yield
+    with db.connect() as c:
+        assert c.execute("SELECT current_database() AS d").fetchone()["d"] == "dataijob_test"
+
+
+def job(title, url, location="Berlin", posted=None):
+    return ats.RawJob(title=title, url=url, apply_url=url, location_raw=location,
+                      description_html="<p>" + "Build data pipelines. " * 20 + "</p>", posted_raw=posted)
+
+
+def feeds(*results):
+    """fetch() fake: returns the given results run after run (FetchResult, or an Exception to simulate an error)."""
+    it = iter(results)
+
+    def fetch(company, session):
+        r = next(it)
+        if isinstance(r, Exception):
+            return company, None, str(r)
+        return company, r, None
+    return fetch
+
+
+def no_llm(jobs):
+    raise AssertionError("these titles are rules-decided; the LLM must not be called")
+
+
+def rows(sql="SELECT * FROM jobs ORDER BY id"):
+    with db.connect() as c:
+        return c.execute(sql).fetchall()
+
+
+# --- 5.3 dedupe + listed_at -----------------------------------------------------------------------------------------
+
+def test_same_job_in_three_cities_is_one_active_row(test_db):
+    res = ats.FetchResult("found", [job("Senior Data Engineer", "u/1", "Berlin"),
+                                    job("Senior Data Engineer", "u/2", "London"),
+                                    job("Senior Data Engineer", "u/3", "Paris")])
+    pipeline.run(fetch=feeds(res), classify=no_llm)
+    active = rows("SELECT * FROM jobs WHERE status='active'")
+    assert len(active) == 1
+    assert active[0]["location_raw"] == "Berlin | London | Paris"
+    assert sorted(active[0]["countries"]) == ["DE", "FR", "GB"]
+    assert len(rows("SELECT * FROM jobs WHERE status='duplicate'")) == 2
+
+
+def test_listed_at_first_fetch_vs_later(test_db):
+    first = ats.FetchResult("found", [job("Data Engineer", "u/a"),
+                                      job("Data Scientist", "u/b", posted="2026-11-01T10:00:00+00:00")])
+    pipeline.run(fetch=feeds(first), classify=no_llm)
+    by_url = {r["external_url"]: r for r in rows()}
+    assert by_url["u/a"]["listed_at"] is None                                   # first fetch, undated -> sorts last
+    assert by_url["u/b"]["listed_at"] == datetime(2026, 11, 1, 10, tzinfo=timezone.utc)
+    second = ats.FetchResult("found", first.jobs + [job("ML Engineer", "u/c")])
+    pipeline.run(fetch=feeds(second), classify=no_llm)
+    c = {r["external_url"]: r for r in rows()}["u/c"]
+    assert c["listed_at"] == c["first_seen"]                                    # later run, undated -> first_seen
+
+
+def test_republished_date_is_capped_at_first_seen(test_db):
+    future_posted = "2099-01-01T00:00:00+00:00"                                 # dates.parse rejects > now+2d
+    pipeline.run(fetch=feeds(ats.FetchResult("found", [job("Data Engineer", "u/x", posted=future_posted)])),
+                 classify=no_llm)
+    r = rows()[0]
+    assert r["posted_at"] is None
+    soon = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    pipeline.run(fetch=feeds(ats.FetchResult("found", [job("Data Scientist", "u/y", posted=soon)])), classify=no_llm)
+    y = {r["external_url"]: r for r in rows()}["u/y"]
+    assert y["listed_at"] <= y["first_seen"]
+
+
+# --- 5.4 expiry --------------------------------------------------------------------------------------------------------
+
+def test_fetch_error_expires_nothing(test_db):
+    jobs = [job("Data Engineer", "u/1"), job("Data Scientist", "u/2")]
+    pipeline.run(fetch=feeds(ats.FetchResult("found", jobs)), classify=no_llm)
+    for _ in range(3):
+        out = pipeline.run(fetch=feeds(RuntimeError("HTTP 503")), classify=no_llm)
+        assert out["totals"].get("fetch_failed") == 1
+    assert [r["status"] for r in rows()] == ["active", "active"]
+
+
+def test_job_missing_twice_expires_exactly_that_job(test_db):
+    jobs = [job("Data Engineer", "u/1"), job("Data Scientist", "u/2"), job("ML Engineer", "u/3")]
+    pipeline.run(fetch=feeds(ats.FetchResult("found", jobs)), classify=no_llm)
+    minus = ats.FetchResult("found", jobs[:2])
+    pipeline.run(fetch=feeds(minus), classify=no_llm)
+    assert all(r["status"] == "active" for r in rows())                        # one miss is not enough
+    pipeline.run(fetch=feeds(minus), classify=no_llm)
+    status = {r["external_url"]: r["status"] for r in rows()}
+    assert status == {"u/1": "active", "u/2": "active", "u/3": "expired"}
+
+
+@pytest.mark.parametrize("bad", ["empty", "not_found"])
+def test_board_that_had_jobs_then_empty_is_a_failed_fetch(test_db, bad):
+    jobs = [job("Data Engineer", "u/1")]
+    pipeline.run(fetch=feeds(ats.FetchResult("found", jobs)), classify=no_llm)
+    for _ in range(3):
+        out = pipeline.run(fetch=feeds(ats.FetchResult(bad, [])), classify=no_llm)
+        assert out["totals"].get("fetch_failed") == 1
+    assert rows()[0]["status"] == "active"
+    with db.connect() as c:
+        assert c.execute("SELECT consecutive_failures FROM companies").fetchone()["consecutive_failures"] == 3
+
+
+def test_seen_duplicate_keeps_its_twin_alive(test_db):
+    a, b = job("Data Engineer", "u/1", "Berlin"), job("Data Engineer", "u/2", "London")
+    pipeline.run(fetch=feeds(ats.FetchResult("found", [a, b])), classify=no_llm)
+    for _ in range(2):                                                          # Berlin posting gone, London stays
+        pipeline.run(fetch=feeds(ats.FetchResult("found", [b, job("Data Scientist", "u/9")])), classify=no_llm)
+    assert {r["external_url"]: r["status"] for r in rows()}["u/1"] == "active"
+
+
+# --- classification paths ---------------------------------------------------------------------------------------------
+
+def test_rules_no_is_not_stored_and_unlabelled_waits(test_db):
+    from dataijob import classify_llm
+    res = ats.FetchResult("found", [job("Account Executive", "u/1"), job("Research Engineer - Inference", "u/2")])
+    out = pipeline.run(fetch=feeds(res), classify=lambda jobs: {})              # LLM returns nothing (e.g. cap)
+    assert rows() == []
+    assert out["totals"]["not_data_ai"] == 1 and out["totals"]["unlabelled_retry_next_run"] == 1
+    res2 = ats.FetchResult("found", res.jobs)
+    pipeline.run(fetch=feeds(res2),
+                 classify=lambda jobs: {i: classify_llm.Label(True, "research_scientist", "llm") for i in range(len(jobs))})
+    r = rows()
+    assert len(r) == 1 and r[0]["role"] == "research_scientist" and r[0]["classified_by"] == "llm"
+
+
+def test_run_row_records_counts(test_db):
+    pipeline.run(fetch=feeds(ats.FetchResult("found", [job("Data Engineer", "u/1")])), classify=no_llm)
+    run = rows("SELECT * FROM runs")[0]
+    assert run["finished"] is not None and run["error"] is None
+    assert run["counts"]["totals"]["stored"] == 1 and run["counts"]["sources"]["greenhouse:acme"]["fetched"] == 1
