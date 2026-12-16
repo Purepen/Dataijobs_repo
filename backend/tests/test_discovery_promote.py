@@ -27,3 +27,18 @@ def test_empty_accepted_board_is_watchlist():
 def test_ai_list_companies_count_as_tagged():
     assert decide(r(meta={"ai_list": True})) == "active"
     assert decide(r(meta={"ai_list": False})) == "watchlist"
+
+
+def test_probe_time_box_skips_new_work_without_saving(monkeypatch):
+    from dataijob.discovery import probe as P
+    saved, called = [], []
+    monkeypatch.setattr(P, "save", lambda row: saved.append(row))
+    monkeypatch.setattr(P, "probe", lambda c, o, s: called.append(c) or {"status": "not_found", **c})
+
+    class Conn:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def execute(self, *a): return type("R", (), {"fetchall": lambda s: []})()
+    monkeypatch.setattr(P.db, "connect", lambda: Conn())
+    counts = P.run([{"key": f"k{i}"} for i in range(5)], ["ashby"], workers=1, max_minutes=-1)   # already expired
+    assert saved == [] and called == [] and counts == {"deferred_to_next_chunk": 5}

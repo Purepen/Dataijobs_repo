@@ -19,6 +19,10 @@ If this session has no context, paste this and stop:
     It was seeded from c:\My files\Case_studies\job_search, which must not be
     modified. Nothing personal (CV, .env, outreach, tailoring) is copied.
     Any work in web/ starts by loading the unvibe skill (design authority).
+    Work order since 2026-12-16 (D20): 7R refactor -> 9 -> 10 -> 11, with the
+    rest of Day 7 and Day 8 run in time-boxed chunks (D21) when the laptop is
+    on power. If the user writes "@pause@": stop everything at once, keep
+    state consistent, log it, start nothing new.
     Check PROGRESS.md for the last completed stage, tell me which stage is
     next and whether any stage is recorded as failed, then stop.
 
@@ -73,16 +77,19 @@ final day, gated on the user's keys. Monetisation, email alerts, accounts and ho
 | Path | Purpose | Stage |
 |---|---|---|
 | `backend/pyproject.toml`, `uv.lock` | Python project (uv) | 1.3 |
-| `backend/dataijob/config.py` | Settings from env; no personal fields | 1.3 |
-| `backend/dataijob/db.py`, `backend/migrations/NNN_*.sql` | psycopg 3 + numbered SQL migrations | 1.5 |
-| `backend/dataijob/sources/ats.py` | ATS fetchers (ported) | 2.1–2.4 |
-| `backend/dataijob/sources/aggregators.py` | Aggregator fetchers (ported, terms-gated) | 8.x, 12.x |
-| `backend/dataijob/dates.py`, `dupes.py` | Ported from job_search with their tests | 2.1, 5.x |
-| `backend/dataijob/normalise.py` | Location → country/region/remote; salary; HTML clean | 3.3–3.4 |
-| `backend/dataijob/taxonomy.py`, `classify_rules.py` | Role + seniority taxonomy, title rules | 3.1–3.2 |
-| `backend/dataijob/classify_llm.py` | Claude (Haiku) for ambiguous titles, cached | 4.x |
-| `backend/dataijob/pipeline.py`, `worker.py` | Ingest → normalise → dedupe → classify → store → expire; loop | 5.x |
-| `backend/dataijob/discovery/*.py` | Company discovery + probing | 6.x–7.x |
+Code lives under `backend/src/dataijob/` (uv src layout, Day 1). Package layout after 7R (D22):
+
+| Package / module | Purpose | Stage |
+|---|---|---|
+| `core/config.py`, `core/db.py`, `core/dates.py`, `core/taxonomy.py` | Settings, Postgres + migrations, date parsing, role/seniority/region vocabularies | 1.3, 1.5, 2.1, 3.1 |
+| `sources/http.py`, `sources/types.py` | Shared HTTP session (one TLS context, 429 handling), `RawJob`, `FetchResult`, errors | 2.1, 6.x |
+| `sources/ats/<vendor>.py`, `sources/ats/__init__.py` | One module per ATS (greenhouse, ashby, lever, workable, recruitee, personio, smartrecruiters, teamtailor) + `fetch`, `fetch_detail` | 2.1–2.4 |
+| `sources/aggregators/` | Aggregator fetchers (terms-gated) | 8.x, 12.x |
+| `normalise/location.py`, `normalise/description.py`, `normalise/salary.py` | Countries/regions/remote; HTML cleaning + snippets; structured salary | 2.5, 3.3–3.4 |
+| `classify/rules.py`, `classify/prompts.py`, `classify/llm.py`, `classify/ledger.py` | Title rules; Claude prompts; Claude calls + cache; usage ledger and cap | 3.2, 4.x |
+| `pipeline/collect.py`, `label.py`, `store.py`, `expire.py`, `run.py`, `worker.py` | One ingestion stage per module; the run; the 6-hourly loop | 5.x |
+| `discovery/candidates.py`, `pacing.py`, `probe.py`, `verify.py`, `promote.py`, `reverify.py`, `common_crawl.py`, `lists.py` | Company discovery | 6.x–7.x |
+| old module names (`dataijob.pipeline`, `dataijob.worker`, …) | Kept as thin aliases so existing commands and the Docker image keep working | 7R |
 | `backend/data/companies.json` | Company registry (versioned in git) | 6.1 |
 | `backend/data/golden_titles.csv` | User-reviewed labelled titles | 3.5 |
 | `backend/dataijob/api/` | Public read-only FastAPI | 9.x |
@@ -138,6 +145,9 @@ Local git from Day 1.1; remote is a private GitHub repo the user creates. Commit
 | D17 | User-Agent | `Dataijob-bot/0.1 (+https://<domain>/about/bot)` with the domain left as an env var; empty until a domain exists | Finding 3; no personal data |
 | D18 | Teamtailor | Included only if 2.4 verifies a public endpoint on ≥ 2 real customers — **verified 2026-12-15**: `{slug}.teamtailor.com/jobs.rss` on tibber, backtick, career; included | Finding 9 |
 | D19 | Design authority | The unvibe skill, loaded at the start of every session that touches `web/`. Order: user's brief ("very professional, updates itself, newest on top") > its 11 house rules > its principles > its finish defaults | User, 2026-12-15 |
+| D20 | Work order after the Day 7 pause | 7R (package refactor) → 9 → 10 → 11; remaining 7.2/7.3 chunks, 7.4 and Day 8 fitted in when on power; then 12 | User, 2026-12-16: battery can't sustain 1.5 h scans; wants the website sooner |
+| D21 | Long network jobs | Time-boxed chunks (`--max-minutes`, default 20), one network-heavy job at a time, resumable; "@pause@" stops everything | User, 2026-12-16; two parallel probes tripped Personio/Teamtailor |
+| D22 | Backend package layout | Responsibilities split into packages `core`, `sources`, `normalise`, `classify`, `pipeline`, `discovery` (layout table). Old `python -m` entry points keep working | User asked to remediate the monolithic modules, 2026-12-16; done before Day 9 so the API imports the final layout once |
 
 ## How a stage works
 
@@ -146,6 +156,8 @@ A stage is **done** when its Check was run and observed to pass — not when the
 A **failed stage stops the day**: it is logged as failed and does not roll forward.
 Never report a result that was not observed. Never weaken a test to make it green.
 Pace: work a stage, show the Check output, commit, continue; stop at each day boundary to write the PROGRESS entry.
+Network-heavy jobs run as time-boxed, resumable chunks, one at a time (D21). On "@pause@" everything stops at once and
+the PROGRESS entry records exactly what is saved and how to resume — a paused stage is "paused", not "failed".
 
 ---
 
@@ -340,6 +352,31 @@ Pace: work a stage, show the Check output, commit, continue; stop at each day bo
 **Check.** Report file committed with the counts and the run id. Regions with < 50 jobs are flagged for Day 8 aggregator focus (threshold chosen, not derived).
 
 ---
+
+# Day 7R — Package refactor (inserted 2026-12-16, D22)
+
+*Reorganise the backend into packages by responsibility. No behaviour change, no network needed except the live check.*
+
+### 7R.1 Baseline
+**Do.** Record the full test count and the public entry points that must keep working: `python -m dataijob.db migrate`, `python -m dataijob.pipeline --once`, `python -m dataijob.worker`, `python -m dataijob.taxonomy --export`, `python -m dataijob.discovery.{probe,promote,reverify,common_crawl}`, the scripts in `backend/scripts/`, the Docker `CMD`.
+**Check.** `uv run pytest -q` passes; the list is in PROGRESS with the exact counts.
+
+### 7R.2 Move into packages
+**Do.** Create `core`, `sources` (`http`, `types`, `ats/<vendor>`), `normalise`, `classify`, `pipeline` and split `discovery` per the layout table. Pure moves and splits: no logic edits. Old module paths stay as thin re-export aliases.
+**Check.** `uv run pytest -q` passes with the same count as 7R.1; `python -c "import dataijob.<every old path>"` succeeds.
+**Watch.** Tests that monkeypatch a module attribute (`ats.time.sleep`, `config.DATABASE_URL`, `probe.save`) silently stop patching the real code if the name now lives in another module: a green test that patches nothing. Patch where the name is used, and prove each such test still fails when its fix is reverted.
+
+### 7R.3 Point imports at the new homes
+**Do.** Update every internal import and the tests to the new paths; aliases remain only for external entry points.
+**Check.** `grep` finds no internal import of an alias module; suite passes; a module-dependency check shows no import cycles (`python -X importtime` or a small script).
+
+### 7R.4 Live and Docker check
+**Do.** One real fetch per ATS through the new `sources.ats.fetch`; rebuild the worker image; run `docker compose run --rm worker python -m dataijob.db migrate`.
+**Check.** Each ATS returns found/empty/not_found as before (counts recorded); the image builds and the command exits 0.
+
+### 7R.5 Docs and log
+**Do.** Update module docstrings that name old paths, the layout table (already the target here), and the resume commands in PROGRESS.
+**Check.** `grep -rn "dataijob\.(classify_llm|classify_rules|normalise|compensation)"` in `backend/src` returns only the alias modules.
 
 # Day 8 — Keyless aggregators
 

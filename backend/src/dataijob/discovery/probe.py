@@ -198,16 +198,29 @@ def save(row: dict) -> None:
                          probed_at = now()""", vals)
 
 
-def run(candidates: list[dict], order: list[str], workers: int = WORKERS, shuffle: bool = False) -> dict:
+def run(candidates: list[dict], order: list[str], workers: int = WORKERS, shuffle: bool = False,
+        max_minutes: float | None = None) -> dict:
+    """max_minutes: time box for one chunk. After it, no NEW candidate starts; finished ones are already saved,
+    so the next run resumes exactly there (laptop on battery: work in chunks, 2026-12-16)."""
+    deadline = time.monotonic() + max_minutes * 60 if max_minutes else None
+
+    def task(c):
+        if deadline and time.monotonic() > deadline:
+            return None                                 # time is up: skip without saving (picked up next chunk)
+        return probe(c, order, shuffle)
+
     with db.connect() as conn:
         done = {r["key"] for r in conn.execute("SELECT key FROM discovery_state WHERE status <> 'error'").fetchall()}
     todo = [c for c in candidates if c["key"] not in done]
     print(f"candidates {len(candidates)}; already probed {len(candidates) - len(todo)}; to probe {len(todo)}", flush=True)
     counts: dict[str, int] = {}
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = [ex.submit(probe, c, order, shuffle) for c in todo]
+        futs = [ex.submit(task, c) for c in todo]
         for i, f in enumerate(as_completed(futs), 1):
             row = f.result()
+            if row is None:
+                counts["deferred_to_next_chunk"] = counts.get("deferred_to_next_chunk", 0) + 1
+                continue
             save(row)
             counts[row["status"]] = counts.get(row["status"], 0) + 1
             if i % 100 == 0:
@@ -279,6 +292,7 @@ def main(argv=None) -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--order", choices=list(ORDERS), default="default")
     ap.add_argument("--workers", type=int, default=WORKERS)
+    ap.add_argument("--max-minutes", type=float, help="time box for this chunk; resume later from where it stopped")
     a = ap.parse_args(argv)
     if a.keep_awake:
         keep_awake()
@@ -296,7 +310,7 @@ def main(argv=None) -> int:
         cands = seed_candidates() if a.source == "seed" else yc_candidates()
     if a.limit:
         cands = cands[: a.limit]
-    run(cands, ORDERS[a.order], a.workers, shuffle=a.order == "default")
+    run(cands, ORDERS[a.order], a.workers, shuffle=a.order == "default", max_minutes=a.max_minutes)
     return 0
 
 
