@@ -181,3 +181,36 @@ def test_teamtailor_second_customer_custom_domain():
     assert res.status == "found" and len(res.jobs) >= 1
     assert all(j.url.startswith("https://jobs.tibber.com/jobs/") for j in res.jobs)   # links point at the custom domain
     assert all(j.remote_hint in ("remote", "hybrid", "onsite", None) for j in res.jobs)
+
+
+
+def test_429_waits_and_retries_then_succeeds(monkeypatch):
+    waits = []
+    monkeypatch.setattr(ats.time, "sleep", lambda s: waits.append(s))
+
+    class R429:
+        status_code, headers = 429, {"Retry-After": "2"}
+
+    seq = [R429(), R429(), Resp(200, b'{"jobs": []}')]
+
+    class S:
+        def get(self, url, **kw):
+            return seq.pop(0)
+    assert ats.fetch("greenhouse", "x", S()).status == "empty"
+    assert waits == [2.0, 2.0]
+
+
+def test_endless_429_gives_fetch_error_not_empty(monkeypatch):
+    monkeypatch.setattr(ats.time, "sleep", lambda s: None)
+
+    class R429:
+        status_code, headers = 429, {}
+
+    class S:
+        calls = 0
+        def get(self, url, **kw):
+            S.calls += 1
+            return R429()
+    with pytest.raises(ats.FetchError):
+        ats.fetch("greenhouse", "x", S())
+    assert S.calls == ats.RETRIES_429 + ats.RETRIES

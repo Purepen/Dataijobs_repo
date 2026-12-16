@@ -60,23 +60,37 @@ def session() -> requests.Session:
     return s
 
 
+RETRIES_429 = 5                 # rate limits get more patience than other errors (Workable: 30 x 429 on 2026-12-16)
+MAX_RETRY_AFTER_S = 30
+
+
 def _get(s, url: str, *, allow_redirects: bool = True):
-    """200 -> response; 404 -> _NotFound; anything else retried, then FetchError."""
-    last = None
-    for attempt in range(RETRIES):
+    """200 -> response; 404 -> _NotFound; 429 -> wait Retry-After (capped) and retry; else retried, then FetchError."""
+    last, attempt, limited = None, 0, 0
+    while True:
         try:
             r = s.get(url, timeout=TIMEOUT_S, allow_redirects=allow_redirects)
         except requests.RequestException as e:
-            last = f"{type(e).__name__}: {e}"
+            last, wait = f"{type(e).__name__}: {e}", 1.5 * (attempt + 1)
         else:
             if r.status_code == 200:
                 return r
             if r.status_code == 404:
                 raise _NotFound(url)
             last = f"HTTP {r.status_code}"
-        if attempt < RETRIES - 1:
-            time.sleep(1.5 * (attempt + 1))
-    raise FetchError(f"{url}: {last}")
+            if r.status_code == 429 and limited < RETRIES_429:
+                limited += 1
+                ra = r.headers.get("Retry-After", "")
+                given = float(ra) if ra.replace(".", "", 1).isdigit() else 0.0
+                # "Retry-After: 0" from Workable while it kept refusing (2026-12-16) means "back off", not "now"
+                wait = min(given if given > 0 else 5.0 * limited, MAX_RETRY_AFTER_S)
+                time.sleep(wait)
+                continue
+            wait = 1.5 * (attempt + 1)
+        attempt += 1
+        if attempt >= RETRIES:
+            raise FetchError(f"{url}: {last}")
+        time.sleep(wait)
 
 
 def _json(r):
