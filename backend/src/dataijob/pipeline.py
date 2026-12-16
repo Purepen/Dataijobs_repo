@@ -34,7 +34,7 @@ from .classify_rules import AMBIGUOUS, NO, YES, classify as rules_classify
 from .sources import ats
 
 EXPIRE_AFTER_MISSES = 2          # D12
-LLM_WORKERS = 4                  # parallel Claude calls; the cap check can overshoot by at most LLM_WORKERS - 1 calls
+LLM_WORKERS = 8                  # parallel Claude calls; the cap check can overshoot by at most LLM_WORKERS - 1 calls
 LOG = print
 
 

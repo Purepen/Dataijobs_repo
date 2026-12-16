@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). Registry: 554 active / 332 watchlist. Next: resume the YC probe, then **7.1 Common Crawl**.
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). Registry: 1,708 active / 3,239 watchlist. **Day 7 PAUSED by the user (low battery), 2026-12-16 ~21:00 UTC** — worker stopped, nothing running. Next when the user says go: `docker compose start worker`, then 7.4 run.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -379,3 +379,34 @@ non-YC). Idempotent (ON CONFLICT DO NOTHING). **Registry: 554 active / 332 watch
 Unverified / open: seed rows can't be identity-checked by domain (job_search kept no websites) — they keep their
 October status; 223 boards await a human look; Ramp/Webflow/Visier-style second boards were not added for seed
 companies (dedupe would merge their jobs anyway).
+
+## Day 7 — Company discovery II — 2026-12-16 — PAUSED by the user (low battery)
+
+**7.1 Common Crawl — passed (with a Lever caveat).** CDX still 504 (10.7 s). Parquet index CC-MAIN-2026-47: 300 warc
+files; footer statistics show 9 contain an ATS key range (116 s); scan of those row groups (134 s total), 0 files unread
+after retries (first attempt crashed on "Transferred a partial file" → per-file retries + unread-file report added).
+Slugs: workable 3,730, greenhouse 3,183, personio 2,112, ashby 871, smartrecruiters 870, teamtailor 684, recruitee 644,
+lever_eu 47 → `backend/data/cc_slugs_CC-MAIN-2026-47.json`. **jobs.lever.co has 0 URLs in CC-MAIN-2026-47, -43 and
+-39** (checked directly; only jobs.eu.lever.co, help/status/hire hosts) — Lever main boards are not in Common Crawl; the
+"≥ 1 Lever" check passes only via lever_eu (47).
+
+**7.2 Probe CC slugs — PARTIAL.** 11,844 new slugs after skipping known boards; probed ~4,200 (found ~3,750: greenhouse
+~2,990, ashby 723, personio ~273, lever_eu 46) before stopping. Personio began refusing connections at 5 concurrent
+(000 after 11 s) and Teamtailor dropped connections when two probes ran → both paced (Personio 2 at a time, ≥ 0.25 s).
+CC boards: identity "accepted" (slug read from the board's own crawled URLs), name = board display name or slug.
+Remaining (incl. 3,722 Workable at 1/s) resume with `probe --source cc --keep-awake`.
+
+**7.3 Curated lists — PARTIAL.** Pinned: gmberton/awesome-machine-learning-startups @ b5e8a97 (parsed 2,211 → 1,674
+new), alexchalakov/awesome-generative-ai-companies @ 22730e9 (252 → 173), yanirs/established-remote @ 8048f6a (78 →
+70); 1,917 candidates, ~80 probed before stopping. Resume with `probe --source lists --keep-awake`.
+
+**Promotion after the partial probes:** registry **1,708 active / 3,239 watchlist** (cc 1,144 / 2,904; seed 299 / 72;
+yc 255 / 260; lists 10 / 3); active by ATS: greenhouse 963, ashby 627, personio 36, lever 33, lever_eu 19, smartrecruiters
+16, workable 6, recruitee 5, teamtailor 3. 230 boards await a human look.
+
+**7.4 — NOT DONE.** Run 7 (manual, through the worker's advisory lock — a second launch correctly logged "lock held …
+skipping") was stopped at the user's request (low battery) during fetching; nothing had been stored (active jobs still
+1,632). `first_fetched_at` reset to NULL for the 310 companies first fetched in run 7 (otherwise their undated backlog
+would later get listed_at = first_seen and flood "newest", D7); run 7 marked interrupted. Docker worker stopped so no
+scheduled run starts. LLM_WORKERS raised 4 → 8 for the bigger registry (not yet exercised).
+Known gap: Ashby/Lever/Personio CC boards are named by slug (e.g. "openai") until a display name is fetched.

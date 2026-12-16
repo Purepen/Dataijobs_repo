@@ -41,8 +41,9 @@ ORDERS = {
 }
 _sem = {a: threading.Semaphore(HOST_CONCURRENCY) for a in ORDERS["jobsearch"]}
 _sem = {**_sem, "workable": threading.Semaphore(1),  # Workable rate-limits hard (30 x HTTP 429 in the first seed run)
-        "teamtailor": threading.Semaphore(2)}        # Teamtailor drops connections under bursts (YC run, 2026-12-16); 1 was too slow (~21 candidates/min)
-MIN_GAP_S = {"workable": 1.0, "teamtailor": 0.15}    # minimum seconds between requests to these hosts
+        "teamtailor": threading.Semaphore(2),
+        "personio": threading.Semaphore(2)}          # Personio refused connections at 5 (Common Crawl run, 2026-12-17)
+MIN_GAP_S = {"workable": 1.0, "teamtailor": 0.15, "personio": 0.25}    # minimum seconds between requests to these hosts
 _last: dict[str, float] = {}
 _gap_lock = threading.Lock()
 
@@ -134,12 +135,17 @@ def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
     on the first ATS's 3 slots (YC run, 2026-12-16: ~20 candidates/min while Ashby answered in 7 s)."""
     found = empty = None
     errors = []
-    if shuffle:
+    if c.get("fixed"):                                   # Common Crawl: ATS + slug known from a crawled board URL
+        order = [c["fixed"][0]]
+    if shuffle and not c.get("fixed"):
         order = order[:]
         random.Random(c["key"]).shuffle(order)
     for a in order:
-        slugs = sr_variants(c["name"], c.get("hints", [])) if a == "smartrecruiters" else \
-            variants(c["name"], c.get("domain"), c.get("hints", []))
+        if c.get("fixed"):
+            slugs = [c["fixed"][1]]
+        else:
+            slugs = sr_variants(c["name"], c.get("hints", [])) if a == "smartrecruiters" else \
+                variants(c["name"], c.get("domain"), c.get("hints", []))
         for slug in slugs:
             try:
                 with _sem[a]:
@@ -167,7 +173,12 @@ def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
     if c.get("domain"):
         evidence.append(board_page(a, slug))
     bname = board_name(a, slug)
-    decision, reason = verify(c["name"], c.get("domain"), bname, evidence)
+    if c.get("fixed"):
+        # No candidate to confuse it with: the slug was read from this very board's crawled URLs.
+        decision, reason = "accepted", "slug read from the board's own crawled URLs (Common Crawl)"
+        row["name"] = (bname or slug).strip()
+    else:
+        decision, reason = verify(c["name"], c.get("domain"), bname, evidence)
     row.update(status="found" if found else "empty", ats=a, slug=slug, board_name=bname, jobs_total=len(jobs),
                data_ai_yes=sum(r.is_data_ai == YES for r in labels),
                data_ai_ambiguous=sum(r.is_data_ai == AMBIGUOUS for r in labels),
@@ -236,6 +247,21 @@ def yc_candidates() -> list[dict]:
     return out
 
 
+def cc_candidates(crawl: str) -> list[dict]:
+    """Slugs from the 7.1 scan, minus boards already in the registry or already probed."""
+    data = json.loads((config.DATA / f"cc_slugs_{crawl}.json").read_text(encoding="utf-8"))
+    with db.connect() as conn:
+        have = {(r["ats"], (r["slug"] or "").lower()) for r in conn.execute(
+            "SELECT ats, slug FROM companies UNION SELECT ats, slug FROM discovery_state WHERE ats IS NOT NULL").fetchall()}
+    out = []
+    for a, slugs in data.items():
+        for sl in slugs:
+            if (a, sl.lower()) in have:
+                continue
+            out.append({"key": f"cc:{a}:{sl}", "source": "cc", "name": sl, "fixed": (a, sl), "meta": {"crawl": crawl}})
+    return out
+
+
 def keep_awake() -> None:
     """Windows only: ask the OS not to idle-sleep while THIS process runs (released automatically when it exits;
     the user's power settings are not changed). The YC run stalled for 3 h when the PC slept at 16:00 UTC, 2026-12-16."""
@@ -248,14 +274,17 @@ def keep_awake() -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--keep-awake", action="store_true")
-    ap.add_argument("--source", choices=["seed", "yc", "lists"], required=True)
+    ap.add_argument("--source", choices=["seed", "yc", "lists", "cc"], required=True)
+    ap.add_argument("--crawl", default="CC-MAIN-2026-47")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--order", choices=list(ORDERS), default="default")
     ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args(argv)
     if a.keep_awake:
         keep_awake()
-    if a.source == "lists":
+    if a.source == "cc":
+        cands = cc_candidates(a.crawl)
+    elif a.source == "lists":
         from .lists import candidates as list_candidates
         with db.connect() as conn:
             probed = {r["domain"] for r in conn.execute(

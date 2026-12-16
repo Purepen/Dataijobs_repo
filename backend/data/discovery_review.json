@@ -2451,5 +2451,82 @@
   "reason": "board name 'Axiom' matches a short name; no domain evidence",
   "jobs_total": 15,
   "data_ai_yes": 1
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:ai71.ai",
+  "name": "ai71",
+  "ats": "greenhouse",
+  "slug": "ai71",
+  "board_name": "ai71 Careers Site (old)",
+  "identity": "needs_review",
+  "reason": "board name 'ai71 Careers Site (old)' matches a short name; no domain evidence",
+  "jobs_total": 0,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:rosemanlabs.com",
+  "name": "Roseman Labs",
+  "ats": "recruitee",
+  "slug": "rosemanlabs",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 0,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:linktr.ee",
+  "name": "Rev",
+  "ats": "ashby",
+  "slug": "rev",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 5,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:iconbuild.com",
+  "name": "ICON",
+  "ats": "recruitee",
+  "slug": "icon",
+  "board_name": "Icon Talent",
+  "identity": "needs_review",
+  "reason": "board name 'Icon Talent' matches a short name; no domain evidence",
+  "jobs_total": 2,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:ambit.ai",
+  "name": "Ambit AI",
+  "ats": "teamtailor",
+  "slug": "ambit",
+  "board_name": "Ambit Iberia",
+  "identity": "needs_review",
+  "reason": "board name 'Ambit Iberia' matches a short name; no domain evidence",
+  "jobs_total": 13,
+  "data_ai_yes": 1
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:alpha.school",
+  "name": "Alpha School",
+  "ats": "ashby",
+  "slug": "alpha",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 0,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:sarvam.io",
+  "name": "Sarvam",
+  "ats": "ashby",
+  "slug": "sarvam",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 45,
+  "data_ai_yes": 3
  }
 ]
