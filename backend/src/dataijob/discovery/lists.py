@@ -13,7 +13,7 @@ import re
 
 import requests
 
-from .. import config
+from ..core import config
 from .verify import registrable
 
 LISTS = [

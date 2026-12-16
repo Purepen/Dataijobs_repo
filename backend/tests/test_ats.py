@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import requests
 
-from dataijob import dates
+from dataijob.core import dates
 from dataijob.sources import ats
 
 FIX = Path(__file__).parent / "fixtures" / "ats"

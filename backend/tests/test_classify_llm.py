@@ -6,7 +6,8 @@ import types
 
 import pytest
 
-from dataijob import classify_llm as L, config, db
+from dataijob.classify import llm as L
+from dataijob.core import config, db
 
 pytestmark = pytest.mark.skipif(not config.DATABASE_URL, reason="needs the local Postgres (docker compose up -d postgres)")
 PREFIX = "zz dataijob test"

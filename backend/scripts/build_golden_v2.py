@@ -17,8 +17,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from dataijob import classify_llm as L, config  # noqa: E402
-from dataijob.classify_rules import AMBIGUOUS, DATA_AI_SIGNAL, NO, YES, classify  # noqa: E402
+from dataijob.classify import llm as L  # noqa: E402
+from dataijob.core import config  # noqa: E402
+from dataijob.classify.rules import AMBIGUOUS, DATA_AI_SIGNAL, NO, YES, classify  # noqa: E402
 from dataijob.normalise import snippet  # noqa: E402
 from dataijob.sources import ats  # noqa: E402
 
@@ -33,6 +34,9 @@ COLUMNS = ["id", "title", "company", "url", "description_excerpt", "is_data_ai",
 
 
 def main() -> int:
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):   # never run by accident when asked for help (7R, 2026-12-16)
+        print(__doc__)
+        return 0
     if OUT.exists():
         print(f"{OUT} exists; refusing to overwrite")
         return 1

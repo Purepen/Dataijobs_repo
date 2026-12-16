@@ -17,47 +17,11 @@ from functools import lru_cache
 import geonamescache
 import pycountry
 
-import html as _html
+from ..core import taxonomy
 
-import nh3
-
-from . import taxonomy
-
-# --- descriptions (PLAN 3.4) ---------------------------------------------------------------------------------------
-# Allow-list: structure and emphasis only. No images, iframes, styles, classes or ids: the site's own typography
-# renders every posting, so one company's inline styles cannot break the page (and unvibe's single image treatment holds).
-ALLOWED_TAGS = {"p", "br", "ul", "ol", "li", "strong", "b", "em", "i", "h2", "h3", "h4", "a", "blockquote"}
-ALLOWED_ATTRS = {"a": {"href"}}
-DROP_WITH_CONTENT = {"script", "style", "iframe", "noscript", "object", "embed", "svg", "math", "template"}
-SNIPPET_MAX = 300
-
-
-def clean_html(raw: str | None) -> str | None:
-    """Sanitised HTML for `full` content-policy jobs. Links get rel="nofollow noopener noreferrer"."""
-    if not raw or not raw.strip():
-        return None
-    out = nh3.clean(raw, tags=ALLOWED_TAGS, attributes=ALLOWED_ATTRS, clean_content_tags=DROP_WITH_CONTENT,
-                    url_schemes={"http", "https", "mailto"}, link_rel="nofollow noopener noreferrer")
-    out = re.sub(r"(<p>\s*(&nbsp;| )?\s*</p>\s*)+", "", out)          # empty paragraphs from Lever/Greenhouse
-    return out.strip() or None
-
-
-def snippet(raw: str | None, limit: int = SNIPPET_MAX) -> str | None:
-    """Plain-text preview for `snippet` jobs: at most `limit` characters, cut on a word boundary, with an ellipsis."""
-    if not raw:
-        return None
-    text = nh3.clean(raw, tags=set(), clean_content_tags=DROP_WITH_CONTENT)   # strip every tag, drop script bodies
-    text = " ".join(_html.unescape(text).split())
-    if not text:
-        return None
-    if len(text) <= limit:
-        return text
-    cut = text[: limit - 1]
-    if " " in cut:
-        cut = cut[: cut.rindex(" ")]
-    return cut.rstrip(" ,.;:-–") + "…"
 
 CITY_DOMINANCE = 10          # chosen: largest city of that name must be 10x the next one
+
 MIN_CITY_POP = 15000
 
 # Spellings seen in job_search location strings (2026-12-15) that neither library resolves. Keep this short;
@@ -69,6 +33,7 @@ ALIASES = {
     "deutschland": "DE", "allemagne": "DE", "schweiz": "CH", "suisse": "CH", "nederland": "NL", "österreich": "AT",
     "perú": "PE", "méxico": "MX", "españa": "ES", "brasil": "BR", "italia": "IT", "polska": "PL", "türkiye": "TR",
 }
+
 REGION_WORDS = {
     "emea": {"uk_eu", "africa"}, "europe": {"uk_eu"}, "eu": {"uk_eu"}, "eea": {"uk_eu"}, "dach": {"uk_eu"},
     "africa": {"africa"}, "apac": {"apac", "india"}, "asia": {"apac", "india"}, "asia pacific": {"apac", "india"},
@@ -76,23 +41,25 @@ REGION_WORDS = {
     "worldwide": {"remote_worldwide"}, "anywhere": {"remote_worldwide"}, "global": {"remote_worldwide"},
     "anywhere in the world": {"remote_worldwide"},
 }
+
 # UN M49 "Western Asia": continent AS in geonames but not Asia-Pacific for a job seeker -> "other"
 WESTERN_ASIA = {"AM", "AZ", "BH", "CY", "GE", "IQ", "IL", "JO", "KW", "LB", "OM", "QA", "SA", "PS", "SY", "TR", "AE", "YE"}
 
 REMOTE_RX = re.compile(r"\b(fully[- ])?remote(ly)?\b|\bhome[- ]?based\b|\bwork from home\b|\bwfh\b|\btelecommut\w*|"
                        r"\bhomeoffice\b|\bhome office\b|\bdistributed\b", re.I)
+
 HYBRID_RX = re.compile(r"\bhybrid\b", re.I)
+
 ONSITE_RX = re.compile(r"\bon[- ]?site\b|\bin[- ]office\b", re.I)
+
 NOISE_RX = re.compile(r"\+\s*\d+\s*more\b|\b(only|based|in|within|from|the|\d+\s*more|office|hq|headquarters|"
                       r"m/w/d|f/m/d|all genders)\b", re.I)
-
 
 @dataclass(frozen=True)
 class Location:
     countries: list[str] = field(default_factory=list)   # ISO 3166-1 alpha-2, in order of appearance
     regions: list[str] = field(default_factory=list)     # taxonomy.REGIONS keys, taxonomy order
     remote_type: str = "unknown"                         # remote | hybrid | onsite | unknown
-
 
 @lru_cache(maxsize=1)
 def _geo():
@@ -111,7 +78,6 @@ def _geo():
     ca_prov = {s.code.split("-")[1]: s.name.lower() for s in pycountry.subdivisions.get(country_code="CA")}
     return countries, by_name, cities, us_states, ca_prov
 
-
 def _country_by_name(name: str) -> str | None:
     n = name.strip().strip(".").lower()
     if not n:
@@ -126,7 +92,6 @@ def _country_by_name(name: str) -> str | None:
     except LookupError:
         return None
 
-
 def _city(name: str) -> str | None:
     hits = _geo()[2].get(name.strip().lower())
     if not hits:
@@ -136,13 +101,11 @@ def _city(name: str) -> str | None:
         return ranked[0][0]
     return None
 
-
 def resolve_country_hint(hint: str) -> str | None:
     h = (hint or "").strip()
     if len(h) == 2 and h.isalpha():
         return h.upper() if pycountry.countries.get(alpha_2=h.upper()) else None
     return _country_by_name(h)
-
 
 def _region_of(cc: str) -> str:
     if cc == "IN":
@@ -158,7 +121,6 @@ def _region_of(cc: str) -> str:
         return "apac"
     return "other"
 
-
 def _segments(raw: str) -> list[list[str]]:
     """Split into location segments (| ; • newline), each into tokens (, : / parentheses " - " or and)."""
     out = []
@@ -167,7 +129,6 @@ def _segments(raw: str) -> list[list[str]]:
         toks = [t.strip(" .") for t in toks]
         out.append([t for t in toks if t])
     return out
-
 
 def location(raw: str | None, country_hints=(), remote_hint: str | None = None) -> Location:
     raw = raw or ""

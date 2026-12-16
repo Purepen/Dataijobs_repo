@@ -1,6 +1,6 @@
 import re
 
-from dataijob import taxonomy as t
+from dataijob.core import taxonomy as t
 
 
 def test_exactly_ten_roles_six_seniority_levels_seven_regions():

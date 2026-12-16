@@ -1,9 +1,9 @@
 """Salary extraction (PLAN 2.5, D9) against captured fixtures. Expected numbers were read from the fixture files."""
 from decimal import Decimal
 
-from dataijob import compensation
+from dataijob.normalise import salary as compensation
 from dataijob.sources import ats
-from test_ats import CASES, FIX, Stub, fixture
+from test_ats import Stub, fixture
 
 
 def _jobs(ats_name, fx, frag, slug):

@@ -1,7 +1,7 @@
 """dates.parse on raw values copied from live source responses (2026-10-21)."""
 import pytest
 
-from dataijob import dates
+from dataijob.core import dates
 
 REAL = [
     ("ashby", "2026-03-12T16:38:15.322+00:00", "2026-03-12T16:38:15+00:00"),

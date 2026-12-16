@@ -21,7 +21,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import duckdb
 import requests
 
-from .. import config
+from ..core import config
 
 BASE = "https://data.commoncrawl.org/"
 # SURT prefixes: one range per ATS registered domain ("," -> "-" is the next ASCII character, so [p, p[:-1]+"-") )
@@ -134,7 +134,7 @@ def main(argv=None) -> int:
     ap.add_argument("--keep-awake", action="store_true")
     a = ap.parse_args(argv)
     if a.keep_awake:
-        from .probe import keep_awake
+        from .pacing import keep_awake
         keep_awake()
     duckdb.connect().execute("INSTALL httpfs")
     t = time.time()

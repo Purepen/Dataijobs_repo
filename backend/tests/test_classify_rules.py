@@ -8,7 +8,7 @@ independent, user-reviewed measure of accuracy is the golden set (3.5).
 """
 import pytest
 
-from dataijob.classify_rules import AMBIGUOUS, NO, YES, classify, seniority
+from dataijob.classify.rules import AMBIGUOUS, NO, YES, classify, seniority
 
 CASES = [
     # (title, is_data_ai, role)

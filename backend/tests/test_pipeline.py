@@ -4,7 +4,8 @@ from datetime import datetime, timezone
 
 import pytest
 
-from dataijob import config, db, pipeline
+from dataijob import pipeline
+from dataijob.core import config, db
 from dataijob.sources import ats
 
 pytestmark = pytest.mark.skipif(not config.DATABASE_URL, reason="needs the local Postgres")
@@ -133,7 +134,7 @@ def test_seen_duplicate_keeps_its_twin_alive(test_db):
 # --- classification paths ---------------------------------------------------------------------------------------------
 
 def test_rules_no_is_not_stored_and_unlabelled_waits(test_db):
-    from dataijob import classify_llm
+    from dataijob.classify import llm as classify_llm
     res = ats.FetchResult("found", [job("Account Executive", "u/1"), job("Research Engineer - Inference", "u/2")])
     out = pipeline.run(fetch=feeds(res), classify=lambda jobs: {})              # LLM returns nothing (e.g. cap)
     assert rows() == []
@@ -154,7 +155,7 @@ def test_run_row_records_counts(test_db):
 
 def test_identical_postings_are_classified_in_one_call(test_db, monkeypatch):
     """Regression (run 1, 2026-12-16): identical postings split across LLM workers got different answers."""
-    from dataijob import classify_llm
+    from dataijob.classify import llm as classify_llm
     calls = []
 
     def classify(jobs):

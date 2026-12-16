@@ -10,63 +10,24 @@ Run: uv run python -m dataijob.discovery.probe --source seed|yc [--limit N] [--o
 from __future__ import annotations
 
 import argparse
-import ast
-import json
 import random
 import re
 import sys
-import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from psycopg.types.json import Jsonb
 
-from .. import config, db
-from ..classify_rules import AMBIGUOUS, YES, classify
+from ..classify.rules import AMBIGUOUS, YES, classify
+from ..core import db
 from ..sources import ats
+from .candidates import cc_candidates, seed_candidates, yc_candidates
+from .pacing import HOST_CONCURRENCY, MIN_GAP_S, ORDERS, _pace, _sem, _session, keep_awake  # noqa: F401
 from .verify import registrable, verify
 
-HOST_CONCURRENCY = 5               # per ATS host; 3 left ~20 candidates/min on a 1-1.5 s per request network
+
 WORKERS = 48
-ORDERS = {
-    # startups (YC) are mostly on Ashby / Greenhouse / Lever; enterprise ATS last
-    # Workable is left out: it rate-limits bursts (HTTP 429 with Retry-After: 0, 2026-12-16) and guessing ~3 slugs
-    # for each of 4,409 YC startups would be ~13,000 requests at 1/s. Workable boards come from Common Crawl (7.1).
-    "default": ["ashby", "greenhouse", "lever", "recruitee", "teamtailor", "personio", "smartrecruiters", "lever_eu"],
-    # job_search's order (plus Teamtailor, which it did not probe) -- used to check reproduction of the seed (6.1)
-    "jobsearch": ["greenhouse", "ashby", "lever", "lever_eu", "workable", "recruitee", "personio", "smartrecruiters",
-                  "teamtailor"],
-}
-_sem = {a: threading.Semaphore(HOST_CONCURRENCY) for a in ORDERS["jobsearch"]}
-_sem = {**_sem, "workable": threading.Semaphore(1),  # Workable rate-limits hard (30 x HTTP 429 in the first seed run)
-        "teamtailor": threading.Semaphore(2),
-        "personio": threading.Semaphore(2)}          # Personio refused connections at 5 (Common Crawl run, 2026-12-17)
-MIN_GAP_S = {"workable": 1.0, "teamtailor": 0.15, "personio": 0.25}    # minimum seconds between requests to these hosts
-_last: dict[str, float] = {}
-_gap_lock = threading.Lock()
-
-
-def _pace(a: str) -> None:
-    gap = MIN_GAP_S.get(a)
-    if not gap:
-        return
-    with _gap_lock:
-        wait = _last.get(a, 0) + gap - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        _last[a] = time.monotonic()
-_local = threading.local()
-JOB_SEARCH_CANDIDATES = Path("C:/My files/Case_studies/job_search/sources/candidates.py")
-YC_URL = "https://yc-oss.github.io/api/companies/all.json"
-
-
-def _session():
-    if not hasattr(_local, "s"):
-        _local.s = ats.session()
-    return _local.s
-
 
 def variants(name: str, domain: str | None, hints: list[str]) -> list[str]:
     """job_search's variants (hints, alnum-only, hyphenated) + the domain's first label ('getcarbon' from getcarbon.co)."""
@@ -77,11 +38,9 @@ def variants(name: str, domain: str | None, hints: list[str]) -> list[str]:
         v.append(re.sub(r"[^a-z0-9-]", "", reg.split(".")[0]))
     return list(dict.fromkeys(x for x in v if x))
 
-
 def sr_variants(name: str, hints: list[str]) -> list[str]:
     """SmartRecruiters company ids are usually CamelCase (job_search)."""
     return list(dict.fromkeys([re.sub(r"[^A-Za-z0-9]", "", name), re.sub(r"[^A-Za-z0-9]", "", name.title())] + hints))
-
 
 def board_name(a: str, slug: str) -> str | None:
     """The board's own display name, where the ATS exposes one (checked live 2026-12-16)."""
@@ -104,7 +63,6 @@ def board_name(a: str, slug: str) -> str | None:
         return None
     return None
 
-
 BOARD_PAGES = {   # public board pages; they link the company's own website (checked 2026-12-16: legora, exa, kalshi
     # on Ashby, palantir on Lever, prewave on Personio all contain the company domain)
     "ashby": ["https://jobs.ashbyhq.com/{s}"], "lever": ["https://jobs.lever.co/{s}"],
@@ -113,8 +71,8 @@ BOARD_PAGES = {   # public board pages; they link the company's own website (che
     "recruitee": ["https://{s}.recruitee.com/"], "teamtailor": ["https://{s}.teamtailor.com/"],
     "smartrecruiters": ["https://careers.smartrecruiters.com/{s}"], "workable": ["https://apply.workable.com/{s}/"],
 }
-PAGE_MAX = 300_000
 
+PAGE_MAX = 300_000
 
 def board_page(a: str, slug: str) -> str:
     """The board's public HTML page (first PAGE_MAX chars), '' if unavailable. Evidence for the domain check."""
@@ -128,7 +86,6 @@ def board_page(a: str, slug: str) -> str:
         except Exception:
             continue
     return ""
-
 
 def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
     """shuffle: a per-candidate order (seeded by its key, so reruns are reproducible). Without it every worker queued
@@ -185,10 +142,8 @@ def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
                identity=decision, identity_reason=reason)
     return row
 
-
 COLS = ["key", "source", "name", "domain", "status", "ats", "slug", "board_name", "jobs_total", "data_ai_yes",
         "data_ai_ambiguous", "identity", "identity_reason", "meta", "error"]
-
 
 def save(row: dict) -> None:
     vals = [Jsonb(row.get(k)) if k == "meta" else row.get(k) for k in COLS]
@@ -196,7 +151,6 @@ def save(row: dict) -> None:
         conn.execute(f"""INSERT INTO discovery_state ({', '.join(COLS)}) VALUES ({', '.join(['%s'] * len(COLS))})
                          ON CONFLICT (key) DO UPDATE SET {', '.join(f'{k} = EXCLUDED.{k}' for k in COLS[1:])},
                          probed_at = now()""", vals)
-
 
 def run(candidates: list[dict], order: list[str], workers: int = WORKERS, shuffle: bool = False,
         max_minutes: float | None = None) -> dict:
@@ -227,62 +181,6 @@ def run(candidates: list[dict], order: list[str], workers: int = WORKERS, shuffl
                 print(f"  {i}/{len(todo)} {counts}", flush=True)
     print(f"done: {counts}", flush=True)
     return counts
-
-
-# --- candidate sources ---------------------------------------------------------------------------------------------
-
-def seed_candidates() -> list[dict]:
-    """The 371 registry companies, with job_search's own slug hints (candidates.py) as part of the input."""
-    tree = ast.parse(JOB_SEARCH_CANDIDATES.read_text(encoding="utf-8"))      # read as data, never executed
-    cands = next(ast.literal_eval(n.value) for n in tree.body
-                 if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "CANDIDATES")
-    hints = {}
-    for items in cands.values():
-        for nm, extra in items:
-            hints.setdefault(nm.lower(), []).extend(extra)
-    reg = json.loads((config.DATA / "companies.json").read_text(encoding="utf-8"))["companies"]
-    return [{"key": f"seed:{c['ats']}:{c['slug']}", "source": "seed", "name": c["name"],
-             "hints": list(dict.fromkeys(hints.get(c["name"].lower(), []))),
-             "meta": {"recorded_ats": c["ats"], "recorded_slug": c["slug"]}} for c in reg]
-
-
-def yc_candidates() -> list[dict]:
-    """yc-oss list (community-maintained). Only status Active / Public: inactive and acquired companies don't hire."""
-    import requests
-    data = requests.get(YC_URL, timeout=60, headers={"User-Agent": config.user_agent()}).json()
-    out = []
-    for c in data:
-        if c.get("status") not in ("Active", "Public"):
-            continue
-        out.append({"key": f"yc:{c['slug']}", "source": "yc", "name": c["name"], "domain": c.get("website"),
-                    "meta": {"tags": c.get("tags") or [], "team_size": c.get("team_size"), "industry": c.get("industry"),
-                             "batch": c.get("batch"), "status": c.get("status"), "isHiring": c.get("isHiring")}})
-    return out
-
-
-def cc_candidates(crawl: str) -> list[dict]:
-    """Slugs from the 7.1 scan, minus boards already in the registry or already probed."""
-    data = json.loads((config.DATA / f"cc_slugs_{crawl}.json").read_text(encoding="utf-8"))
-    with db.connect() as conn:
-        have = {(r["ats"], (r["slug"] or "").lower()) for r in conn.execute(
-            "SELECT ats, slug FROM companies UNION SELECT ats, slug FROM discovery_state WHERE ats IS NOT NULL").fetchall()}
-    out = []
-    for a, slugs in data.items():
-        for sl in slugs:
-            if (a, sl.lower()) in have:
-                continue
-            out.append({"key": f"cc:{a}:{sl}", "source": "cc", "name": sl, "fixed": (a, sl), "meta": {"crawl": crawl}})
-    return out
-
-
-def keep_awake() -> None:
-    """Windows only: ask the OS not to idle-sleep while THIS process runs (released automatically when it exits;
-    the user's power settings are not changed). The YC run stalled for 3 h when the PC slept at 16:00 UTC, 2026-12-16."""
-    if sys.platform == "win32":
-        import ctypes
-        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
-        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
-
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()

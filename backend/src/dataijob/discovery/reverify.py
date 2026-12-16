@@ -9,7 +9,7 @@ from __future__ import annotations
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-from .. import db
+from ..core import db
 from .probe import board_page
 from .verify import verify
 

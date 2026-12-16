@@ -19,7 +19,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from dataijob import classify_llm as L, config  # noqa: E402
+from dataijob.classify import llm as L  # noqa: E402
+from dataijob.core import config  # noqa: E402
 
 import sqlite3
 

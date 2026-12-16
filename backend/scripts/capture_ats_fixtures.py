@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from dataijob import config  # noqa: E402
+from dataijob.core import config  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "ats"
 KEEP = 5
@@ -47,6 +47,9 @@ CAPTURES = {
 
 
 def main() -> int:
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):   # never run by accident when asked for help (7R, 2026-12-16)
+        print(__doc__)
+        return 0
     OUT.mkdir(parents=True, exist_ok=True)
     s = requests.Session()
     s.headers["User-Agent"] = config.user_agent()

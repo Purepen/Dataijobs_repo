@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import sys
 
-from .. import config, db
+from ..core import config, db
 
 # Tag values read from the yc-oss data (2026-12-16), Active/Public companies. Left out on purpose: "Data Labeling"
 # (annotation is outside the taxonomy) and "AI-Enhanced Learning" (edtech that uses AI).

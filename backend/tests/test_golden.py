@@ -8,8 +8,8 @@ import csv
 
 import pytest
 
-from dataijob import config, taxonomy
-from dataijob.classify_rules import AMBIGUOUS, YES, classify
+from dataijob.core import config, taxonomy
+from dataijob.classify.rules import AMBIGUOUS, YES, classify
 
 GOLDEN = config.DATA / "golden_titles_reviewed.csv"   # the user saved the reviewed file under this name (2026-12-15)
 
@@ -59,7 +59,7 @@ GOLDEN_V2 = config.DATA / "golden_v2.csv"
 
 
 def test_golden_v2_shape_and_no_dev_overlap():
-    from dataijob.classify_llm import norm_title
+    from dataijob.classify.llm import norm_title
     rows = list(csv.DictReader(open(GOLDEN_V2, encoding="utf-8-sig", newline="")))
     assert len(rows) == 180
     dev = {norm_title(r["title"]) for r in load()}

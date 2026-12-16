@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from dataijob import config, db  # noqa: E402
+from dataijob.core import config, db  # noqa: E402
 
 SRC = Path("C:/My files/Case_studies/job_search/sources/job_sources.json")
 OUT = config.DATA / "companies.json"
@@ -36,6 +36,9 @@ def build() -> list[dict]:
 
 
 def main() -> int:
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):   # never run by accident when asked for help (7R, 2026-12-16)
+        print(__doc__)
+        return 0
     companies = build()
     OUT.write_text(json.dumps({"source": "job_search/sources/job_sources.json (2026-10-03)",
                                "companies": companies}, indent=1, ensure_ascii=False), encoding="utf-8")
