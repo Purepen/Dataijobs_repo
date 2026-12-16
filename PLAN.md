@@ -250,6 +250,21 @@ Pace: work a stage, show the Check output, commit, continue; stop at each day bo
 **Do.** Run rules+LLM over all 300 golden titles.
 **Check.** Report role accuracy and is_data_ai precision; both meet D15. If not: stage fails; fix rules/prompt, never the golden labels.
 
+*4.3 failed on 2026-12-16 (precision 88.3 %). User decision the same day: replace it with 4.3a–4.3c below. D15 unchanged.*
+
+### 4.3a Description-aware classifier (development)
+**Do.** Send Claude the title plus the first ~1,000 characters of the cleaned description (3.4) when one exists. Iterate the prompt using the **original 300-title set as a development set only**. Its labels are never edited, and its score is no longer the acceptance measure.
+**Check.** Dev-set precision and role accuracy recorded per prompt version in PROGRESS, plus per-call input tokens still under the 4.1 ceiling (raised only with the measured reason).
+**Watch.** Tuning on the dev set until it scores 100 % proves nothing. The only acceptance number is 4.3c's, on data the prompt never saw.
+
+### 4.3b Golden set v2 (held out, with descriptions)
+**Do.** From a live fetch of the seed registry's ATS feeds, sample about 120 titles the rules call ambiguous **and** that have a description of 300+ characters, plus about 60 rules-decided ones (precision traps included). Seed fixed; no title from the dev set. Same CSV columns plus `description_excerpt`. **The user reviews it** (no labels pre-filled on ambiguous rows). Record whether any AI tool assisted the review.
+**Check.** File present with `reviewed_by=user` on every row; no overlap with `golden_titles_reviewed.csv` (normalised titles).
+
+### 4.3c Acceptance on golden set v2
+**Do.** Run rules + the 4.3a classifier over golden set v2, **once**, with the metric definitions fixed in `scripts/eval_golden.py`.
+**Check.** D15: precision ≥ 95 % and role accuracy ≥ 90 %; recall reported. If it fails: stage fails, day stops, and the decision goes back to the user. Never relabel, never re-run after tuning on v2.
+
 ### 4.4 Cost estimate
 **Do.** From 4.3 token counts and the share of titles the rules left ambiguous, estimate calls/day at full registry size.
 **Check.** PROGRESS records the computed estimate with its inputs; `LLM_DAILY_CAP` set from it.

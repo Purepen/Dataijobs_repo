@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %). Day stopped. Next: the user's written decision on how to proceed with 4.3 (options in the Day 4 entry).
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Next: **4.3a**.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -203,3 +203,10 @@ cannot measure a title+description classifier, which is what the live pipeline w
 Ledger after 4.3: 6 calls, 8,478 input / 7,070 output tokens (≈ $0.0044 at the skill's listed prices), 120 titles, 0 rejected.
 Not done on purpose: no prompt or rule re-tuning against these labels (that would make the 300 a training set, not a test);
 no change to D15.
+
+**Decision after the 4.3 failure (user, 2026-12-16, via question):** "New test with descriptions". Options offered:
+new held-out test with descriptions (chosen); launch rules-only (96.2 % / recall 62.6 %); split current set; lower the
+95 % bar. PLAN gains 4.3a (description-aware classifier, original 300 = dev set only), 4.3b (golden set v2: ~120
+ambiguous + ~60 rules-decided live titles with descriptions, user-reviewed, no overlap), 4.3c (single acceptance run
+on v2 against unchanged D15). The original set's role changes from test to development data — recorded so its later
+scores are not mistaken for acceptance results.
