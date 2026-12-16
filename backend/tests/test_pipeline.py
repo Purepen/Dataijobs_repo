@@ -150,3 +150,20 @@ def test_run_row_records_counts(test_db):
     run = rows("SELECT * FROM runs")[0]
     assert run["finished"] is not None and run["error"] is None
     assert run["counts"]["totals"]["stored"] == 1 and run["counts"]["sources"]["greenhouse:acme"]["fetched"] == 1
+
+
+def test_identical_postings_are_classified_in_one_call(test_db, monkeypatch):
+    """Regression (run 1, 2026-12-16): identical postings split across LLM workers got different answers."""
+    from dataijob import classify_llm
+    calls = []
+
+    def classify(jobs):
+        calls.append([t for t, _ in jobs])
+        return {i: classify_llm.Label(True, "data_engineer", "llm") for i in range(len(jobs))}
+    same = [job("Staff Software Engineer, Product Data Platform", f"u/{i}", city)
+            for i, city in enumerate(["Berlin", "London", "Paris", "Madrid", "Rome"])]
+    others = [job(f"Research Engineer - Inference {i}", f"v/{i}") for i in range(7)]
+    pipeline.run(fetch=feeds(ats.FetchResult("found", same + others)), classify=classify)
+    holding = [c for c in calls if "Staff Software Engineer, Product Data Platform" in c]
+    assert len(holding) == 1 and holding[0].count("Staff Software Engineer, Product Data Platform") == 5
+    assert len(rows("SELECT * FROM jobs WHERE status='active'")) == 1 + 7

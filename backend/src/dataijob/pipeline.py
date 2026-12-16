@@ -202,7 +202,15 @@ def _label(candidates: list[Candidate], classify, stats: RunStats):
     amb = [c for c in candidates if c.label is None]
     if not amb:
         return
-    chunks = [amb[i::LLM_WORKERS] for i in range(LLM_WORKERS)]
+    # Identical postings (same cache key: title + description excerpt) must go to the SAME worker: split across
+    # workers they were sent twice and Claude answered differently (run 1, 2026-12-16: 3 Brex postings, one stored,
+    # two dropped until run 2). One key -> one worker -> one answer, and no double payment.
+    by_key: dict[str, list[Candidate]] = defaultdict(list)
+    for c in amb:
+        by_key[classify_llm.cache_key(c.raw.title, classify_llm.excerpt(c.raw.description_html))].append(c)
+    chunks: list[list[Candidate]] = [[] for _ in range(LLM_WORKERS)]
+    for i, group in enumerate(by_key.values()):
+        chunks[i % LLM_WORKERS].extend(group)
 
     def work(chunk):
         try:

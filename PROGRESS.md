@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Next: **5.1 Registry seed**.
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. **Day 5 complete (all 5 stages).** Worker running in Docker every 6 h. Next: **6.1 Probe runner**.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -278,3 +278,51 @@ First full load: 300 companies ≈ 1,512 ambiguous titles ≈ 302 calls ≈ $0.1
 $1.47/day). Verified: `config.LLM_DAILY_CAP = 3500`. When the cap is hit, remaining ambiguous jobs stay unlabelled
 until the next day — Day 5 must treat "unlabelled" as "not listed yet", never as "no".
 Spend so far (ledger, 2026-12-16): 68 calls, 204,165 input / 31,457 output tokens ≈ $0.036, plus one call's unknown output.
+
+## Day 5 — Pipeline — 2026-12-16 — all 5 stages passed
+
+Pushed to GitHub first (user: "save it in the github"; repo still public by the user's choice): history scanned
+(21 commits, `.env` never committed, 0 secret-pattern hits), `git push -u origin main` → new branch main.
+
+**5.1 Registry seed — passed.** job_search's 373 entries already exclude the 5 wrong matches; 2 boards were listed
+twice with different capitalisation (personio/hokify "Hokify"+"hokify", greenhouse/hubspot "HubSpot"+"Hubspot") →
+merged → **371** in `backend/data/companies.json` and in `companies` (`inserted now: 371`; second run `inserted now: 0`).
+Active 299 / watchlist 72. job_search region groups kept only as `job_search_groups` in the JSON.
+
+**5.2 Ingest + store — passed.** `pipeline.py` (fetch 6 threads → rules → Workable/SR detail → Claude for ambiguous,
+4 threads → normalise → insert/dedupe → expiry → `runs`). Rules-"no" never stored; LLM-unlabelled = retried next run.
+Tests run against a separate database `dataijob_test` (production verified untouched: jobs=0, runs=0 after the suite).
+Live `python -m dataijob.pipeline --once` (run 1, 7 min 40 s): fetched 20,289 = not_data_ai 18,342 + stored 1,628 +
+duplicates 319 (sums exactly); 0 fetch failures; 299/299 active companies fetched.
+DB: active **1,628** = run's `stored` 1,628; duplicate 319. classified_by rules 836 / llm 741 / cache 51.
+Roles: ai_llm_engineer 459, research_scientist 251, data_engineer 149, ml_engineer 136, data_scientist 135,
+data_ai_product_manager 133, data_ai_leadership 127, mlops_ml_platform 102, data_analyst 95, bi_analytics_engineer 41.
+Regions: us_ca 1,058, uk_eu 477, other 81, apac 76, india 63, africa 21, remote_worldwide 12; no region 12; with
+structured salary 492; without description 0; listed_at NULL 0.
+LLM for run 1: 381 calls (ledger 68 → 449), input 1,154,970 / output 118,889 tokens ≈ **$0.17** — 35 % above the
+4.4 estimate of $0.13 for 300 companies (more ambiguous titles than the 10 % rules share). Cap 3,500 not approached.
+
+**5.3 Dedupe + listed_at — passed.** Tests: one active row for one job in 3 cities (location "Berlin | London | Paris",
+countries DE/FR/GB) + 2 duplicate rows; first-fetch undated → listed_at NULL; later-run undated → listed_at = first_seen;
+posted capped at first_seen; a seen duplicate keeps its twin active.
+
+**5.4 Expiry — passed.** Tests: 3 runs of fetch errors → 0 expired; job missing once → still active, twice → exactly
+that job expired; board that had jobs then returns empty / not_found → failed fetch (consecutive_failures 3), 0 expired.
+
+**5.5 Worker loop — passed.** `worker.py` (session advisory lock 42420001, `runs` rows), backend `Dockerfile`,
+Compose `worker` (DATABASE_URL → `postgres:5432`; REFRESH_HOURS from shell or .env). With `REFRESH_HOURS=0.05`:
+run 2 13:32:59→13:34:54 and run 3 13:37:49→13:39:21 completed, 180 s apart; a second worker started by hand at
+13:33:04 logged "lock held by another run, skipping". Runs 2–3 made 0 LLM calls (ledger stayed 449).
+
+**Bug found in the live runs and fixed:** run 2 stored 12 new rows, all duplicates of run-1 jobs. Cause: identical
+postings (same cache key) were split across the 4 LLM workers, sent twice, and Claude answered differently; the first
+"yes" won the cache while a parallel "no" kept 2 Brex postings (and others) off the site until run 2. Fix: group
+ambiguous candidates by cache key before splitting across workers (one key → one call → one answer); regression test
+added. Suite: 281 passed, 1 skipped. Worker rebuilt and restarted with REFRESH_HOURS = 6 (13:43:58).
+
+Observed, not fixed (efficiency): ~49 Workable/SmartRecruiters detail requests repeat every run for postings rejected
+as not data/AI (they are not stored, so they look new each run). Unexplained: "seen_before" exceeds the job rows by 3
+in runs 2 and 3 (1,950 vs 1,947; 1,962 vs 1,959); the 40 largest feeds have no repeated URLs, so the cause is
+probably a repeated URL in a smaller feed — not verified.
+Claude's answers vary for near-identical "Forward Deployed Engineer" postings (16 yes / 9 no across 25 descriptions) —
+the classifier risk already recorded in PLAN.

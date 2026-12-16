@@ -1,4 +1,4 @@
-# Dataijob local stack. Services api, worker and web are added in stages 5.5, 9.4 and 12.1.
+# Dataijob local stack. worker added in 5.5; api and web come in 9.4 and 12.1.
 # Host port 5433, not 5432: a local PostgreSQL 17 service already listens on 5432 (checked 2026-12-15).
 name: dataijob
 
@@ -19,6 +19,19 @@ services:
       interval: 5s
       timeout: 3s
       retries: 20
+
+  worker:
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # inside Compose the database is the "postgres" service on 5432 (the host uses 127.0.0.1:5433)
+      DATABASE_URL: postgresql://dataijob:${POSTGRES_PASSWORD}@postgres:5432/dataijob
+      # shell value wins over .env (e.g. REFRESH_HOURS=0.05 docker compose up -d worker for the 5.5 check)
+      REFRESH_HOURS: ${REFRESH_HOURS:-6}
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   pgdata:
