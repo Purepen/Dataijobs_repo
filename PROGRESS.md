@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 3 complete (all 5 stages). Next: **4.1 API client** (first paid Claude API calls).
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %). Day stopped. Next: the user's written decision on how to proceed with 4.3 (options in the Day 4 entry).
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -170,3 +170,36 @@ accuracy 97.4 %, seniority accuracy 99.3 %**; 120 ambiguous rows left for the LL
 Open question to the user: whether an AI tool drafted the labels/notes (the notes are uniform in style). If it was
 Claude, 4.3 would measure Claude against Claude; recorded so 4.3's result is read accordingly.
 Not done on purpose: rules were not re-tuned against the golden labels (that would overfit the measure; GUARDRAILS 1.4).
+
+## Day 4 — LLM classifier — 2026-12-16 — 4.1, 4.2 passed; **4.3 FAILED**; day stopped
+
+Golden-set provenance question (did an AI tool draft the labels?) — asked 2026-12-15, **unanswered**; 4.3 is read with that open.
+
+**4.1 API client — passed.** claude-api skill loaded; model `claude-haiku-5-5` ($0.10/$0.50 per 1M), `output_config`
+`{"effort": "low", "format": json_schema}` with `role` as an enum of the 10 taxonomy keys + "none"; SDK retries; typed
+errors. Only is_data_ai + role asked (seniority stays with rules). Per-call input ceiling 4,000 tokens; ledger table
+`llm_usage` (migration 003); **no cap configured → the code refuses to call** (CapReached), tests pass explicit caps.
+Live: 5 ambiguous golden titles, one call → 5 labels, all 5 equal to the user's labels; usage 1,073 in / 363 out, 0 rejected.
+
+**4.2 Cache — passed.** Same 5 titles again with a client that raises if called → `labels: 5 | sources: ['cache'] | API calls: 0`.
+Incident (fixed): fake-client tests wrote 2 fake calls into the real ledger (ledger read 3 calls with 1 real). Fix: tests
+use model `test-fake-model`, deleted in teardown; new test asserts the real model's ledger is unchanged; today's real row
+restored to the observed 4.1 values (1 call, 1,073/363, 5 titles). After the full suite: real ledger 1 call, cache 5 rows.
+Incident (fixed): suite took 112 s — `localhost` connect 2.10 s vs `127.0.0.1` 0.03 s (measured; IPv6 tried first on
+Windows). `.env` DATABASE_URL host changed to 127.0.0.1 (value not printed); `.env.example` note. Suite: 262 passed in 23.6 s.
+
+**4.3 Evaluate against the golden set — FAILED.** Definitions fixed in `scripts/eval_golden.py` before the run
+(precision = TP/(TP+FP); role accuracy = same role / TP; recall reported, no threshold; unlabelled = predicted no).
+`uv run python scripts/eval_golden.py --cap 8` → 180 rules, 5 cache, 115 LLM; 0 unlabelled.
+**precision 88.3 % (TP 106, FP 14) — below D15's 95 %; role accuracy 91.5 % (passes 90 %); recall 86.2 % (FN 17).**
+Full error list in `backend/data/eval_4_3.json`. Of 40 errors, 34 are LLM, 6 rules (3 FP research-scientist/leadership,
+1 FN "Manager, Analytics, Fraud, UK", 2 wrong role).
+On the 120 ambiguous titles Claude agrees with the user on 93 (77.5 %); errors go both ways and cluster on generic
+"Software Engineer, Agent …" / "… AI …" titles where the user's own calls differ by subtle wording.
+Offline comparison from cached labels (no API cost): rules only, ambiguous not listed → precision 96.2 %, role 97.4 %,
+**recall 62.6 %** (passes D15, loses ~37 % of the user's data/AI jobs).
+Found: only 57/300 golden titles (28/120 ambiguous) have a stored description in job_search — the current golden set
+cannot measure a title+description classifier, which is what the live pipeline would run.
+Ledger after 4.3: 6 calls, 8,478 input / 7,070 output tokens (≈ $0.0044 at the skill's listed prices), 120 titles, 0 rejected.
+Not done on purpose: no prompt or rule re-tuning against these labels (that would make the 300 a training set, not a test);
+no change to D15.

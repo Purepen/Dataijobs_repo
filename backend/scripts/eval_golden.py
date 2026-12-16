@@ -1,0 +1,64 @@
+"""PLAN 4.3: rules + LLM over the user-reviewed golden set, against D15.
+
+Definitions fixed BEFORE the first run (2026-12-16), so the bar cannot move afterwards:
+  precision      = TP / (TP + FP) on is_data_ai                     (D15: >= 95 %)
+  role accuracy  = same role / TP  (titles both sides call data/AI)  (D15: >= 90 %)
+  recall         = TP / (TP + FN)  -- reported, no threshold
+Titles the LLM could not label count as predicted "no" (a missed job, never a free pass).
+Run: uv run python scripts/eval_golden.py --cap N    (N = max API calls for this run)
+"""
+import argparse
+import csv
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from dataijob import classify_llm as L, config  # noqa: E402
+
+GOLDEN = config.DATA / "golden_titles_reviewed.csv"
+OUT = config.DATA / "eval_4_3.json"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cap", type=int, required=True)
+    cap = ap.parse_args().cap
+    rows = list(csv.DictReader(open(GOLDEN, encoding="utf-8-sig", newline="")))
+    labels = L.classify_titles([r["title"] for r in rows], cap=cap)
+    tp = fp = fn = tn = role_ok = 0
+    errors = []
+    for r in rows:
+        lab = labels.get(r["title"])
+        pred_yes, pred_role = (lab.is_data_ai, lab.role) if lab else (False, None)
+        gold_yes = r["is_data_ai"] == "yes"
+        src = lab.source if lab else "unlabelled"
+        if pred_yes and gold_yes:
+            tp += 1
+            role_ok += pred_role == r["role"]
+            if pred_role != r["role"]:
+                errors.append({"kind": "wrong_role", "title": r["title"], "gold": r["role"], "pred": pred_role, "by": src})
+        elif pred_yes:
+            fp += 1
+            errors.append({"kind": "false_positive", "title": r["title"], "pred": pred_role, "by": src})
+        elif gold_yes:
+            fn += 1
+            errors.append({"kind": "false_negative", "title": r["title"], "gold": r["role"], "by": src})
+        else:
+            tn += 1
+    m = {"tp": tp, "fp": fp, "fn": fn, "tn": tn,
+         "precision": tp / (tp + fp) if tp + fp else 0.0,
+         "role_accuracy": role_ok / tp if tp else 0.0,
+         "recall": tp / (tp + fn) if tp + fn else 0.0,
+         "unlabelled": sum(1 for r in rows if r["title"] not in labels),
+         "by_source": {s: sum(1 for v in labels.values() if v.source == s) for s in ("rules", "cache", "llm")}}
+    m["passes_d15"] = m["precision"] >= 0.95 and m["role_accuracy"] >= 0.90
+    OUT.write_text(json.dumps({"metrics": m, "errors": errors}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(m, indent=1))
+    for e in errors:
+        print(f"  {e['kind']:15} [{e['by']:5}] {e['title'][:70]!r} gold={e.get('gold', '-')} pred={e.get('pred', '-')}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

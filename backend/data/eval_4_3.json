@@ -1,0 +1,269 @@
+{
+ "metrics": {
+  "tp": 106,
+  "fp": 14,
+  "fn": 17,
+  "tn": 163,
+  "precision": 0.8833333333333333,
+  "role_accuracy": 0.9150943396226415,
+  "recall": 0.8617886178861789,
+  "unlabelled": 0,
+  "by_source": {
+   "rules": 180,
+   "cache": 5,
+   "llm": 115
+  },
+  "passes_d15": false
+ },
+ "errors": [
+  {
+   "kind": "wrong_role",
+   "title": "Senior Applied AI/ML Scientist - Compass",
+   "gold": "research_scientist",
+   "pred": "ml_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior KI (AI) / C# / .NET / ASP.NET - Entwickler (m/w/d) - remote",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Fullstack Software Engineer (x/f/m) - Internal Agentic AI Platform",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Software Engineer - Voice AI (Inference Runtime)",
+   "gold": "ai_llm_engineer",
+   "pred": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Software Engineer - AI & Intelligent Tooling",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Quant Developer in AI",
+   "gold": "ml_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer - Agentic Code Review (Gitar)",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Software Engineering Manager, AI Observability & Evals Platform",
+   "gold": "mlops_ml_platform",
+   "pred": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer, Agent - Healthcare",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer, Agents Governance",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Engineering Manager, Agent Foundations: Agent Execution",
+   "pred": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Technical Business Analyst",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Binance Accelerator Program -AI Agent Observability  Engineer",
+   "gold": "mlops_ml_platform",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Growth Analyst",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Business Intelligence Analyst 2",
+   "gold": "data_analyst",
+   "pred": "bi_analytics_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Processing cost Analyst",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Software Engineer, Agent Runtime",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff Software Engineer - AI Research Infrastructure",
+   "gold": "mlops_ml_platform",
+   "pred": "research_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Head of Finance AI Transformation",
+   "pred": "data_ai_leadership",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Research Scientist, Life Sciences",
+   "pred": "research_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Platform Software Engineer, AI Enablement",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Operating Systems Engineer, On-Device Inference | Consumer Devices",
+   "gold": "ml_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "SENIOR CONSULTANT DATA PLATFORMS & AI (M/W/D), Hannover",
+   "pred": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Software Engineer, AI Libraries",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "PhD Intern, AI Applied Scientist (2027)",
+   "gold": "research_scientist",
+   "pred": "ml_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Manager I, Applied Science - Frontier Agentic Models",
+   "gold": "research_scientist",
+   "pred": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Software Engineer - Model Performance Systems",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Associate Research Scientist, Real World Evidence",
+   "pred": "research_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Sr. Manager, AI Forward Deployed Engineering (AI FDE)",
+   "pred": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Full Stack Developer - AI Team",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Principal software developer/Tech Lead, Agent Framework - Observability",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Software Engineer, Backend - Data Streaming",
+   "gold": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Manager, Analytics, Fraud, UK",
+   "gold": "data_ai_leadership",
+   "by": "rules"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Rust-Softwareentwickler (m/w/d) für AI Coding",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Software Engineer - Streaming AI (Remote - Ontario / British Columbia)",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "GTM Data Specialist, Consumption & Revenue Operations",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Lead/Senior Software Engineer, Full-Stack – AI Studio",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Director, Product Management - Data Transformation (Frontier Engineering)",
+   "gold": "data_ai_product_manager",
+   "pred": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "AI Deployment Manager (Builder) - Tokyo",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Senior Software Engineer, Data Transformation",
+   "pred": "data_engineer",
+   "by": "llm"
+  }
+ ]
+}
