@@ -1,0 +1,3734 @@
+{
+ "source": "job_search/sources/job_sources.json (2026-10-03)",
+ "companies": [
+  {
+   "name": "OpenAI",
+   "ats": "ashby",
+   "slug": "openai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Databricks",
+   "ats": "greenhouse",
+   "slug": "databricks",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Cloudflare",
+   "ats": "greenhouse",
+   "slug": "cloudflare",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Palantir",
+   "ats": "lever",
+   "slug": "palantir",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Snowflake",
+   "ats": "ashby",
+   "slug": "snowflake",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Binance",
+   "ats": "lever",
+   "slug": "binance",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Cohere",
+   "ats": "ashby",
+   "slug": "cohere",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Celonis",
+   "ats": "greenhouse",
+   "slug": "celonis",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms",
+    "europe"
+   ]
+  },
+  {
+   "name": "Faculty",
+   "ats": "ashby",
+   "slug": "faculty",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global",
+    "europe"
+   ]
+  },
+  {
+   "name": "Cresta",
+   "ats": "greenhouse",
+   "slug": "cresta",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Sierra",
+   "ats": "ashby",
+   "slug": "sierra",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Neuraflash",
+   "ats": "greenhouse",
+   "slug": "neuraflash",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "GitLab",
+   "ats": "greenhouse",
+   "slug": "gitlab",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Deepgram",
+   "ats": "ashby",
+   "slug": "deepgram",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "ElevenLabs",
+   "ats": "ashby",
+   "slug": "elevenlabs",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global",
+    "europe"
+   ]
+  },
+  {
+   "name": "Anthropic",
+   "ats": "greenhouse",
+   "slug": "anthropic",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Artefact",
+   "ats": "greenhouse",
+   "slug": "artefact",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Coinbase",
+   "ats": "greenhouse",
+   "slug": "coinbase",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Provectus",
+   "ats": "lever",
+   "slug": "provectus",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Stripe",
+   "ats": "greenhouse",
+   "slug": "stripe",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe",
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Writer",
+   "ats": "ashby",
+   "slug": "writer",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Notion",
+   "ats": "ashby",
+   "slug": "notion",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Decagon",
+   "ats": "ashby",
+   "slug": "decagon",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Intercom",
+   "ats": "greenhouse",
+   "slug": "intercom",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global",
+    "europe"
+   ]
+  },
+  {
+   "name": "Elastic",
+   "ats": "greenhouse",
+   "slug": "elastic",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "MongoDB",
+   "ats": "greenhouse",
+   "slug": "mongodb",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Datadog",
+   "ats": "greenhouse",
+   "slug": "datadog",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Plaid",
+   "ats": "ashby",
+   "slug": "plaid",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Wayve",
+   "ats": "ashby",
+   "slug": "wayve",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Distyl AI",
+   "ats": "ashby",
+   "slug": "distyl",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Harvey",
+   "ats": "ashby",
+   "slug": "harvey",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Spotify",
+   "ats": "lever",
+   "slug": "spotify",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Monzo",
+   "ats": "greenhouse",
+   "slug": "monzo",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Okta",
+   "ats": "greenhouse",
+   "slug": "okta",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Cursor",
+   "ats": "ashby",
+   "slug": "cursor",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "HelloFresh",
+   "ats": "greenhouse",
+   "slug": "hellofresh",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Ramp",
+   "ats": "ashby",
+   "slug": "ramp",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Doctolib",
+   "ats": "greenhouse",
+   "slug": "doctolib",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Hopper",
+   "ats": "ashby",
+   "slug": "hopper",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Mutt Data",
+   "ats": "lever",
+   "slug": "muttdata",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Toast",
+   "ats": "greenhouse",
+   "slug": "toast",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Baseten",
+   "ats": "ashby",
+   "slug": "baseten",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Grafana Labs",
+   "ats": "greenhouse",
+   "slug": "grafanalabs",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Helsing",
+   "ats": "greenhouse",
+   "slug": "helsing",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Mozilla",
+   "ats": "greenhouse",
+   "slug": "mozilla",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Scale AI",
+   "ats": "greenhouse",
+   "slug": "scaleai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Arize AI",
+   "ats": "greenhouse",
+   "slug": "arizeai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Nord Security",
+   "ats": "ashby",
+   "slug": "nord-security",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Tenstorrent",
+   "ats": "greenhouse",
+   "slug": "tenstorrent",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Vercel",
+   "ats": "greenhouse",
+   "slug": "vercel",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "ClickUp",
+   "ats": "ashby",
+   "slug": "clickup",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Gusto",
+   "ats": "greenhouse",
+   "slug": "gusto",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Jobber",
+   "ats": "ashby",
+   "slug": "jobber",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Parloa",
+   "ats": "greenhouse",
+   "slug": "parloa",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Perplexity",
+   "ats": "ashby",
+   "slug": "perplexity",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Synthesia",
+   "ats": "ashby",
+   "slug": "synthesia",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global",
+    "europe"
+   ]
+  },
+  {
+   "name": "Waabi",
+   "ats": "lever",
+   "slug": "waabi",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Legora",
+   "ats": "ashby",
+   "slug": "legora",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Mapbox",
+   "ats": "ashby",
+   "slug": "mapbox",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Nexthink",
+   "ats": "smartrecruiters",
+   "slug": "Nexthink",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Snorkel AI",
+   "ats": "greenhouse",
+   "slug": "snorkelai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Temporal",
+   "ats": "ashby",
+   "slug": "temporal",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Abridge",
+   "ats": "ashby",
+   "slug": "abridge",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Deliveroo",
+   "ats": "greenhouse",
+   "slug": "deliveroo",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Invisible Technologies",
+   "ats": "greenhouse",
+   "slug": "invisibletech",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "SumUp",
+   "ats": "greenhouse",
+   "slug": "sumup",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Twilio",
+   "ats": "greenhouse",
+   "slug": "twilio",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Canonical",
+   "ats": "greenhouse",
+   "slug": "canonical",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Ema",
+   "ats": "ashby",
+   "slug": "ema",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Render",
+   "ats": "ashby",
+   "slug": "render",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Replit",
+   "ats": "ashby",
+   "slug": "replit",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Sentry",
+   "ats": "ashby",
+   "slug": "sentry",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Algolia",
+   "ats": "greenhouse",
+   "slug": "algolia",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Character AI",
+   "ats": "ashby",
+   "slug": "character",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Clay",
+   "ats": "ashby",
+   "slug": "claylabs",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Collibra",
+   "ats": "greenhouse",
+   "slug": "collibra",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Hex",
+   "ats": "ashby",
+   "slug": "hex",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Isomorphic Labs",
+   "ats": "greenhouse",
+   "slug": "isomorphiclabs",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "N26",
+   "ats": "greenhouse",
+   "slug": "n26",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Relay.app",
+   "ats": "ashby",
+   "slug": "relay",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Sonar",
+   "ats": "lever",
+   "slug": "sonarsource",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Speechmatics",
+   "ats": "greenhouse",
+   "slug": "speechmatics",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Starling Bank",
+   "ats": "workable",
+   "slug": "starling-bank",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Tide",
+   "ats": "greenhouse",
+   "slug": "tide",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Tribe AI",
+   "ats": "ashby",
+   "slug": "tribe-ai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Vapi",
+   "ats": "ashby",
+   "slug": "vapi",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Webflow",
+   "ats": "greenhouse",
+   "slug": "webflow",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "1Password",
+   "ats": "ashby",
+   "slug": "1password",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Alan",
+   "ats": "ashby",
+   "slug": "alan",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Cognition",
+   "ats": "ashby",
+   "slug": "cognition",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Datatonic",
+   "ats": "ashby",
+   "slug": "datatonic",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Delivery Hero",
+   "ats": "smartrecruiters",
+   "slug": "DeliveryHero",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Docebo",
+   "ats": "ashby",
+   "slug": "docebo",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Faire",
+   "ats": "greenhouse",
+   "slug": "faire",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Feedzai",
+   "ats": "greenhouse",
+   "slug": "feedzai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Glean",
+   "ats": "greenhouse",
+   "slug": "gleanwork",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "H Company",
+   "ats": "ashby",
+   "slug": "hcompany",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Hugging Face",
+   "ats": "workable",
+   "slug": "huggingface",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global",
+    "europe"
+   ]
+  },
+  {
+   "name": "Lightspeed",
+   "ats": "ashby",
+   "slug": "lightspeedhq",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Pipedrive",
+   "ats": "lever",
+   "slug": "pipedrive",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Thought Machine",
+   "ats": "ashby",
+   "slug": "thought-machine",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Together AI",
+   "ats": "greenhouse",
+   "slug": "togetherai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Toptal",
+   "ats": "lever",
+   "slug": "toptal",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Typeform",
+   "ats": "greenhouse",
+   "slug": "typeform",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "UiPath",
+   "ats": "ashby",
+   "slug": "uipath",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Appian",
+   "ats": "greenhouse",
+   "slug": "appian",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Benevity",
+   "ats": "ashby",
+   "slug": "benevity",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "C3 AI",
+   "ats": "greenhouse",
+   "slug": "c3iot",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Contentsquare",
+   "ats": "lever",
+   "slug": "contentsquare",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Figma",
+   "ats": "greenhouse",
+   "slug": "figma",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "GetYourGuide",
+   "ats": "greenhouse",
+   "slug": "getyourguide",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Modal",
+   "ats": "ashby",
+   "slug": "modal",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Moniepoint",
+   "ats": "greenhouse",
+   "slug": "moniepoint",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Trulioo",
+   "ats": "ashby",
+   "slug": "trulioo",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Wealthsimple",
+   "ats": "ashby",
+   "slug": "wealthsimple",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Adyen",
+   "ats": "greenhouse",
+   "slug": "adyen",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Anyscale",
+   "ats": "ashby",
+   "slug": "anyscale",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Babbel",
+   "ats": "ashby",
+   "slug": "babbel",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Cabify",
+   "ats": "greenhouse",
+   "slug": "cabify",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Catawiki",
+   "ats": "greenhouse",
+   "slug": "catawiki",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Docplanner",
+   "ats": "ashby",
+   "slug": "docplanner",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Dust",
+   "ats": "ashby",
+   "slug": "dust",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Lendable",
+   "ats": "ashby",
+   "slug": "lendable",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Marshmallow",
+   "ats": "ashby",
+   "slug": "marshmallow",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Oura",
+   "ats": "greenhouse",
+   "slug": "oura",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Photoroom",
+   "ats": "ashby",
+   "slug": "photoroom",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Pliant",
+   "ats": "ashby",
+   "slug": "pliant",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Raisin",
+   "ats": "greenhouse",
+   "slug": "raisin",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Rohlik",
+   "ats": "ashby",
+   "slug": "rohlik",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Tines",
+   "ats": "greenhouse",
+   "slug": "tines",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms",
+    "europe"
+   ]
+  },
+  {
+   "name": "n8n",
+   "ats": "ashby",
+   "slug": "n8n",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Ada",
+   "ats": "greenhouse",
+   "slug": "ada18",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Agicap",
+   "ats": "lever",
+   "slug": "agicap",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Airbyte",
+   "ats": "ashby",
+   "slug": "airbyte",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Andela",
+   "ats": "ashby",
+   "slug": "andela",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa",
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Braintrust",
+   "ats": "ashby",
+   "slug": "braintrust",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Brex",
+   "ats": "greenhouse",
+   "slug": "brex",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Camunda",
+   "ats": "ashby",
+   "slug": "camunda",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Confluent",
+   "ats": "ashby",
+   "slug": "confluent",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Contentful",
+   "ats": "greenhouse",
+   "slug": "contentful",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "D2L",
+   "ats": "greenhouse",
+   "slug": "d2l",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Dataiku",
+   "ats": "greenhouse",
+   "slug": "dataiku",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global",
+    "remote_first"
+   ]
+  },
+  {
+   "name": "DeepL",
+   "ats": "ashby",
+   "slug": "deepl",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Endava",
+   "ats": "smartrecruiters",
+   "slug": "Endava",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Enpal",
+   "ats": "ashby",
+   "slug": "enpal",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Eversports",
+   "ats": "greenhouse",
+   "slug": "eversports",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Fleetio",
+   "ats": "greenhouse",
+   "slug": "fleetio",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Fullscript",
+   "ats": "lever",
+   "slug": "fullscript",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "GoCardless",
+   "ats": "greenhouse",
+   "slug": "gocardless",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "GoStudent",
+   "ats": "greenhouse",
+   "slug": "gostudent",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Jobandtalent",
+   "ats": "lever",
+   "slug": "jobandtalent",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "LangChain",
+   "ats": "ashby",
+   "slug": "langchain",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Lattice",
+   "ats": "greenhouse",
+   "slug": "lattice",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Linear",
+   "ats": "ashby",
+   "slug": "linear",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Mercor",
+   "ats": "ashby",
+   "slug": "mercor",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Mollie",
+   "ats": "ashby",
+   "slug": "mollie",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Motorway",
+   "ats": "ashby",
+   "slug": "motorway",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Oyster",
+   "ats": "ashby",
+   "slug": "oyster",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Paddle",
+   "ats": "ashby",
+   "slug": "paddle",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Pennylane",
+   "ats": "ashby",
+   "slug": "pennylane",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Proton",
+   "ats": "greenhouse",
+   "slug": "proton",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Shakepay",
+   "ats": "greenhouse",
+   "slug": "shakepay",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Supabase",
+   "ats": "ashby",
+   "slug": "supabase",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Supercell",
+   "ats": "ashby",
+   "slug": "supercell",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "TravelPerk",
+   "ats": "ashby",
+   "slug": "perk",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Wave",
+   "ats": "lever",
+   "slug": "waveapps",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Zopa",
+   "ats": "lever",
+   "slug": "zopa",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "AssemblyAI",
+   "ats": "greenhouse",
+   "slug": "assemblyai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Bitpanda",
+   "ats": "greenhouse",
+   "slug": "bitpanda",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Bland AI",
+   "ats": "ashby",
+   "slug": "bland",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Cleo",
+   "ats": "greenhouse",
+   "slug": "cleo",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Epidemic Sound",
+   "ats": "ashby",
+   "slug": "epidemic-sound",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Flink",
+   "ats": "ashby",
+   "slug": "flink",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "LlamaIndex",
+   "ats": "ashby",
+   "slug": "llamaindex",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Moss",
+   "ats": "ashby",
+   "slug": "moss",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Multiverse",
+   "ats": "ashby",
+   "slug": "multiverse",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Neo Financial",
+   "ats": "ashby",
+   "slug": "neofinancial",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Neon",
+   "ats": "ashby",
+   "slug": "neon",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Ottonova",
+   "ats": "personio",
+   "slug": "ottonova",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Paymentology",
+   "ats": "ashby",
+   "slug": "paymentology",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Planetscale",
+   "ats": "greenhouse",
+   "slug": "planetscale",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "PolicyMe",
+   "ats": "lever",
+   "slug": "policyme",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "PostHog",
+   "ats": "ashby",
+   "slug": "posthog",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Prewave",
+   "ats": "personio",
+   "slug": "prewave",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Qonto",
+   "ats": "ashby",
+   "slug": "qonto",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Refurbed",
+   "ats": "greenhouse",
+   "slug": "refurbed",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Ritual",
+   "ats": "greenhouse",
+   "slug": "ritual",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Runway",
+   "ats": "ashby",
+   "slug": "runway",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Solaris",
+   "ats": "greenhouse",
+   "slug": "solarisbank",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Unbounce",
+   "ats": "greenhouse",
+   "slug": "unbounce",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Veriff",
+   "ats": "greenhouse",
+   "slug": "veriff",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Wayflyer",
+   "ats": "ashby",
+   "slug": "wayflyer",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Wikimedia",
+   "ats": "greenhouse",
+   "slug": "wikimedia",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Wolt",
+   "ats": "greenhouse",
+   "slug": "wolt",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Workato",
+   "ats": "greenhouse",
+   "slug": "workato",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Workhuman",
+   "ats": "ashby",
+   "slug": "workhuman",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Writesonic",
+   "ats": "workable",
+   "slug": "writesonic",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Zapier",
+   "ats": "ashby",
+   "slug": "zapier",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms",
+    "remote_first"
+   ]
+  },
+  {
+   "name": "A.Team",
+   "ats": "ashby",
+   "slug": "ateam",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Access Bank",
+   "ats": "workable",
+   "slug": "access-bank",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Ada Support",
+   "ats": "personio",
+   "slug": "ada",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Adverity",
+   "ats": "personio",
+   "slug": "adverity",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Airtable",
+   "ats": "greenhouse",
+   "slug": "airtable",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Aleph Alpha",
+   "ats": "ashby",
+   "slug": "alephalpha",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Ambience Healthcare",
+   "ats": "ashby",
+   "slug": "ambiencehealthcare",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Articulate",
+   "ats": "lever",
+   "slug": "articulate",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Beamery",
+   "ats": "ashby",
+   "slug": "beamery",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Black Forest Labs",
+   "ats": "ashby",
+   "slug": "black-forest-labs",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Bluecode",
+   "ats": "personio",
+   "slug": "bluecode",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Bolt",
+   "ats": "personio",
+   "slug": "bolt",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Brainly",
+   "ats": "ashby",
+   "slug": "brainly",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Buffer",
+   "ats": "ashby",
+   "slug": "buffer",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Clearco",
+   "ats": "ashby",
+   "slug": "clearco",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Close",
+   "ats": "ashby",
+   "slug": "close",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Cockroach Labs",
+   "ats": "greenhouse",
+   "slug": "cockroachlabs",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Cognism",
+   "ats": "greenhouse",
+   "slug": "cognism",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Cohere Health",
+   "ats": "greenhouse",
+   "slug": "coherehealth",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "ComplyAdvantage",
+   "ats": "greenhouse",
+   "slug": "complyadvantage",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Consensys",
+   "ats": "greenhouse",
+   "slug": "consensys",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Contra",
+   "ats": "ashby",
+   "slug": "contra",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "EGYM",
+   "ats": "ashby",
+   "slug": "egym",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Ecosia",
+   "ats": "personio",
+   "slug": "ecosia",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Fiskaly",
+   "ats": "greenhouse",
+   "slug": "fiskaly",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Flipdish",
+   "ats": "greenhouse",
+   "slug": "flipdish",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Float",
+   "ats": "ashby",
+   "slug": "float",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Forto",
+   "ats": "ashby",
+   "slug": "forto",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Framer",
+   "ats": "personio",
+   "slug": "framer",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Frequentis",
+   "ats": "smartrecruiters",
+   "slug": "Frequentis",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Ghost",
+   "ats": "greenhouse",
+   "slug": "ghost",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Helium Health",
+   "ats": "workable",
+   "slug": "helium-health",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Help Scout",
+   "ats": "ashby",
+   "slug": "helpscout",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Hokify",
+   "ats": "personio",
+   "slug": "hokify",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ],
+   "aliases": [
+    "hokify"
+   ]
+  },
+  {
+   "name": "Hootsuite",
+   "ats": "greenhouse",
+   "slug": "hootsuite",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Hyperscience",
+   "ats": "ashby",
+   "slug": "hyperscience",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Jasper",
+   "ats": "workable",
+   "slug": "jasper",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Jumia",
+   "ats": "greenhouse",
+   "slug": "jumia",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "KOHO",
+   "ats": "ashby",
+   "slug": "koho",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Kiwi.com",
+   "ats": "ashby",
+   "slug": "kiwi-com",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Kore.ai",
+   "ats": "smartrecruiters",
+   "slug": "Koreai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Labelbox",
+   "ats": "greenhouse",
+   "slug": "labelbox",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "LemFi",
+   "ats": "ashby",
+   "slug": "lemfi",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Lemon.io",
+   "ats": "ashby",
+   "slug": "lemon-io",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Lovable",
+   "ats": "greenhouse",
+   "slug": "lovable",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Luno",
+   "ats": "greenhouse",
+   "slug": "luno",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "M-KOPA",
+   "ats": "ashby",
+   "slug": "m-kopa",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Maple",
+   "ats": "ashby",
+   "slug": "maple",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Mattermost",
+   "ats": "greenhouse",
+   "slug": "mattermost",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "MessageBird",
+   "ats": "greenhouse",
+   "slug": "bird",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Miro",
+   "ats": "ashby",
+   "slug": "miro",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Monday.com",
+   "ats": "personio",
+   "slug": "monday",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Nesto",
+   "ats": "personio",
+   "slug": "nesto",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Netlify",
+   "ats": "greenhouse",
+   "slug": "netlify",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "On",
+   "ats": "greenhouse",
+   "slug": "onrunning",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Ozow",
+   "ats": "greenhouse",
+   "slug": "ozow",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "PalmPay",
+   "ats": "smartrecruiters",
+   "slug": "PalmPay",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Payhawk",
+   "ats": "personio",
+   "slug": "payhawk",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria",
+    "europe"
+   ]
+  },
+  {
+   "name": "Picnic",
+   "ats": "smartrecruiters",
+   "slug": "Picnic",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Pinecone",
+   "ats": "ashby",
+   "slug": "pinecone",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "PlanRadar",
+   "ats": "greenhouse",
+   "slug": "planradar",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "PolyAI",
+   "ats": "greenhouse",
+   "slug": "polyai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Poolside",
+   "ats": "ashby",
+   "slug": "poolside",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Prefect",
+   "ats": "ashby",
+   "slug": "prefect",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Prospa",
+   "ats": "greenhouse",
+   "slug": "prospa",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Raenest",
+   "ats": "smartrecruiters",
+   "slug": "Raenest",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Railway",
+   "ats": "ashby",
+   "slug": "railway",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Rasa",
+   "ats": "ashby",
+   "slug": "rasa",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Retell AI",
+   "ats": "ashby",
+   "slug": "retell-ai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Rewind",
+   "ats": "ashby",
+   "slug": "rewind",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Sabi",
+   "ats": "ashby",
+   "slug": "sabi",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Scalable Capital",
+   "ats": "personio",
+   "slug": "scalablecapital",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Scandit",
+   "ats": "greenhouse",
+   "slug": "scandit",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Showpad",
+   "ats": "greenhouse",
+   "slug": "showpad",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Signal AI",
+   "ats": "ashby",
+   "slug": "signal-ai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Snyk",
+   "ats": "ashby",
+   "slug": "snyk",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Spare",
+   "ats": "ashby",
+   "slug": "spare",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Squarespace",
+   "ats": "greenhouse",
+   "slug": "squarespace",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Stability AI",
+   "ats": "greenhouse",
+   "slug": "stabilityai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Sterling",
+   "ats": "greenhouse",
+   "slug": "sterling",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Storyblok",
+   "ats": "greenhouse",
+   "slug": "storyblok",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Swile",
+   "ats": "lever",
+   "slug": "swile",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Thinkific",
+   "ats": "ashby",
+   "slug": "thinkific",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Thoughtworks",
+   "ats": "greenhouse",
+   "slug": "thoughtworks",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Toolsense",
+   "ats": "smartrecruiters",
+   "slug": "Toolsense",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Top Hat",
+   "ats": "ashby",
+   "slug": "top-hat",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Torq",
+   "ats": "greenhouse",
+   "slug": "torq",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Tractable",
+   "ats": "ashby",
+   "slug": "tractable",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Tractive",
+   "ats": "personio",
+   "slug": "tractive",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Trade Republic",
+   "ats": "greenhouse",
+   "slug": "traderepublic",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Tray.ai",
+   "ats": "ashby",
+   "slug": "tray-ai",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "TrueLayer",
+   "ats": "greenhouse",
+   "slug": "truelayer",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Turing",
+   "ats": "greenhouse",
+   "slug": "turing",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Ubimet",
+   "ats": "recruitee",
+   "slug": "ubimet",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Umba",
+   "ats": "smartrecruiters",
+   "slug": "Umba",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Unqork",
+   "ats": "greenhouse",
+   "slug": "unqork",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Wattpad",
+   "ats": "lever",
+   "slug": "wattpad",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Weaviate",
+   "ats": "ashby",
+   "slug": "weaviate",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Wise",
+   "ats": "greenhouse",
+   "slug": "wise",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Zipline",
+   "ats": "greenhouse",
+   "slug": "flyzipline",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "bunq",
+   "ats": "recruitee",
+   "slug": "bunq",
+   "status": "active",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "10Clouds",
+   "ats": "workable",
+   "slug": "10clouds",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Activepieces",
+   "ats": "workable",
+   "slug": "activepieces",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Anchor",
+   "ats": "workable",
+   "slug": "anchor",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Atlassian",
+   "ats": "workable",
+   "slug": "atlassian",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Automation Anywhere",
+   "ats": "workable",
+   "slug": "automation-anywhere",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Backbase",
+   "ats": "workable",
+   "slug": "backbase",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "BairesDev",
+   "ats": "workable",
+   "slug": "bairesdev",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Bamboo",
+   "ats": "personio",
+   "slug": "bamboo",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "BenchSci",
+   "ats": "ashby",
+   "slug": "benchsci",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Boomi",
+   "ats": "ashby",
+   "slug": "boomi",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Cellulant",
+   "ats": "workable",
+   "slug": "cellulant",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Chowdeck",
+   "ats": "workable",
+   "slug": "chowdeck",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Cognigy",
+   "ats": "workable",
+   "slug": "cognigy",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Crossover",
+   "ats": "workable",
+   "slug": "crossover",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Dagster",
+   "ats": "greenhouse",
+   "slug": "dagsterlabs",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "DataRobot",
+   "ats": "workable",
+   "slug": "datarobot",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Deel",
+   "ats": "ashby",
+   "slug": "deel",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Deepset",
+   "ats": "workable",
+   "slug": "deepset",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "DuckDuckGo",
+   "ats": "workable",
+   "slug": "duckduckgo",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "EPAM",
+   "ats": "workable",
+   "slug": "epam",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Fenergo",
+   "ats": "workable",
+   "slug": "fenergo",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Flutterwave",
+   "ats": "workable",
+   "slug": "flutterwave",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "FreshBooks",
+   "ats": "workable",
+   "slug": "freshbooks",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Globant",
+   "ats": "workable",
+   "slug": "globant",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Google DeepMind",
+   "ats": "workable",
+   "slug": "deepmind",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "HubSpot",
+   "ats": "greenhouse",
+   "slug": "hubspot",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe",
+    "remote_first"
+   ],
+   "aliases": [
+    "Hubspot"
+   ]
+  },
+  {
+   "name": "Hubstaff",
+   "ats": "ashby",
+   "slug": "hubstaff",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Humi",
+   "ats": "workable",
+   "slug": "humi",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Klarna",
+   "ats": "workable",
+   "slug": "klarna",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Kora",
+   "ats": "workable",
+   "slug": "kora",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Kraken",
+   "ats": "lever",
+   "slug": "kraken",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Langfuse",
+   "ats": "ashby",
+   "slug": "langfuse",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Loom",
+   "ats": "ashby",
+   "slug": "loom",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Mila",
+   "ats": "workable",
+   "slug": "mila",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Mistral",
+   "ats": "lever",
+   "slug": "mistral",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Mono",
+   "ats": "workable",
+   "slug": "mono",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Moove",
+   "ats": "workable",
+   "slug": "moove",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Moveworks",
+   "ats": "workable",
+   "slug": "moveworks",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Ocado Technology",
+   "ats": "workable",
+   "slug": "ocadotechnology",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Opera",
+   "ats": "workable",
+   "slug": "opera",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "OutSystems",
+   "ats": "workable",
+   "slug": "outsystems",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Outlier",
+   "ats": "workable",
+   "slug": "outlier",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Ownr",
+   "ats": "personio",
+   "slug": "ownr",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Pipedream",
+   "ats": "lever",
+   "slug": "pipedream",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "Pitch",
+   "ats": "workable",
+   "slug": "pitch",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Plooto",
+   "ats": "lever",
+   "slug": "plooto",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Productboard",
+   "ats": "workable",
+   "slug": "productboard",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Publicis Sapient",
+   "ats": "workable",
+   "slug": "publicis-sapient",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Qdrant",
+   "ats": "workable",
+   "slug": "qdrant",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Raycast",
+   "ats": "ashby",
+   "slug": "raycast",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "remote_first"
+   ]
+  },
+  {
+   "name": "Relevance AI",
+   "ats": "ashby",
+   "slug": "relevanceai",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "Rossum",
+   "ats": "workable",
+   "slug": "rossum",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "automation_platforms"
+   ]
+  },
+  {
+   "name": "STX Next",
+   "ats": "workable",
+   "slug": "stxnext",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Sana",
+   "ats": "workable",
+   "slug": "sana",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "ScaleUp",
+   "ats": "workable",
+   "slug": "scaleup",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Shpock",
+   "ats": "personio",
+   "slug": "shpock",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Slalom",
+   "ats": "workable",
+   "slug": "slalom",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Spendesk",
+   "ats": "ashby",
+   "slug": "spendesk",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Stability",
+   "ats": "workable",
+   "slug": "stability",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Stack Overflow",
+   "ats": "workable",
+   "slug": "stack-overflow",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Swarovski",
+   "ats": "workable",
+   "slug": "swarovski",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "austria"
+   ]
+  },
+  {
+   "name": "Talkdesk",
+   "ats": "ashby",
+   "slug": "talkdesk",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "Tealbook",
+   "ats": "lever",
+   "slug": "tealbook",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Tier Mobility",
+   "ats": "workable",
+   "slug": "tier",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "TymeBank",
+   "ats": "workable",
+   "slug": "tyme",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Unity",
+   "ats": "workable",
+   "slug": "unity",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  },
+  {
+   "name": "VALR",
+   "ats": "workable",
+   "slug": "valr",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "africa"
+   ]
+  },
+  {
+   "name": "Vector Institute",
+   "ats": "workable",
+   "slug": "vector-institute",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Visier",
+   "ats": "workable",
+   "slug": "visier",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "canada"
+   ]
+  },
+  {
+   "name": "Voiceflow",
+   "ats": "workable",
+   "slug": "voiceflow",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "ai_global"
+   ]
+  },
+  {
+   "name": "X-Team",
+   "ats": "workable",
+   "slug": "xteam",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "consulting_and_talent"
+   ]
+  },
+  {
+   "name": "Zalando",
+   "ats": "workable",
+   "slug": "zalando",
+   "status": "watchlist",
+   "discovered_via": "job_search_seed",
+   "job_search_groups": [
+    "europe"
+   ]
+  }
+ ]
+}
