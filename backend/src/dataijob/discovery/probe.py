@@ -28,8 +28,8 @@ from ..classify_rules import AMBIGUOUS, YES, classify
 from ..sources import ats
 from .verify import registrable, verify
 
-HOST_CONCURRENCY = 3
-WORKERS = 24
+HOST_CONCURRENCY = 5               # per ATS host; 3 left ~20 candidates/min on a 1-1.5 s per request network
+WORKERS = 48
 ORDERS = {
     # startups (YC) are mostly on Ashby / Greenhouse / Lever; enterprise ATS last
     # Workable is left out: it rate-limits bursts (HTTP 429 with Retry-After: 0, 2026-12-16) and guessing ~3 slugs
@@ -40,8 +40,9 @@ ORDERS = {
                   "teamtailor"],
 }
 _sem = {a: threading.Semaphore(HOST_CONCURRENCY) for a in ORDERS["jobsearch"]}
-_sem = {**_sem, "workable": threading.Semaphore(1)}   # Workable rate-limits hard (30 x HTTP 429 in the first seed run)
-MIN_GAP_S = {"workable": 1.0}                       # and at least 1 s between its requests
+_sem = {**_sem, "workable": threading.Semaphore(1),  # Workable rate-limits hard (30 x HTTP 429 in the first seed run)
+        "teamtailor": threading.Semaphore(2)}        # Teamtailor drops connections under bursts (YC run, 2026-12-16); 1 was too slow (~21 candidates/min)
+MIN_GAP_S = {"workable": 1.0, "teamtailor": 0.15}    # minimum seconds between requests to these hosts
 _last: dict[str, float] = {}
 _gap_lock = threading.Lock()
 
@@ -103,6 +104,31 @@ def board_name(a: str, slug: str) -> str | None:
     return None
 
 
+BOARD_PAGES = {   # public board pages; they link the company's own website (checked 2026-12-16: legora, exa, kalshi
+    # on Ashby, palantir on Lever, prewave on Personio all contain the company domain)
+    "ashby": ["https://jobs.ashbyhq.com/{s}"], "lever": ["https://jobs.lever.co/{s}"],
+    "lever_eu": ["https://jobs.eu.lever.co/{s}"], "greenhouse": ["https://job-boards.greenhouse.io/{s}"],
+    "personio": ["https://{s}.jobs.personio.de/", "https://{s}.jobs.personio.com/"],
+    "recruitee": ["https://{s}.recruitee.com/"], "teamtailor": ["https://{s}.teamtailor.com/"],
+    "smartrecruiters": ["https://careers.smartrecruiters.com/{s}"], "workable": ["https://apply.workable.com/{s}/"],
+}
+PAGE_MAX = 300_000
+
+
+def board_page(a: str, slug: str) -> str:
+    """The board's public HTML page (first PAGE_MAX chars), '' if unavailable. Evidence for the domain check."""
+    for tpl in BOARD_PAGES.get(a, []):
+        try:
+            with _sem[a]:
+                _pace(a)
+                r = _session().get(tpl.format(s=slug), timeout=30)
+            if r.status_code == 200:
+                return r.text[:PAGE_MAX]
+        except Exception:
+            continue
+    return ""
+
+
 def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
     """shuffle: a per-candidate order (seeded by its key, so reruns are reproducible). Without it every worker queued
     on the first ATS's 3 slots (YC run, 2026-12-16: ~20 candidates/min while Ashby answered in 7 s)."""
@@ -138,6 +164,8 @@ def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
     a, slug, jobs = hit
     labels = [classify(j.title) for j in jobs]
     evidence = [x for j in jobs[:30] for x in (j.url, j.apply_url, (j.description_html or "")[:4000]) if x]
+    if c.get("domain"):
+        evidence.append(board_page(a, slug))
     bname = board_name(a, slug)
     decision, reason = verify(c["name"], c.get("domain"), bname, evidence)
     row.update(status="found" if found else "empty", ats=a, slug=slug, board_name=bname, jobs_total=len(jobs),
@@ -208,13 +236,25 @@ def yc_candidates() -> list[dict]:
     return out
 
 
+def keep_awake() -> None:
+    """Windows only: ask the OS not to idle-sleep while THIS process runs (released automatically when it exits;
+    the user's power settings are not changed). The YC run stalled for 3 h when the PC slept at 16:00 UTC, 2026-12-16."""
+    if sys.platform == "win32":
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--keep-awake", action="store_true")
     ap.add_argument("--source", choices=["seed", "yc"], required=True)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--order", choices=list(ORDERS), default="default")
     ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args(argv)
+    if a.keep_awake:
+        keep_awake()
     cands = seed_candidates() if a.source == "seed" else yc_candidates()
     if a.limit:
         cands = cands[: a.limit]
