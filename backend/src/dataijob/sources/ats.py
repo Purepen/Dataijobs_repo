@@ -13,11 +13,14 @@ Contract
 from __future__ import annotations
 
 import html
+import ssl
 import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
+import certifi
 import requests
+from requests.adapters import HTTPAdapter
 
 from .. import config
 
@@ -54,9 +57,33 @@ class _NotFound(Exception):
     pass
 
 
+# One TLS context, CA bundle loaded ONCE. By default every new connection re-ran load_verify_locations, measured at
+# ~1.7 s CPU each on this machine (2026-12-16 profile): subdomain ATS (Teamtailor, Recruitee, Personio) need a new
+# connection per company, so one not-found candidate took 52 s. Verification is unchanged (CERT_REQUIRED + hostname).
+_TLS = ssl.create_default_context(cafile=certifi.where())
+
+
+class _SharedTLSAdapter(HTTPAdapter):
+    def init_poolmanager(self, *args, **kwargs):
+        kwargs["ssl_context"] = _TLS
+        return super().init_poolmanager(*args, **kwargs)
+
+    def proxy_manager_for(self, *args, **kwargs):
+        kwargs["ssl_context"] = _TLS
+        return super().proxy_manager_for(*args, **kwargs)
+
+    def cert_verify(self, conn, url, verify, cert):
+        super().cert_verify(conn, url, verify, cert)
+        if verify is True:                      # CA already in _TLS; stop urllib3 reloading it per connection
+            conn.ca_certs = None
+            conn.ca_cert_dir = None
+
+
 def session() -> requests.Session:
     s = requests.Session()
     s.headers["User-Agent"] = config.user_agent()
+    adapter = _SharedTLSAdapter(pool_connections=64, pool_maxsize=16)
+    s.mount("https://", adapter)
     return s
 
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import ast
 import json
+import random
 import re
 import sys
 import threading
@@ -102,9 +103,14 @@ def board_name(a: str, slug: str) -> str | None:
     return None
 
 
-def probe(c: dict, order: list[str]) -> dict:
+def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
+    """shuffle: a per-candidate order (seeded by its key, so reruns are reproducible). Without it every worker queued
+    on the first ATS's 3 slots (YC run, 2026-12-16: ~20 candidates/min while Ashby answered in 7 s)."""
     found = empty = None
     errors = []
+    if shuffle:
+        order = order[:]
+        random.Random(c["key"]).shuffle(order)
     for a in order:
         slugs = sr_variants(c["name"], c.get("hints", [])) if a == "smartrecruiters" else \
             variants(c["name"], c.get("domain"), c.get("hints", []))
@@ -153,14 +159,14 @@ def save(row: dict) -> None:
                          probed_at = now()""", vals)
 
 
-def run(candidates: list[dict], order: list[str], workers: int = WORKERS) -> dict:
+def run(candidates: list[dict], order: list[str], workers: int = WORKERS, shuffle: bool = False) -> dict:
     with db.connect() as conn:
         done = {r["key"] for r in conn.execute("SELECT key FROM discovery_state WHERE status <> 'error'").fetchall()}
     todo = [c for c in candidates if c["key"] not in done]
     print(f"candidates {len(candidates)}; already probed {len(candidates) - len(todo)}; to probe {len(todo)}", flush=True)
     counts: dict[str, int] = {}
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = [ex.submit(probe, c, order) for c in todo]
+        futs = [ex.submit(probe, c, order, shuffle) for c in todo]
         for i, f in enumerate(as_completed(futs), 1):
             row = f.result()
             save(row)
@@ -212,7 +218,7 @@ def main(argv=None) -> int:
     cands = seed_candidates() if a.source == "seed" else yc_candidates()
     if a.limit:
         cands = cands[: a.limit]
-    run(cands, ORDERS[a.order], a.workers)
+    run(cands, ORDERS[a.order], a.workers, shuffle=a.order == "default")
     return 0
 
 
