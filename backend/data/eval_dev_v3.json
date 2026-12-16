@@ -1,0 +1,230 @@
+{
+ "metrics": {
+  "tp": 114,
+  "fp": 16,
+  "fn": 9,
+  "tn": 161,
+  "precision": 0.8769230769230769,
+  "role_accuracy": 0.9298245614035088,
+  "recall": 0.926829268292683,
+  "unlabelled": 0,
+  "by_source": {
+   "rules": 176,
+   "cache": 91,
+   "llm": 33
+  },
+  "passes_d15": false,
+  "golden": "golden_titles_reviewed.csv",
+  "prompt_version": 3,
+  "descriptions": "jobsearch",
+  "with_description": 57
+ },
+ "errors": [
+  {
+   "kind": "false_positive",
+   "title": "Forward Deployed Engineer - Tokyo",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer, Agent (Italian speaking)",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Business Analyst / Data Steward",
+   "gold": "data_analyst",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "SeniorProduct Manager (Service Agent Team)",
+   "pred": "data_ai_product_manager",
+   "by": "cache"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior KI (AI) / C# / .NET / ASP.NET - Entwickler (m/w/d) - remote",
+   "gold": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Senior Forward Deployed Engineer (Spanish Fluency Required)",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Senior Software Engineer, Data Product",
+   "pred": "data_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Research Scientist/Engineer, Biological Safety",
+   "gold": "research_scientist",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Software Engineer - Voice AI (Inference Runtime)",
+   "gold": "ai_llm_engineer",
+   "pred": "mlops_ml_platform",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "PhD Position in Machine Learning (m/f/d)",
+   "gold": "research_scientist",
+   "pred": "ml_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Staff Engineer, Atlas Agent Engine",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Quant Developer in AI",
+   "gold": "ml_engineer",
+   "pred": "data_scientist",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer - Agentic Code Review (Gitar)",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Software Engineering Manager, AI Observability & Evals Platform",
+   "gold": "mlops_ml_platform",
+   "pred": "data_ai_leadership",
+   "by": "cache"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Head of Engineering - Financial Data Experience",
+   "gold": "data_ai_leadership",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer, Agent - Healthcare",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer, Agents Governance",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Engineering Manager, Agent Foundations: Agent Execution",
+   "pred": "data_ai_leadership",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Business Intelligence Analyst 2",
+   "gold": "data_analyst",
+   "pred": "bi_analytics_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff Software Engineer - AI Research Infrastructure",
+   "gold": "mlops_ml_platform",
+   "pred": "research_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Platform Software Engineer, AI Enablement",
+   "gold": "mlops_ml_platform",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Sr. Forward Deployed Engineer (FDE) - Public Sector",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Product Builder, AI Insights",
+   "pred": "ai_llm_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Manager I, Applied Science - Frontier Agentic Models",
+   "gold": "research_scientist",
+   "pred": "data_ai_leadership",
+   "by": "cache"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Sr. Manager, AI Forward Deployed Engineering (AI FDE)",
+   "pred": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Operations Planning & Analytics Lead (All genders)",
+   "gold": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Full Stack Developer - AI Team",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Manager, Analytics, Fraud, UK",
+   "gold": "data_ai_leadership",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Forward Deployed Software Engineer - US Government",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Rust-Softwareentwickler (m/w/d) für AI Coding",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Complaints Analyst II",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "AI Deployment Manager (Builder) - Tokyo",
+   "gold": "mlops_ml_platform",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Senior Software Engineer, Data Transformation",
+   "pred": "data_engineer",
+   "by": "llm"
+  }
+ ]
+}

@@ -32,7 +32,7 @@ class FakeClient:
 def clean():
     def wipe():
         with db.connect() as c:
-            c.execute("DELETE FROM llm_cache WHERE title_norm LIKE %s OR model = %s", (PREFIX + "%", FAKE_MODEL))
+            c.execute("DELETE FROM llm_cache WHERE title_norm LIKE %s OR model = %s", ("%" + PREFIX + "%", FAKE_MODEL))
             c.execute("DELETE FROM llm_usage WHERE model = %s", (FAKE_MODEL,))
     wipe()
     yield
@@ -45,7 +45,7 @@ def _titles(n):
 
 def test_second_pass_hits_cache_with_zero_calls(clean):
     def answers(prompt):
-        n = prompt.count("\n")
+        n = prompt.count("<item ")
         return [{"id": i, "is_data_ai": True, "role": "research_scientist"} for i in range(1, n + 1)]
     fake = FakeClient(answers)
     first = L.classify_titles(_titles(5), cap=10, client=fake, model=FAKE_MODEL)
@@ -68,7 +68,7 @@ def test_out_of_enum_and_missing_ids_are_rejected_not_stored(clean):
     res = L.classify_titles(_titles(5), cap=10, client=FakeClient(answers), model=FAKE_MODEL)
     assert len([t for t in res if t.startswith(PREFIX)]) == 1               # only id 3 accepted
     with db.connect() as c:
-        n = c.execute("SELECT count(*) AS n FROM llm_cache WHERE title_norm LIKE %s", (PREFIX + "%",)).fetchone()["n"]
+        n = c.execute("SELECT count(*) AS n FROM llm_cache WHERE title_norm LIKE %s", ("%" + PREFIX + "%",)).fetchone()["n"]
     assert n == 1
 
 
@@ -94,3 +94,42 @@ def test_fake_calls_never_touch_the_real_model_ledger(clean):
     with db.connect() as c:
         after = c.execute("SELECT COALESCE(SUM(calls),0) AS n FROM llm_usage WHERE model = %s", (L.MODEL,)).fetchone()["n"]
     assert after == before
+
+
+def test_cache_key_changes_with_prompt_version_and_description():
+    a = L.cache_key("Software Engineer, Agents", None, 2)
+    assert a != L.cache_key("Software Engineer, Agents", None, 3)                       # new prompt: no reuse
+    assert a != L.cache_key("Software Engineer, Agents", "Build LLM agents with RAG", 2)  # different job text
+    assert L.cache_key("Software Engineer, Agents", "x", 2) == L.cache_key("software engineer - agents ", "x", 2)
+
+
+def test_description_excerpt_is_sent_and_bounded(clean):
+    seen = {}
+    def answers(prompt):
+        seen["prompt"] = prompt
+        return [{"id": 1, "is_data_ai": True, "role": "ai_llm_engineer"}]
+    long_html = "<p>" + "Build retrieval-augmented agents. " * 200 + "</p><script>x()</script>"
+    L.classify_jobs([(f"{PREFIX} Software Engineer, Agents", long_html)], cap=5, model=FAKE_MODEL,
+                    client=FakeClient(answers))
+    desc = seen["prompt"].split("<description>")[1].split("</description>")[0]
+    assert len(desc) <= L.DESCRIPTION_CHARS and "<p>" not in desc and "script" not in desc
+
+
+def test_batches_respect_the_text_budget():
+    items = {str(i): (f"title {i}", "x" * 900) for i in range(30)}
+    chunks = L._batches(list(items), items)
+    assert all(sum(len(items[k][0]) + len(items[k][1]) for k in c) <= L.BATCH_CHARS for c in chunks)
+    assert sum(len(c) for c in chunks) == 30
+
+
+def test_over_ceiling_call_is_ledgered_before_raising(clean):
+    class Big(FakeClient):
+        def _create(self, **kw):
+            r = super()._create(**kw)
+            r.usage.input_tokens = L.MAX_INPUT_TOKENS + 1
+            return r
+    with pytest.raises(RuntimeError, match="input tokens"):
+        L.classify_titles(_titles(1), cap=5, model=FAKE_MODEL, client=Big(lambda p: []))
+    with db.connect() as c:
+        row = c.execute("SELECT calls, input_tokens FROM llm_usage WHERE model = %s", (FAKE_MODEL,)).fetchone()
+    assert row["calls"] == 1 and row["input_tokens"] == L.MAX_INPUT_TOKENS + 1

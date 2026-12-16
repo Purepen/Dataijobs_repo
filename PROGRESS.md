@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Next: **4.3a**.
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). 4.3a passed (development). Next: user picks the prompt to freeze, then **4.3b**.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -210,3 +210,29 @@ new held-out test with descriptions (chosen); launch rules-only (96.2 % / recall
 ambiguous + ~60 rules-decided live titles with descriptions, user-reviewed, no overlap), 4.3c (single acceptance run
 on v2 against unchanged D15). The original set's role changes from test to development data — recorded so its later
 scores are not mistaken for acceptance results.
+
+**4.3a Description-aware classifier — passed (development stage; its numbers are not acceptance results).**
+Code: `classify_jobs(title, description)`; excerpt = cleaned description ≤ 1,000 chars (3.4 `snippet`); cache key =
+`p<prompt version>|<normalised title>|<sha1(excerpt)[:12] or ->` so a new prompt or different job text never reuses an
+old answer; the 120 existing v1 rows re-keyed to `p1|…|-` (UPDATE 120). Re-running v1 from cache reproduced 4.3 exactly
+(precision 88.3 %, role 91.5 %, recall 86.2 %; 0 new calls) — refactor faithful.
+Bugs found and fixed: (1) a call over the token ceiling raised **before** it was ledgered — a billed call went unrecorded;
+now ledgered first (test added); the missed call added by hand (calls +1, input +4,417; its output tokens are unknown).
+(2) cap counted all models; now per model. Ceiling breaches: 9,000 chars + v2 → 4,417 tokens; 7,000 chars + v3 → 4,114;
+`BATCH_CHARS` lowered to 6,000 (ceiling unchanged at 4,000).
+Rules changed from dev-set findings: plain "Research Scientist" needs an AI/ML signal; a function word (finance, sales…)
+between "Head of" and "AI" is not data leadership; "model evaluation|evals" added as AI-research signal. One test
+expectation changed deliberately ("Member of Technical Staff, Integration/RL Team (Research Engineer)" ambiguous →
+research_scientist); 3 dev titles added as tests. Suite: 269 passed.
+Dev results, original 300 with job_search descriptions where present (57/300; 28/120 ambiguous):
+| prompt | precision | role acc. | recall | notes |
+|---|---|---|---|---|
+| v1 titles only | 88.3 % | 91.5 % | 86.2 % | the failed 4.3 run |
+| v2 title+desc, "borderline → false" | 92.5 % | 91.8 % | 79.7 % | `eval_dev_v2.json` |
+| v3 title+desc, builders of AI count | 87.7 % | 93.0 % | 92.7 % | `eval_dev_v3.json` |
+On ambiguous titles only (cached, offline): with description (n=28, 11 positives) v2 100 % precision / 36.4 % recall,
+v3 69.2 % / 81.8 %; title-only (n=92) v2 77.3 % / 50.0 %, v3 70.7 % / 85.3 %. Samples too small to separate them
+reliably. Remaining errors are near-identical titles the user labelled differently (e.g. "Forward Deployed Engineer -
+Tokyo" no vs "Senior Forward Deployed Engineer (AI Agent)" yes) — further prompt tuning would fit the dev set itself.
+Spend today: ledger 20 calls, 59,397 input / 19,878 output tokens (≈ $0.016 at the skill's listed prices) + the
+4,417-token call's unknown output.

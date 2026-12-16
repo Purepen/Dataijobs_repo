@@ -5,7 +5,12 @@ Definitions fixed BEFORE the first run (2026-12-16), so the bar cannot move afte
   role accuracy  = same role / TP  (titles both sides call data/AI)  (D15: >= 90 %)
   recall         = TP / (TP + FN)  -- reported, no threshold
 Titles the LLM could not label count as predicted "no" (a missed job, never a free pass).
-Run: uv run python scripts/eval_golden.py --cap N    (N = max API calls for this run)
+Run: uv run python scripts/eval_golden.py --cap N [--golden FILE] [--label NAME] [--version V] [--descriptions SRC]
+  --descriptions none       titles only (the original 4.3 run)
+                 jobsearch  dev set: description looked up read-only in job_search/data/jobs.db by exact title
+                 csv        golden set v2: the file's own `description_excerpt` column
+The original 300 (golden_titles_reviewed.csv) is the DEVELOPMENT set since 2026-12-16 (PLAN 4.3a): its scores
+guide prompt changes and are never acceptance results. Acceptance = one run on golden set v2 (4.3c).
 """
 import argparse
 import csv
@@ -16,16 +21,37 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from dataijob import classify_llm as L, config  # noqa: E402
 
-GOLDEN = config.DATA / "golden_titles_reviewed.csv"
-OUT = config.DATA / "eval_4_3.json"
+import sqlite3
+
+JOB_SEARCH_DB = Path("C:/My files/Case_studies/job_search/data/jobs.db")
+
+
+def _descriptions(rows, source):
+    if source == "none":
+        return [None] * len(rows)
+    if source == "csv":
+        return [r.get("description_excerpt") or None for r in rows]
+    c = sqlite3.connect(f"file:{JOB_SEARCH_DB}?mode=ro", uri=True)
+    out = []
+    for r in rows:
+        d = c.execute("SELECT description FROM jobs WHERE title = ? AND LENGTH(description) >= 300 "
+                      "ORDER BY LENGTH(description) DESC LIMIT 1", (r["title"],)).fetchone()
+        out.append(d[0] if d else None)
+    return out
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cap", type=int, required=True)
-    cap = ap.parse_args().cap
-    rows = list(csv.DictReader(open(GOLDEN, encoding="utf-8-sig", newline="")))
-    labels = L.classify_titles([r["title"] for r in rows], cap=cap)
+    ap.add_argument("--golden", default=str(config.DATA / "golden_titles_reviewed.csv"))
+    ap.add_argument("--label", default="4_3")
+    ap.add_argument("--version", type=int, default=L.PROMPT_VERSION)
+    ap.add_argument("--descriptions", choices=["none", "jobsearch", "csv"], default="none")
+    a = ap.parse_args()
+    rows = list(csv.DictReader(open(a.golden, encoding="utf-8-sig", newline="")))
+    descs = _descriptions(rows, a.descriptions)
+    by_pos = L.classify_jobs(list(zip([r["title"] for r in rows], descs)), cap=a.cap, version=a.version)
+    labels = {rows[i]["title"]: lab for i, lab in by_pos.items()}
     tp = fp = fn = tn = role_ok = 0
     errors = []
     for r in rows:
@@ -53,6 +79,9 @@ def main() -> int:
          "unlabelled": sum(1 for r in rows if r["title"] not in labels),
          "by_source": {s: sum(1 for v in labels.values() if v.source == s) for s in ("rules", "cache", "llm")}}
     m["passes_d15"] = m["precision"] >= 0.95 and m["role_accuracy"] >= 0.90
+    m.update({"golden": Path(a.golden).name, "prompt_version": a.version, "descriptions": a.descriptions,
+              "with_description": sum(1 for d in descs if d)})
+    OUT = config.DATA / f"eval_{a.label}.json"
     OUT.write_text(json.dumps({"metrics": m, "errors": errors}, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(m, indent=1))
     for e in errors:

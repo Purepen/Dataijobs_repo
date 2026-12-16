@@ -50,7 +50,8 @@ ROLE_RULES: list[tuple[str, re.Pattern]] = [
     # the data/AI word must follow the title noun closely: "Director, AI & Data Science", "Head of Sales Data Science",
     # not "Director, Enterprise Sales (AI & Digital Natives)"
     ("data_ai_leadership", _rx(
-        r"\b(head|director|vp|vice president|chief)\b(\s+of)?[\s,:\-\u2013]+(the\s+)?(\w+\s+)?"
+        r"\b(head|director|vp|vice president|chief)\b(\s+of)?[\s,:\-\u2013]+(the\s+)?"
+        r"((?!finance|sales|marketing|people|hr|legal|revenue|operations)\w+\s+)?"
         r"(data|ai|analytics|machine learning|ml|data science|artificial intelligence|insights|bi|applied ai)\b|"
         r"\b(cdo|caio)\b|\bchief (data|ai)\b")),
     ("data_ai_product_manager", _rx(
@@ -59,8 +60,16 @@ ROLE_RULES: list[tuple[str, re.Pattern]] = [
     ("mlops_ml_platform", _rx(
         r"\bml ?ops\b|\bml (platform|infrastructure|infra)\b|\b(ai|ml)/ml infrastructure\b|\bai/ml (platform|infrastructure)\b|"
         r"\bmachine learning (platform|infrastructure|operations)\b|\bllm ?ops\b")),
-    ("research_scientist", _rx(r"\bresearch scientist\b|\b(ml|ai|machine learning|nlp|llm) research(er)?\b|"
-                               r"\bresearch (scientist|fellow)\b")),
+    # "Research Scientist" alone is not enough: "Research Scientist, Life Sciences" is not an AI role (dev set,
+    # 2026-12-16). It needs an AI/ML signal; otherwise the title falls through to "ambiguous" and the LLM decides.
+    ("research_scientist", _rx(r"\b(ml|ai|machine learning|nlp|llm|deep learning|computer vision|genai|gen ai|"
+                               r"generative|reinforcement learning|rl|robot\w*|speech|audio|vision|language model\w*|"
+                               r"foundation model\w*|post-?training|pre-?training|alignment|interpretability)\b.{0,40}"
+                               r"\bresearch(er| scientist| engineer)?\b|\bresearch (scientist|engineer|fellow)\b.{0,40}"
+                               r"\b(ml|ai|machine learning|nlp|llm|deep learning|computer vision|genai|generative|"
+                               r"reinforcement learning|rl|robot\w*|speech|audio|vision|language model\w*|"
+                               r"foundation model\w*|post-?training|pre-?training|alignment|interpretability|agents?|"
+                               r"model evaluation|evals?)\b")),
     ("ml_engineer", _rx(r"\b(machine learning|ml)\b.{0,20}\b(engineer|engineering|developer|intern)\b|"
                         r"\bapplied ml\b|\bcomputer vision engineer\b|\bnlp engineer\b|\bdeep learning engineer\b")),
     # "AI Engineer", "Applied AI Engineer, ...", "AI Deployment Engineer"; not "AI Security Engineer", "AI/Cloudflare Developer"

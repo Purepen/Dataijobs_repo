@@ -65,11 +65,16 @@ CASES = [
     ("Applied AI Engineer, Agent Enablement ", YES, "ai_llm_engineer"),
     ("Senior/ Lead AI Deployment Engineer", YES, "ai_llm_engineer"),
     ("AI Engineer (m/w/d), Headquarter", YES, "ai_llm_engineer"),
+    # dev-set findings (2026-12-16): research scientist needs an AI signal; "Head of Finance AI ..." is not data leadership
+    ("Research Scientist, Life Sciences", AMBIGUOUS, None),
+    ("Associate Research Scientist, Real World Evidence", AMBIGUOUS, None),
+    ("Head of Finance AI Transformation", AMBIGUOUS, None),
     # data/AI words but no confident rule -> the LLM decides
     ("Research Engineer - Inference", AMBIGUOUS, None),
     ("Senior Forward Deployed Engineer (AI Agent)", AMBIGUOUS, None),
     ("Staff Product Analyst (Product-Led Growth)", AMBIGUOUS, None),
-    ("Member of Technical Staff, Integration/RL Team (Research Engineer)", AMBIGUOUS, None),
+    # was AMBIGUOUS under the old rule; since 2026-12-16 an RL-team research engineer is AI research (deliberate change)
+    ("Member of Technical Staff, Integration/RL Team (Research Engineer)", YES, "research_scientist"),
     ("Backend Software Engineer - Engine Team (Voice Agent)", AMBIGUOUS, None),
 ]
 
