@@ -1,0 +1,252 @@
+{
+ "metrics": {
+  "tp": 54,
+  "fp": 1,
+  "fn": 30,
+  "tn": 95,
+  "precision": 0.9818181818181818,
+  "role_accuracy": 0.8888888888888888,
+  "recall": 0.6428571428571429,
+  "unlabelled": 0,
+  "by_source": {
+   "rules": 60,
+   "cache": 0,
+   "llm": 120
+  },
+  "passes_d15": false,
+  "golden": "golden_v2.csv",
+  "prompt_version": 2,
+  "descriptions": "csv",
+  "with_description": 180
+ },
+ "errors": [
+  {
+   "kind": "false_negative",
+   "title": "People Analytics Manager (m/f/d)",
+   "gold": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Software Engineer - Agentic Systems & Static Analysis",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Software Engineer, Cortex AI Search Infrastructure",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Member of Product Staff, AI/ML (Evals)",
+   "gold": "data_ai_product_manager",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Manager, Software Engineering - DevEx AI Tools",
+   "gold": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Software Engineer, AI Foundations (Agent Optimization)",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff AI Research Engineer - ML Engineering",
+   "gold": "ml_engineer",
+   "pred": "research_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Backend Software Engineer, AI Observability & Evals Platform",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Full Stack Software Engineer, Data",
+   "gold": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Forward Deployed Engineer - AI/ML Platforms",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Strategist Lead, Agent Development",
+   "gold": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Software Engineer - AI Tooling Infrastructure",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Forward Deployed Engineer - AI/ML",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff AI Infrastructure Engineer",
+   "gold": "mlops_ml_platform",
+   "pred": "ai_llm_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Associate Value Engineer (AI-Driven Data Science & Analytics) - Orbit Program",
+   "pred": "data_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Strategist, Agent Development - Financial Services",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Manager, Applied AI Engineering (SMB & Mid-Market)",
+   "gold": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "RISC-V AI / HPC & Agentic Software Engineering Lead",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Research Engineer, Privacy",
+   "gold": "research_scientist",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Research Engineer, Model Inference & Serving - London",
+   "gold": "mlops_ml_platform",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Agent Deployment Engineer - German Speaking",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Fullstack Engineer, Agentic Applications",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Software Engineer, Agents",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Deployed AI Engineer",
+   "gold": "ml_engineer",
+   "pred": "ai_llm_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "false_negative",
+   "title": "AI Forward Deployed Engineer - Sweden",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Software Engineer - Backend (Consumer - Agentic Trading)",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Director of Engineering, Agentic Engineering",
+   "gold": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Forward Deployed Product Manager, Consumer & Retail",
+   "gold": "data_ai_product_manager",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Member of Technical Staff - Research, Inference",
+   "gold": "mlops_ml_platform",
+   "pred": "research_scientist",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Research Engineer, Infrastructure",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Salesforce Data Architect, Revenue Solutions",
+   "gold": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Founding Forward Deployed Engineer",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Senior Compiler Engineer, AI IP",
+   "gold": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Strategist, Agent Development (Flemish speaking)",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Analytics Manager (Collections & Recoveries)",
+   "gold": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Staff Platform Engineer, Agentic Engineering",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Credit Model Validation Manager (Machine Learning & NPV Models)",
+   "gold": "data_scientist",
+   "by": "llm"
+  }
+ ]
+}

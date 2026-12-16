@@ -118,7 +118,7 @@ If the title and description do not show that the main work is one of the roles 
 Return one result per input id."""
 
 PROMPTS = {1: SYSTEM_V1, 2: SYSTEM_V2, 3: SYSTEM_V3}
-PROMPT_VERSION = 2               # FROZEN for 4.3c by the user (2026-12-16): v2 "strict". Cache key carries the version.
+PROMPT_VERSION = 3               # v3 "inclusive": user put recall first (2026-12-16). Cache key carries the version.
 DESCRIPTION_CHARS = 1000         # excerpt of the cleaned description sent with the title
 BATCH_CHARS = 6000               # text budget per call; 9,000 chars + prompt v2 measured 4,417 input tokens,
                                  # 7,000 chars + prompt v3 measured 4,114 (2026-12-16)

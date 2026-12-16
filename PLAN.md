@@ -133,6 +133,7 @@ Local git from Day 1.1; remote is a private GitHub repo the user creates. Commit
 | D13 | Search | Postgres full-text (`tsvector` + GIN) and `pg_trgm` for company names | No extra service; hosting-agnostic |
 | D14 | Country data | `pycountry` (+ `geonamescache` for city→country); unknown → NULL, shown as "Location not specified" | Hand-typed country lists drift and guess |
 | D15 | Classifier bar | Rules + LLM must reach ≥ 90 % role accuracy and ≥ 95 % precision on "is data/AI" against the user-reviewed golden set | Chosen, not derived; fixed now so it is not moved later |
+| D15b | Classifier bar (replaces D15, 2026-12-16) | Recall-first at the user's request: recall ≥ 90 %, role accuracy ≥ 90 %, precision floor ≥ 80 %. **Not met** (v3: 86.9 % / 87.7 % / 90.1 % on Claude-labelled golden v2); user chose to proceed with prompt v3 | User: "recall is more important to me than precision… lets move ahead". Thresholds chosen by Claude before the run |
 | D16 | Registry target | 3,000 companies is the **aim**, not a check. The check is the computed count, reported as-is | Findings 7–8: reachable count unknown until probed |
 | D17 | User-Agent | `Dataijob-bot/0.1 (+https://<domain>/about/bot)` with the domain left as an env var; empty until a domain exists | Finding 3; no personal data |
 | D18 | Teamtailor | Included only if 2.4 verifies a public endpoint on ≥ 2 real customers — **verified 2026-12-15**: `{slug}.teamtailor.com/jobs.rss` on tibber, backtick, career; included | Finding 9 |
@@ -483,6 +484,8 @@ Pace: work a stage, show the Check output, commit, continue; stop at each day bo
 | 8.1 Terms review | Several aggregators may forbid reuse, shrinking Africa/India coverage, which the ATS feeds already serve poorly. |
 
 ## Risks carried knowingly
+
+- **No independent test of the classifier.** Golden set v2 was labelled by Claude (its row 1 note), so 4.3 has no independent acceptance result; on it, prompt v3 missed 11 of 84 data/AI jobs and gave a wrong role for ~1 in 8. Accepted by the user on 2026-12-16 to keep moving.
 
 - Workday employers (large enterprises, banks) are not covered. Their jobs are absent, not misrepresented.
 - Africa/India/APAC coverage will be thinner than US/EU at launch; Day 7.4 measures it rather than hides it.

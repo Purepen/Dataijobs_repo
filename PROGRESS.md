@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). 4.3a passed; prompt **v2 frozen** (user). 4.3b: `golden_v2.csv` built, **waiting on the user's review**. Next: 4.3c.
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Next: **5.1 Registry seed**.
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
@@ -247,3 +247,34 @@ rows from 98 companies. Verified: 0 overlap with dev, 0 duplicate titles, ≤ 3 
 AI tool that assists). Tests: v2 shape/no-overlap passes; label validity skips until reviewed. Suite passes.
 Known limitation, recorded before the test: excerpts are the first ~1,000 characters and often begin with company
 boilerplate ("About Anthropic …"), so the classifier may see little of the role itself. Not changed after the freeze.
+
+**4.3b — labels received 2026-12-16.** 180/180 labelled; `reviewed_by` = "myself" (not "user"); row 1 note:
+"LABELED BY CLAUDE (Anthropic), not by user. Claude-vs-Claude: dev check only, not the independent final test."
+Fixed columns byte-equal to the generated file (`git show HEAD:` comparison); labels yes 84 / no 96; 50 rows with notes.
+Committed as received.
+
+**User decision (2026-12-16):** "please just lets move ahead with this. recall is more important to me than precision."
+→ D15 replaced by D15b (recall ≥ 90 %, role accuracy ≥ 90 %, precision floor ≥ 80 %; thresholds chosen by Claude
+before the run). Because the v2 labels are Claude-made, the run below is a development check, not acceptance, so both
+prompts were measured on it.
+
+**4.3c — NOT PASSED; moved past at the user's request.**
+`eval_golden.py --golden data/golden_v2.csv --descriptions csv` (180 rows, 120 sent to the LLM per prompt):
+| prompt | precision | role acc. | recall | TP / FP / FN |
+|---|---|---|---|---|
+| v2 strict | 98.2 % | 88.9 % | 64.3 % | 54 / 1 / 30 |
+| v3 inclusive | 90.1 % | 87.7 % | 86.9 % | 73 / 8 / 11 |
+Neither meets D15b (v3 misses recall by 3.1 points and role accuracy by 2.3). Prompt switched to **v3** (best recall);
+no further tuning (user asked to proceed). Risk recorded in PLAN "Risks carried knowingly": no independent classifier
+test exists. Results: `backend/data/eval_v2set_prompt2.json`, `eval_v2set_prompt3.json`.
+
+**4.4 Cost estimate — passed.** Inputs (measured): ledger 20 → 68 calls, input 59,397 → 204,165, output 19,878 → 31,457
+over the two golden-v2 runs = 48 calls for 240 ambiguous titles → 5.0 titles/call, 603 input + 48 output tokens per
+title → **$0.000084 per ambiguous title** at $0.10/$0.50 per 1M (claude-api skill table). Ambiguous share 10.0 %
+(2,884/28,878, stage 3.2); 50.5 titles with descriptions per seed company (14,330/284, stage 4.3b).
+First full load: 300 companies ≈ 1,512 ambiguous titles ≈ 302 calls ≈ $0.13; 3,000 companies ≈ 15,117 ≈ 3,023 calls
+≈ $1.28. Afterwards only new, uncached titles cost anything.
+**`LLM_DAILY_CAP=3500`** appended to `.env` (covers the 3,000-company first load; worst case ≈ 3,500 × 5 × $0.000084 ≈
+$1.47/day). Verified: `config.LLM_DAILY_CAP = 3500`. When the cap is hit, remaining ambiguous jobs stay unlabelled
+until the next day — Day 5 must treat "unlabelled" as "not listed yet", never as "no".
+Spend so far (ledger, 2026-12-16): 68 calls, 204,165 input / 31,457 output tokens ≈ $0.036, plus one call's unknown output.
