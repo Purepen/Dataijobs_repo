@@ -797,3 +797,34 @@ fixed from the screenshots: on pages that fix filters (landing pages) the 4-colu
 reduced motion. Playwright **26 passed** after the fix.
 
 **11.6 sign-off (user, 2026-12-18):** "move to day 12, approved!" → 11.6 passed.
+
+## Day 12 — Full stack and keyed aggregators — 2026-12-18
+
+**12.2 Source health — passed.** Migration 008: `companies.watchlist_reason`, `companies.last_attempt_at`,
+`jobs.expired_reason`, view `source_health` (companies + aggregators: failures, last ok, last attempt). A company
+whose board fails **5** runs in a row → `watchlist` / reason `failures`. Two gaps the plan did not name, closed on
+purpose: (a) a watchlisted company is never fetched, so its jobs would stay listed forever → its active jobs close as
+`expired_reason = 'source_unreachable'`; (b) with a 30-min refresh, 5 failures is ~2.5 h of outage → such companies
+are retried once every 24 h; when the board answers they return to `active` and their still-posted jobs reopen.
+Test `test_company_is_watchlisted_after_5_failed_runs_not_before_and_recovers` (runs 1–4: still active, job still
+listed; run 5: watchlisted, job closed; not retried within 24 h; retried after 25 h → active, job reopened) + view
+test. Mutation: threshold 5 → 4 → the test FAILED; restored.
+
+**12.3 Backups — passed.** `backend/scripts/backup.sh` (pg_dump -Fc inside the postgres container → backend/backups/,
+git-ignored, newest 14 kept) and `restore_drill.sh` (restore into a separate `dataijob_restore_drill` DB, compare,
+drop). Git Bash rewrote the container path `/tmp/…` to a Windows path on the first try → `MSYS_NO_PATHCONV=1`.
+Run: dump 5,135,520 bytes; **live 1,743 active / 2,084 jobs / 11,012 companies / 9 runs = restored 1,743 / 2,084 /
+11,012 / 9** → "active job count matches". `.gitattributes` keeps `*.sh` LF for fresh Windows clones.
+
+**12.4 Keyed aggregators — gate passed; no source built (no keys).** ADZUNA_APP_ID/KEY, CAREERJET_AFFID, JOOBLE_KEY
+all empty (checked without printing). A run logs each missing key and carries on; a key without a built source logs
+"key present, source not built yet". Test passes. Live `pipeline --once --aggregators-only` (run 10): log lines
+`aggregator adzuna skipped: no key (ADZUNA_APP_ID, ADZUNA_APP_KEY)`, careerjet, jooble; `skipped_no_key: 3`; the two
+allowed boards fetched 2,100 → **98 new jobs stored**, 4 duplicates. Building Adzuna/Careerjet/Jooble waits for keys
++ an 8.1 terms entry each.
+
+**Registry loader (found while preparing 12.1).** A clean install had no way to fill `companies` from
+`backend/data/companies.json` (`scripts/seed_registry.py` rebuilds from job_search, which a clone does not have).
+`core/registry.py load`: inserts missing (ats, slug) only — never overwrites later database state; validates rows;
+the worker runs it after migrating. Tests 3 passed; on the dev DB: in_file 11,012, inserted 0, in_table 11,012.
+Backend suite: **385 passed, 1 skipped**.
