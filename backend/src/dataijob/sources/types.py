@@ -16,6 +16,8 @@ class RawJob:
     remote_hint: str | None = None  # remote | hybrid | onsite, only when the source states it
     compensation_raw: dict | None = None
     source_meta: dict = field(default_factory=dict)
+    company: str | None = None      # aggregators only: the employer named on the posting
+    expires_raw: object = None      # aggregators that publish an expiry (Himalayas expiryDate)
 
 @dataclass
 class FetchResult:

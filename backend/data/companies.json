@@ -692,7 +692,7 @@
   {
    "name": "AbbVie",
    "ats": "smartrecruiters",
-   "slug": "AbbVie",
+   "slug": "abbvie",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -700,7 +700,7 @@
   {
    "name": "AbbVie",
    "ats": "smartrecruiters",
-   "slug": "abbvie",
+   "slug": "AbbVie",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -804,7 +804,7 @@
   {
    "name": "ABOUT YOU SE & Co. KG",
    "ats": "smartrecruiters",
-   "slug": "ABOUTYOUGmbH",
+   "slug": "aboutyougmbh",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -812,7 +812,7 @@
   {
    "name": "ABOUT YOU SE & Co. KG",
    "ats": "smartrecruiters",
-   "slug": "aboutyougmbh",
+   "slug": "ABOUTYOUGmbH",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -1323,18 +1323,18 @@
   },
   {
    "name": "ACT1 Federal",
-   "ats": "greenhouse",
-   "slug": "act1federal",
-   "website": null,
-   "status": "active",
-   "discovered_via": "cc"
-  },
-  {
-   "name": "ACT1 Federal",
    "ats": "workable",
    "slug": "act1federal",
    "website": null,
    "status": "watchlist",
+   "discovered_via": "cc"
+  },
+  {
+   "name": "ACT1 Federal",
+   "ats": "greenhouse",
+   "slug": "act1federal",
+   "website": null,
+   "status": "active",
    "discovered_via": "cc"
   },
   {
@@ -3107,18 +3107,18 @@
   },
   {
    "name": "Allego",
-   "ats": "workable",
-   "slug": "allego-1",
-   "website": null,
-   "status": "watchlist",
-   "discovered_via": "cc"
-  },
-  {
-   "name": "Allego",
    "ats": "greenhouse",
    "slug": "allego",
    "website": null,
    "status": "active",
+   "discovered_via": "cc"
+  },
+  {
+   "name": "Allego",
+   "ats": "workable",
+   "slug": "allego-1",
+   "website": null,
+   "status": "watchlist",
    "discovered_via": "cc"
   },
   {
@@ -5668,7 +5668,7 @@
   {
    "name": "Arista Networks",
    "ats": "smartrecruiters",
-   "slug": "AristaNetworks",
+   "slug": "aristanetworks",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -5676,7 +5676,7 @@
   {
    "name": "Arista Networks",
    "ats": "smartrecruiters",
-   "slug": "aristanetworks",
+   "slug": "AristaNetworks",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -7108,7 +7108,7 @@
   {
    "name": "Auctionet",
    "ats": "teamtailor",
-   "slug": "auctionet-uppsala-auktionskammare",
+   "slug": "auctionet-auktionshuset-kolonn",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -7124,7 +7124,7 @@
   {
    "name": "Auctionet",
    "ats": "teamtailor",
-   "slug": "auctionet-auktionshuset-kolonn",
+   "slug": "auctionet-uppsala-auktionskammare",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -7324,7 +7324,7 @@
   {
    "name": "Aurora Dairies Management Pty Ltd",
    "ats": "smartrecruiters",
-   "slug": "auroradairies",
+   "slug": "AuroraDairies",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -7332,7 +7332,7 @@
   {
    "name": "Aurora Dairies Management Pty Ltd",
    "ats": "smartrecruiters",
-   "slug": "AuroraDairies",
+   "slug": "auroradairies",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -8604,7 +8604,7 @@
   {
    "name": "Barrière",
    "ats": "smartrecruiters",
-   "slug": "barriere",
+   "slug": "Barriere",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -8612,7 +8612,7 @@
   {
    "name": "Barrière",
    "ats": "smartrecruiters",
-   "slug": "Barriere",
+   "slug": "barriere",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -8852,7 +8852,7 @@
   {
    "name": "Baum Digital",
    "ats": "smartrecruiters",
-   "slug": "baumdigital",
+   "slug": "BaumDigital",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -8860,7 +8860,7 @@
   {
    "name": "Baum Digital",
    "ats": "smartrecruiters",
-   "slug": "BaumDigital",
+   "slug": "baumdigital",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -9532,7 +9532,7 @@
   {
    "name": "bet365",
    "ats": "smartrecruiters",
-   "slug": "bet3651",
+   "slug": "Bet3651",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -9540,7 +9540,7 @@
   {
    "name": "bet365",
    "ats": "smartrecruiters",
-   "slug": "Bet3651",
+   "slug": "bet3651",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -9684,9 +9684,9 @@
   {
    "name": "BetterHelp",
    "ats": "greenhouse",
-   "slug": "betterhelp",
+   "slug": "betterhelpcom",
    "website": null,
-   "status": "watchlist",
+   "status": "active",
    "discovered_via": "cc"
   },
   {
@@ -9700,9 +9700,9 @@
   {
    "name": "BetterHelp",
    "ats": "greenhouse",
-   "slug": "betterhelpcom",
+   "slug": "betterhelp",
    "website": null,
-   "status": "active",
+   "status": "watchlist",
    "discovered_via": "cc"
   },
   {
@@ -10019,7 +10019,7 @@
   },
   {
    "name": "BillionToOne",
-   "ats": "greenhouse",
+   "ats": "workable",
    "slug": "billiontoone",
    "website": null,
    "status": "watchlist",
@@ -10027,7 +10027,7 @@
   },
   {
    "name": "BillionToOne",
-   "ats": "workable",
+   "ats": "greenhouse",
    "slug": "billiontoone",
    "website": null,
    "status": "watchlist",
@@ -10468,7 +10468,7 @@
   {
    "name": "Blend360",
    "ats": "smartrecruiters",
-   "slug": "Blend360",
+   "slug": "blend360",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -10476,7 +10476,7 @@
   {
    "name": "Blend360",
    "ats": "smartrecruiters",
-   "slug": "blend360",
+   "slug": "Blend360",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -10844,7 +10844,7 @@
   {
    "name": "Bluestone Physician Services",
    "ats": "greenhouse",
-   "slug": "bluestone",
+   "slug": "bluestone-provider",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -10852,7 +10852,7 @@
   {
    "name": "Bluestone Physician Services",
    "ats": "greenhouse",
-   "slug": "bluestone-provider",
+   "slug": "bluestone",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -11348,7 +11348,7 @@
   {
    "name": "Bosch Group",
    "ats": "smartrecruiters",
-   "slug": "BoschGroup",
+   "slug": "boschgroup",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -11356,7 +11356,7 @@
   {
    "name": "Bosch Group",
    "ats": "smartrecruiters",
-   "slug": "boschgroup",
+   "slug": "BoschGroup",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -13396,14 +13396,6 @@
   {
    "name": "Canopy",
    "ats": "greenhouse",
-   "slug": "canopytax",
-   "website": null,
-   "status": "active",
-   "discovered_via": "cc"
-  },
-  {
-   "name": "Canopy",
-   "ats": "greenhouse",
    "slug": "canopycare",
    "website": null,
    "status": "watchlist",
@@ -13413,6 +13405,14 @@
    "name": "Canopy",
    "ats": "workable",
    "slug": "canopy-7",
+   "website": null,
+   "status": "active",
+   "discovered_via": "cc"
+  },
+  {
+   "name": "Canopy",
+   "ats": "greenhouse",
+   "slug": "canopytax",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -13468,7 +13468,7 @@
   {
    "name": "Canva",
    "ats": "smartrecruiters",
-   "slug": "canva",
+   "slug": "Canva",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -13476,7 +13476,7 @@
   {
    "name": "Canva",
    "ats": "smartrecruiters",
-   "slug": "Canva",
+   "slug": "canva",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -15572,6 +15572,14 @@
   {
    "name": "CluneTech",
    "ats": "teamtailor",
+   "slug": "clunetech-benamic",
+   "website": null,
+   "status": "watchlist",
+   "discovered_via": "cc"
+  },
+  {
+   "name": "CluneTech",
+   "ats": "teamtailor",
    "slug": "clunetech-transfermate",
    "website": null,
    "status": "watchlist",
@@ -15589,14 +15597,6 @@
    "name": "CluneTech",
    "ats": "teamtailor",
    "slug": "clunetech-sprintax",
-   "website": null,
-   "status": "watchlist",
-   "discovered_via": "cc"
-  },
-  {
-   "name": "CluneTech",
-   "ats": "teamtailor",
-   "slug": "clunetech-benamic",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -15836,7 +15836,7 @@
   {
    "name": "Coface",
    "ats": "smartrecruiters",
-   "slug": "coface",
+   "slug": "Coface",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -15844,7 +15844,7 @@
   {
    "name": "Coface",
    "ats": "smartrecruiters",
-   "slug": "Coface",
+   "slug": "coface",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -20836,7 +20836,7 @@
   {
    "name": "Egis Group",
    "ats": "smartrecruiters",
-   "slug": "egisgroup",
+   "slug": "EgisGroup",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -20844,7 +20844,7 @@
   {
    "name": "Egis Group",
    "ats": "smartrecruiters",
-   "slug": "EgisGroup",
+   "slug": "egisgroup",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -22564,7 +22564,7 @@
   {
    "name": "Eurofins",
    "ats": "smartrecruiters",
-   "slug": "Eurofins",
+   "slug": "eurofins",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -22572,7 +22572,7 @@
   {
    "name": "Eurofins",
    "ats": "smartrecruiters",
-   "slug": "eurofins",
+   "slug": "Eurofins",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -22820,7 +22820,7 @@
   {
    "name": "EVERSANA",
    "ats": "smartrecruiters",
-   "slug": "EVERSANA1",
+   "slug": "eversana1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -22828,7 +22828,7 @@
   {
    "name": "EVERSANA",
    "ats": "smartrecruiters",
-   "slug": "eversana1",
+   "slug": "EVERSANA1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -23092,7 +23092,7 @@
   {
    "name": "Expeditors",
    "ats": "smartrecruiters",
-   "slug": "expeditors",
+   "slug": "Expeditors",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -23100,7 +23100,7 @@
   {
    "name": "Expeditors",
    "ats": "smartrecruiters",
-   "slug": "Expeditors",
+   "slug": "expeditors",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -24740,7 +24740,7 @@
   {
    "name": "Fortune Brands",
    "ats": "smartrecruiters",
-   "slug": "fortunebrands",
+   "slug": "FortuneBrands",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -24748,7 +24748,7 @@
   {
    "name": "Fortune Brands",
    "ats": "smartrecruiters",
-   "slug": "FortuneBrands",
+   "slug": "fortunebrands",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -25276,7 +25276,7 @@
   {
    "name": "Fundica",
    "ats": "smartrecruiters",
-   "slug": "Fundica",
+   "slug": "fundica",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -25284,7 +25284,7 @@
   {
    "name": "Fundica",
    "ats": "smartrecruiters",
-   "slug": "fundica",
+   "slug": "Fundica",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -25699,16 +25699,16 @@
   },
   {
    "name": "Genea",
-   "ats": "greenhouse",
-   "slug": "genea",
+   "ats": "smartrecruiters",
+   "slug": "Genea",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
   },
   {
    "name": "Genea",
-   "ats": "smartrecruiters",
-   "slug": "Genea",
+   "ats": "greenhouse",
+   "slug": "genea",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -27468,6 +27468,14 @@
   {
    "name": "Grupo El Castillo",
    "ats": "teamtailor",
+   "slug": "grupoelcastillo-servicios-generales",
+   "website": null,
+   "status": "watchlist",
+   "discovered_via": "cc"
+  },
+  {
+   "name": "Grupo El Castillo",
+   "ats": "teamtailor",
    "slug": "grupoelcastillo-sociosanitario",
    "website": null,
    "status": "watchlist",
@@ -27501,14 +27509,6 @@
    "name": "Grupo El Castillo",
    "ats": "teamtailor",
    "slug": "grupoelcastillo-agroalimentario",
-   "website": null,
-   "status": "watchlist",
-   "discovered_via": "cc"
-  },
-  {
-   "name": "Grupo El Castillo",
-   "ats": "teamtailor",
-   "slug": "grupoelcastillo-servicios-generales",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -30868,7 +30868,7 @@
   {
    "name": "Inetum",
    "ats": "smartrecruiters",
-   "slug": "Inetum2",
+   "slug": "inetum2",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -30876,7 +30876,7 @@
   {
    "name": "Inetum",
    "ats": "smartrecruiters",
-   "slug": "inetum2",
+   "slug": "Inetum2",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -38660,7 +38660,7 @@
   {
    "name": "Minor International",
    "ats": "smartrecruiters",
-   "slug": "MinorInternational",
+   "slug": "Minorinternational",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -38668,7 +38668,7 @@
   {
    "name": "Minor International",
    "ats": "smartrecruiters",
-   "slug": "Minorinternational",
+   "slug": "MinorInternational",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -38732,7 +38732,7 @@
   {
    "name": "Miratech",
    "ats": "smartrecruiters",
-   "slug": "Miratech1",
+   "slug": "miratech1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -38740,7 +38740,7 @@
   {
    "name": "Miratech",
    "ats": "smartrecruiters",
-   "slug": "miratech1",
+   "slug": "Miratech1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -39900,7 +39900,7 @@
   {
    "name": "My NRMA",
    "ats": "smartrecruiters",
-   "slug": "MYNRMA",
+   "slug": "MyNRMA",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -39908,7 +39908,7 @@
   {
    "name": "My NRMA",
    "ats": "smartrecruiters",
-   "slug": "MyNRMA",
+   "slug": "MYNRMA",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -40172,7 +40172,7 @@
   {
    "name": "Natixis in Portugal",
    "ats": "smartrecruiters",
-   "slug": "NatixisInPortugal",
+   "slug": "natixisinportugal",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -40180,7 +40180,7 @@
   {
    "name": "Natixis in Portugal",
    "ats": "smartrecruiters",
-   "slug": "natixisinportugal",
+   "slug": "NatixisInPortugal",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -40284,7 +40284,7 @@
   {
    "name": "NBCUniversal",
    "ats": "smartrecruiters",
-   "slug": "nbcuniversal3",
+   "slug": "NBCUniversal3",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -40292,7 +40292,7 @@
   {
    "name": "NBCUniversal",
    "ats": "smartrecruiters",
-   "slug": "NBCUniversal3",
+   "slug": "nbcuniversal3",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -40764,14 +40764,6 @@
   {
    "name": "Newground",
    "ats": "teamtailor",
-   "slug": "newgroundalliancenew-avanti",
-   "website": null,
-   "status": "watchlist",
-   "discovered_via": "cc"
-  },
-  {
-   "name": "Newground",
-   "ats": "teamtailor",
    "slug": "newgroundalliancenew-cidestra",
    "website": null,
    "status": "watchlist",
@@ -40783,6 +40775,14 @@
    "slug": "newgroundalliancenew-adage",
    "website": null,
    "status": "active",
+   "discovered_via": "cc"
+  },
+  {
+   "name": "Newground",
+   "ats": "teamtailor",
+   "slug": "newgroundalliancenew-avanti",
+   "website": null,
+   "status": "watchlist",
    "discovered_via": "cc"
   },
   {
@@ -41068,7 +41068,7 @@
   {
    "name": "NielsenIQ",
    "ats": "smartrecruiters",
-   "slug": "nielseniq",
+   "slug": "NielsenIQ",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -41076,7 +41076,7 @@
   {
    "name": "NielsenIQ",
    "ats": "smartrecruiters",
-   "slug": "NielsenIQ",
+   "slug": "nielseniq",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -44764,7 +44764,7 @@
   {
    "name": "Pilot Company",
    "ats": "smartrecruiters",
-   "slug": "PilotCompany",
+   "slug": "pilotcompany",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -44772,7 +44772,7 @@
   {
    "name": "Pilot Company",
    "ats": "smartrecruiters",
-   "slug": "pilotcompany",
+   "slug": "PilotCompany",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -47940,7 +47940,7 @@
   {
    "name": "Renesas Electronics",
    "ats": "smartrecruiters",
-   "slug": "RenesasElectronics",
+   "slug": "renesaselectronics",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -47948,7 +47948,7 @@
   {
    "name": "Renesas Electronics",
    "ats": "smartrecruiters",
-   "slug": "renesaselectronics",
+   "slug": "RenesasElectronics",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -48020,7 +48020,7 @@
   {
    "name": "Reporters Committee for Freedom of the Press",
    "ats": "smartrecruiters",
-   "slug": "reporterscommitteeforfreedomofthepress",
+   "slug": "ReportersCommitteeForFreedomOfThePress",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -48028,7 +48028,7 @@
   {
    "name": "Reporters Committee for Freedom of the Press",
    "ats": "smartrecruiters",
-   "slug": "ReportersCommitteeForFreedomOfThePress",
+   "slug": "reporterscommitteeforfreedomofthepress",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -49740,17 +49740,17 @@
   {
    "name": "Schibsted",
    "ats": "teamtailor",
-   "slug": "aftonbladet",
+   "slug": "schibsted",
    "website": null,
-   "status": "watchlist",
+   "status": "active",
    "discovered_via": "cc"
   },
   {
    "name": "Schibsted",
    "ats": "teamtailor",
-   "slug": "schibsted",
+   "slug": "aftonbladet",
    "website": null,
-   "status": "active",
+   "status": "watchlist",
    "discovered_via": "cc"
   },
   {
@@ -50300,7 +50300,7 @@
   {
    "name": "Senior plc",
    "ats": "smartrecruiters",
-   "slug": "seniorplc1",
+   "slug": "SeniorPlc1",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -50308,7 +50308,7 @@
   {
    "name": "Senior plc",
    "ats": "smartrecruiters",
-   "slug": "SeniorPlc1",
+   "slug": "seniorplc1",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -50916,7 +50916,7 @@
   {
    "name": "Sibylline Ltd",
    "ats": "smartrecruiters",
-   "slug": "SibyllineLtd",
+   "slug": "sibyllineltd",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -50924,7 +50924,7 @@
   {
    "name": "Sibylline Ltd",
    "ats": "smartrecruiters",
-   "slug": "sibyllineltd",
+   "slug": "SibyllineLtd",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -52332,7 +52332,7 @@
   {
    "name": "SOSi",
    "ats": "smartrecruiters",
-   "slug": "sosi1",
+   "slug": "SOSi1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -52340,7 +52340,7 @@
   {
    "name": "SOSi",
    "ats": "smartrecruiters",
-   "slug": "SOSi1",
+   "slug": "sosi1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -52772,7 +52772,7 @@
   {
    "name": "Sportradar",
    "ats": "smartrecruiters",
-   "slug": "Sportradar",
+   "slug": "sportradar",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -52780,7 +52780,7 @@
   {
    "name": "Sportradar",
    "ats": "smartrecruiters",
-   "slug": "sportradar",
+   "slug": "Sportradar",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -53331,7 +53331,7 @@
   },
   {
    "name": "stellar",
-   "ats": "lever_eu",
+   "ats": "ashby",
    "slug": "stellar",
    "website": null,
    "status": "watchlist",
@@ -53339,7 +53339,7 @@
   },
   {
    "name": "stellar",
-   "ats": "ashby",
+   "ats": "lever_eu",
    "slug": "stellar",
    "website": null,
    "status": "watchlist",
@@ -53388,7 +53388,7 @@
   {
    "name": "StepStone Group",
    "ats": "smartrecruiters",
-   "slug": "stepstonegroup",
+   "slug": "StepStoneGroup",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -53396,7 +53396,7 @@
   {
    "name": "StepStone Group",
    "ats": "smartrecruiters",
-   "slug": "StepStoneGroup",
+   "slug": "stepstonegroup",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -56108,7 +56108,7 @@
   {
    "name": "The MISSION Group",
    "ats": "teamtailor",
-   "slug": "themissiongroup-story",
+   "slug": "themissiongroup-speed",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -56116,7 +56116,7 @@
   {
    "name": "The MISSION Group",
    "ats": "teamtailor",
-   "slug": "themissiongroup-speed",
+   "slug": "themissiongroup-story",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -56148,7 +56148,7 @@
   {
    "name": "The N2 Company",
    "ats": "greenhouse",
-   "slug": "n2co",
+   "slug": "n2publishingglassdoor",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -56156,7 +56156,7 @@
   {
    "name": "The N2 Company",
    "ats": "greenhouse",
-   "slug": "n2publishingglassdoor",
+   "slug": "n2co",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -57724,7 +57724,7 @@
   {
    "name": "Turner & Townsend",
    "ats": "smartrecruiters",
-   "slug": "TurnerTownsend",
+   "slug": "turnertownsend",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -57732,7 +57732,7 @@
   {
    "name": "Turner & Townsend",
    "ats": "smartrecruiters",
-   "slug": "turnertownsend",
+   "slug": "TurnerTownsend",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -60580,7 +60580,7 @@
   {
    "name": "Wabtec",
    "ats": "smartrecruiters",
-   "slug": "Wabtec",
+   "slug": "wabtec",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -60588,7 +60588,7 @@
   {
    "name": "Wabtec",
    "ats": "smartrecruiters",
-   "slug": "wabtec",
+   "slug": "Wabtec",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -60876,7 +60876,7 @@
   {
    "name": "Wavestone",
    "ats": "smartrecruiters",
-   "slug": "Wavestone1",
+   "slug": "wavestone1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -60884,7 +60884,7 @@
   {
    "name": "Wavestone",
    "ats": "smartrecruiters",
-   "slug": "wavestone1",
+   "slug": "Wavestone1",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -61564,7 +61564,7 @@
   {
    "name": "WildBrain",
    "ats": "smartrecruiters",
-   "slug": "wildbrain",
+   "slug": "WildBrain",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -61572,7 +61572,7 @@
   {
    "name": "WildBrain",
    "ats": "smartrecruiters",
-   "slug": "WildBrain",
+   "slug": "wildbrain",
    "website": null,
    "status": "watchlist",
    "discovered_via": "cc"
@@ -61764,7 +61764,7 @@
   {
    "name": "Wise",
    "ats": "smartrecruiters",
-   "slug": "wise",
+   "slug": "Wise",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -61772,7 +61772,7 @@
   {
    "name": "Wise",
    "ats": "smartrecruiters",
-   "slug": "Wise",
+   "slug": "wise",
    "website": null,
    "status": "active",
    "discovered_via": "cc"
@@ -66058,6 +66058,22 @@
    "discovered_via": "job_search_seed"
   },
   {
+   "name": "3Shape",
+   "ats": "teamtailor",
+   "slug": "3shape",
+   "website": "3shape.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "ActiveCampaign",
+   "ats": "lever",
+   "slug": "activecampaign",
+   "website": "activecampaign.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Ada Health",
    "ats": "greenhouse",
    "slug": "adahealth",
@@ -66082,10 +66098,58 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Appinio",
+   "ats": "greenhouse",
+   "slug": "appinio",
+   "website": "appinio.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Arctic Shores",
+   "ats": "smartrecruiters",
+   "slug": "ArcticShores",
+   "website": "arcticshores.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "ARQUIMEA",
+   "ats": "teamtailor",
+   "slug": "arquimea",
+   "website": "arquimea.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Artificial Societies",
+   "ats": "ashby",
+   "slug": "artificial-societies",
+   "website": "societies.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Auror",
    "ats": "ashby",
    "slug": "auror",
    "website": "auror.co",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "AutogenAI",
+   "ats": "greenhouse",
+   "slug": "autogenai",
+   "website": "autogenai.com",
+   "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Automata",
+   "ats": "teamtailor",
+   "slug": "automata",
+   "website": "automata.tech",
    "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
@@ -66098,6 +66162,30 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Aveni",
+   "ats": "ashby",
+   "slug": "aveni",
+   "website": "aveni.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Axelera AI",
+   "ats": "ashby",
+   "slug": "axelera",
+   "website": "axelera.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Basecamp Research",
+   "ats": "ashby",
+   "slug": "basecamp-research",
+   "website": "basecamp-research.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Bazaarvoice",
    "ats": "lever",
    "slug": "bazaarvoice",
@@ -66106,10 +66194,42 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Beamery",
+   "ats": "smartrecruiters",
+   "slug": "Beamery",
+   "website": "beamery.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "BeyondAI",
+   "ats": "greenhouse",
+   "slug": "beyond",
+   "website": "beyond.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Cambridge Mobile Telematics",
    "ats": "greenhouse",
    "slug": "cambridgemobiletelematics",
    "website": "cmt.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Cars24",
+   "ats": "smartrecruiters",
+   "slug": "Cars24",
+   "website": "cars24.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Causaly",
+   "ats": "ashby",
+   "slug": "causaly",
+   "website": "causaly.com",
    "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
@@ -66130,11 +66250,27 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "CynLr",
+   "ats": "ashby",
+   "slug": "cynlr",
+   "website": "cynlr.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "DataSnipper",
    "ats": "ashby",
    "slug": "datasnipper",
    "website": "datasnipper.com",
    "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Dispelix",
+   "ats": "teamtailor",
+   "slug": "dispelix",
+   "website": "dispelix.com",
+   "status": "watchlist",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
@@ -66154,11 +66290,51 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Enveda",
+   "ats": "lever",
+   "slug": "enveda",
+   "website": "enveda.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Flawless",
+   "ats": "ashby",
+   "slug": "flawless",
+   "website": "flawlessai.com",
+   "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "FloQast",
+   "ats": "lever",
+   "slug": "floqast",
+   "website": "floqast.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Formlabs",
    "ats": "greenhouse",
    "slug": "formlabs",
    "website": "formlabs.com",
    "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Fractile",
+   "ats": "ashby",
+   "slug": "fractile",
+   "website": "fractile.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Fyxer",
+   "ats": "ashby",
+   "slug": "fyxer",
+   "website": "fyxer.com",
+   "status": "watchlist",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
@@ -66178,11 +66354,115 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Gradient Labs",
+   "ats": "ashby",
+   "slug": "gradient-labs",
+   "website": "gradient-labs.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Granola",
+   "ats": "ashby",
+   "slug": "granola",
+   "website": "granola.so",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Hadean",
+   "ats": "teamtailor",
+   "slug": "hadean",
+   "website": "hadean.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "HighRadius",
+   "ats": "greenhouse",
+   "slug": "highradius",
+   "website": "highradius.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Hoxhunt",
+   "ats": "ashby",
+   "slug": "hoxhunt",
+   "website": "hoxhunt.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "ICEYE",
+   "ats": "ashby",
+   "slug": "iceye",
+   "website": "iceye.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Improbable",
+   "ats": "ashby",
+   "slug": "improbable",
+   "website": "improbable.io",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Insider One",
+   "ats": "lever",
+   "slug": "insiderone",
+   "website": "insiderone.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Inspectorio",
+   "ats": "smartrecruiters",
+   "slug": "Inspectorio",
+   "website": "inspectorio.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Jooble",
+   "ats": "teamtailor",
+   "slug": "jooble",
+   "website": "jooble.org",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Kata.ai",
+   "ats": "smartrecruiters",
+   "slug": "Kataai",
+   "website": "kata.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Kitman Labs",
+   "ats": "smartrecruiters",
+   "slug": "KitmanLabs",
+   "website": "kitmanlabs.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "KUNGFU.AI",
    "ats": "greenhouse",
    "slug": "kungfuai",
    "website": "kungfu.ai",
    "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Lalamove",
+   "ats": "lever",
+   "slug": "lalamove",
+   "website": "lalamove.com",
+   "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
@@ -66194,11 +66474,75 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Latent Labs",
+   "ats": "ashby",
+   "slug": "latentlabs",
+   "website": "latentlabs.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Leapwork",
+   "ats": "greenhouse",
+   "slug": "leapwork",
+   "website": "leapwork.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Ledgy",
+   "ats": "greenhouse",
+   "slug": "ledgy",
+   "website": "ledgy.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Limbic",
+   "ats": "ashby",
+   "slug": "limbic",
+   "website": "limbic.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Lindus",
    "ats": "ashby",
    "slug": "lindus",
    "website": "lindushealth.com",
    "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Lingokids",
+   "ats": "teamtailor",
+   "slug": "lingokids",
+   "website": "lingokids.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Luzia",
+   "ats": "teamtailor",
+   "slug": "luzia",
+   "website": "luzia.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Lyrebird Health",
+   "ats": "ashby",
+   "slug": "lyrebird-health",
+   "website": "lyrebirdhealth.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Machina Labs",
+   "ats": "ashby",
+   "slug": "machina-labs",
+   "website": "machinalabs.ai",
+   "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
@@ -66210,6 +66554,14 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Matillion",
+   "ats": "lever",
+   "slug": "matillion",
+   "website": "maia.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Merantix Momentum",
    "ats": "personio",
    "slug": "merantix-momentum",
@@ -66218,10 +66570,42 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Mindpeak",
+   "ats": "ashby",
+   "slug": "mindpeak",
+   "website": "mindpeak.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Mirelo",
    "ats": "ashby",
    "slug": "mirelo",
    "website": "mirelo.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Neural Concept",
+   "ats": "ashby",
+   "slug": "neuralconcept",
+   "website": "neuralconcept.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Nory",
+   "ats": "ashby",
+   "slug": "nory",
+   "website": "nory.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Orbital Industries",
+   "ats": "ashby",
+   "slug": "orbitalindustries",
+   "website": "orbitalindustries.com",
    "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
@@ -66274,10 +66658,74 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Quantexa",
+   "ats": "ashby",
+   "slug": "quantexa",
+   "website": "quantexa.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Radiant",
+   "ats": "ashby",
+   "slug": "radiant",
+   "website": "radiant.co",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Reaktor",
+   "ats": "ashby",
+   "slug": "reaktor",
+   "website": "reaktor.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Realeyes",
+   "ats": "personio",
+   "slug": "realeyes",
+   "website": "realeyes.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Relation",
+   "ats": "ashby",
+   "slug": "relationrx",
+   "website": "relationrx.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Salesloft",
    "ats": "greenhouse",
    "slug": "salesloft",
    "website": "salesloft.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Sapia.ai",
+   "ats": "smartrecruiters",
+   "slug": "Sapiaai",
+   "website": "sapia.ai",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Seez",
+   "ats": "personio",
+   "slug": "seez",
+   "website": "seez.co",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Sendcloud",
+   "ats": "teamtailor",
+   "slug": "sendcloud",
+   "website": "sendcloud.com",
    "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
@@ -66298,10 +66746,82 @@
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
+   "name": "Siteimprove",
+   "ats": "lever_eu",
+   "slug": "siteimprove",
+   "website": "siteimprove.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Skin Analytics",
+   "ats": "ashby",
+   "slug": "skin-analytics",
+   "website": "skin-analytics.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "SonderMind",
+   "ats": "ashby",
+   "slug": "sondermind",
+   "website": "sondermind.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Sovrn",
+   "ats": "smartrecruiters",
+   "slug": "Sovrn",
+   "website": "sovrn.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Speechmatics",
+   "ats": "ashby",
+   "slug": "speechmatics",
+   "website": "speechmatics.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Spotahome",
+   "ats": "personio",
+   "slug": "spotahome",
+   "website": "spotahome.com",
+   "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Sprints",
+   "ats": "teamtailor",
+   "slug": "sprints",
+   "website": "sprints.ai",
+   "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Sprout Solutions",
+   "ats": "teamtailor",
+   "slug": "sproutsolutions",
+   "website": "sprout.ph",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
    "name": "Synapse Analytics",
    "ats": "recruitee",
    "slug": "synapseanalytics",
    "website": "synapse-analytics.io",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Synthesized",
+   "ats": "teamtailor",
+   "slug": "synthesized",
+   "website": "synthesized.io",
    "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
@@ -66311,6 +66831,14 @@
    "slug": "tamr",
    "website": "tamr.com",
    "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Too Good To Go",
+   "ats": "ashby",
+   "slug": "toogoodtogo",
+   "website": "toogoodtogo.org",
+   "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
   {
@@ -66326,6 +66854,14 @@
    "ats": "teamtailor",
    "slug": "uneeq",
    "website": "uneeq.com",
+   "status": "watchlist",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Vivino",
+   "ats": "teamtailor",
+   "slug": "vivino",
+   "website": "vivino.com",
    "status": "watchlist",
    "discovered_via": "list:awesome-machine-learning-startups"
   },
@@ -66366,6 +66902,22 @@
    "ats": "recruitee",
    "slug": "xomnia",
    "website": "xomnia.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Zefr",
+   "ats": "ashby",
+   "slug": "zefr",
+   "website": "zefr.com",
+   "status": "active",
+   "discovered_via": "list:awesome-machine-learning-startups"
+  },
+  {
+   "name": "Zest AI",
+   "ats": "greenhouse",
+   "slug": "zestai",
+   "website": "zest.ai",
    "status": "active",
    "discovered_via": "list:awesome-machine-learning-startups"
   },

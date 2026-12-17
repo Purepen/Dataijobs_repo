@@ -25,14 +25,15 @@ from psycopg.types.json import Jsonb
 
 from ..classify import llm as classify_llm
 from ..core import db
-from .collect import _collect, _details, _fetch
+from .collect import _collect, _collect_aggregators, _details, _fetch
 from .expire import _expire
 from .label import _label
 from .store import _store
 from .types import LOG, RunStats
 
 
-def run(*, trigger: str = "manual", limit: int | None = None, fetch=None, classify=None) -> dict:
+def run(*, trigger: str = "manual", limit: int | None = None, fetch=None, classify=None,
+        aggregator_fetch=None, aggregators_only: bool = False) -> dict:
     """One pipeline run. `fetch` / `classify` are injectable for tests."""
     fetch = fetch or _fetch
     classify = classify or classify_llm.classify_jobs
@@ -45,9 +46,13 @@ def run(*, trigger: str = "manual", limit: int | None = None, fetch=None, classi
                                     FROM companies WHERE status = 'active' ORDER BY id""").fetchall()
     if limit:
         companies = companies[:limit]
+    if aggregators_only:                                # live check of aggregators without the long company sweep
+        companies = []
     error = None
     try:
         candidates, ok_sources = _collect(companies, fetch, stats, started)
+        agg_candidates, agg_ok = _collect_aggregators(stats, started, aggregator_fetch)
+        candidates, ok_sources = candidates + agg_candidates, ok_sources + agg_ok
         _details(candidates, stats)
         _label(candidates, classify, stats)
         _store(candidates, stats, started)
@@ -66,8 +71,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true", required=True)
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--aggregators-only", action="store_true")
     a = ap.parse_args(argv)
-    out = run(trigger="manual", limit=a.limit)
+    out = run(trigger="manual", limit=a.limit, aggregators_only=a.aggregators_only)
     print(json.dumps(out["totals"], indent=1))
     return 0
 

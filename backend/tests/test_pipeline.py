@@ -17,7 +17,8 @@ def test_db(monkeypatch):
     monkeypatch.setattr(config, "DATABASE_URL", TEST_URL)
     db.migrate()
     with db.connect() as c:
-        c.execute("TRUNCATE jobs, companies, runs, llm_cache, llm_usage RESTART IDENTITY CASCADE")
+        c.execute("TRUNCATE jobs, companies, runs, llm_cache, llm_usage, sources RESTART IDENTITY CASCADE")
+        # (sources emptied: no test may reach a real aggregator; aggregator tests insert their own row)
         c.execute("INSERT INTO companies (name, ats, slug, status) VALUES ('Acme AI', 'greenhouse', 'acme', 'active')")
     yield
     with db.connect() as c:
@@ -168,3 +169,81 @@ def test_identical_postings_are_classified_in_one_call(test_db, monkeypatch):
     holding = [c for c in calls if "Staff Software Engineer, Product Data Platform" in c]
     assert len(holding) == 1 and holding[0].count("Staff Software Engineer, Product Data Platform") == 5
     assert len(rows("SELECT * FROM jobs WHERE status='active'")) == 1 + 7
+
+
+
+# --- 8.3 aggregators: the company's own board wins ------------------------------------------------------------------
+
+def agg_job(title, url, company="Acme AI", expires=None):
+    j = job(title, url, "Remote: Germany")
+    j.company, j.expires_raw = company, expires
+    return j
+
+
+def with_aggregator(key="himalayas"):
+    with db.connect() as c:
+        c.execute("""INSERT INTO sources (key, kind, content_policy, enabled, terms_decision)
+                     VALUES (%s, 'aggregator', 'snippet', true, 'allow')""", (key,))
+
+
+def agg_feeds(*results):
+    it = iter(results)
+    return lambda key, session: (key, next(it), None)
+
+
+EMPTY_ATS = ats.FetchResult("empty", [])
+
+
+def test_ats_first_then_aggregator_copy_is_a_duplicate(test_db):
+    with_aggregator()
+    pipeline.run(fetch=feeds(ats.FetchResult("found", [job("Senior Data Engineer", "u/1")])), classify=no_llm,
+                 aggregator_fetch=agg_feeds(ats.FetchResult("found", [agg_job("Senior Data Engineer", "h/1")])))
+    by = {r["external_url"]: r for r in rows()}
+    assert by["u/1"]["status"] == "active" and by["u/1"]["content_policy"] == "full"
+    assert by["h/1"]["status"] == "duplicate" and by["h/1"]["dup_of"] == by["u/1"]["id"]
+
+
+def test_aggregator_first_then_company_posting_takes_over(test_db):
+    with_aggregator()
+    pipeline.run(fetch=feeds(EMPTY_ATS), classify=no_llm,
+                 aggregator_fetch=agg_feeds(ats.FetchResult("found", [agg_job("Senior Data Engineer", "h/1")])))
+    assert [(r["external_url"], r["status"], r["content_policy"]) for r in rows()] == [("h/1", "active", "snippet")]
+    pipeline.run(fetch=feeds(ats.FetchResult("found", [job("Senior Data Engineer", "u/1")])), classify=no_llm,
+                 aggregator_fetch=agg_feeds(ats.FetchResult("found", [agg_job("Senior Data Engineer", "h/1")])))
+    by = {r["external_url"]: r for r in rows()}
+    assert by["u/1"]["status"] == "active" and by["u/1"]["content_policy"] == "full"
+    assert by["h/1"]["status"] == "duplicate" and by["h/1"]["dup_of"] == by["u/1"]["id"]
+    assert len(rows("SELECT * FROM jobs WHERE status='active'")) == 1
+
+
+def test_aggregator_jobs_are_snippets_with_source_key(test_db):
+    with_aggregator()
+    pipeline.run(fetch=feeds(EMPTY_ATS), classify=no_llm,
+                 aggregator_fetch=agg_feeds(ats.FetchResult("found", [agg_job("Data Scientist", "h/2", "Beta Labs")])))
+    r = rows()[0]
+    assert r["source"] == "himalayas" and r["content_policy"] == "snippet" and r["company_id"] is None
+    assert r["company_name"] == "Beta Labs" and len(r["description"]) <= 300 and "<" not in r["description"]
+
+
+def test_source_expiry_is_respected(test_db):
+    with_aggregator()
+    past, soon = "1700000000", str(int(datetime.now(timezone.utc).timestamp()) + 2)
+    pipeline.run(fetch=feeds(EMPTY_ATS), classify=no_llm, aggregator_fetch=agg_feeds(ats.FetchResult("found", [
+        agg_job("Data Scientist", "h/old", expires=past), agg_job("Data Engineer", "h/soon", expires=soon)])))
+    assert [r["external_url"] for r in rows()] == ["h/soon"]            # already expired at source: never stored
+    import time as _t
+    _t.sleep(3)
+    pipeline.run(fetch=feeds(EMPTY_ATS), classify=no_llm, aggregator_fetch=agg_feeds(ats.FetchResult("found", [
+        agg_job("Data Engineer", "h/soon", expires=soon)])))
+    assert rows()[0]["status"] == "expired"                            # removed once its published expiry passed
+
+
+def test_failing_aggregator_expires_nothing(test_db):
+    with_aggregator()
+    pipeline.run(fetch=feeds(EMPTY_ATS), classify=no_llm,
+                 aggregator_fetch=agg_feeds(ats.FetchResult("found", [agg_job("Data Engineer", "h/1")])))
+    for _ in range(3):
+        out = pipeline.run(fetch=feeds(EMPTY_ATS), classify=no_llm,
+                           aggregator_fetch=lambda key, s: (key, None, "HTTP 503"))
+        assert out["failures"].get("himalayas") == "HTTP 503"
+    assert rows()[0]["status"] == "active"

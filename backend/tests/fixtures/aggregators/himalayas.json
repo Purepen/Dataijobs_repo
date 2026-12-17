@@ -1,0 +1,213 @@
+{
+ "_capture": {
+  "url": "https://himalayas.app/jobs/api?limit=5&offset=0",
+  "date": "2026-12-17"
+ },
+ "body": {
+  "comments": "21/08/2026: Cursor pagination is now available and is the preferred way to page through the feed. Pass the nextCursor value from each response back as ?cursor=. It is faster than offset and will never return the same job twice. The offset parameter is deprecated and will be removed in a future release. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+  "updatedAt": 1797505375,
+  "offset": 0,
+  "limit": 5,
+  "totalCount": 123885,
+  "nextCursor": "MjAyNi0xMi0xN1QxMDo1OTo1OS4zNjAwNzRafDI2NTA4MjI",
+  "jobs": [
+   {
+    "title": "Home Office Remoto /Trabaja desde casa Horarios a elegir/ Comisiones + Bono de A",
+    "excerpt": "📌 CAMPAÑA: UPGRADE FIJA – CLARO PERÚ 🏠 MODALIDAD: 100% REMOTO 💻 📍 Vacantes disponibles para Lima y provincias.",
+    "companyName": "Partner Service SAC",
+    "companySlug": "partner-service-sac",
+    "companyLogo": "https://cdn-images.himalayas.app/ka11rm2d21zglbz7nv3jzvrgm2zu",
+    "employmentType": "Contractor",
+    "minSalary": 922.5,
+    "maxSalary": 1230,
+    "salaryPeriod": "monthly",
+    "seniority": [
+     "Entry-level"
+    ],
+    "currency": "PEN",
+    "locationRestrictions": [
+     "Peru"
+    ],
+    "timezoneRestrictions": [
+     -5
+    ],
+    "categories": [
+     "Call-Center-Representative",
+     "Telesales-Representative",
+     "Customer-Service",
+     "Inside-Sales-Representative"
+    ],
+    "parentCategories": [
+     "Customer Service",
+     "Sales"
+    ],
+    "description": "<p>📌 <em>CAMPAÑA: UPGRADE FIJA – CLARO PERÚ</em></p><p>🏠 <em>MODALIDAD: 100% REMOTO</em> 💻</p><p>📍 Vacantes disponibles para Lima y provincias.</p><p>🎯 <em>¿CUÁLES SERÁN TUS FUNCIONES?</em></p><p>Contactar a clientes que cuentan con servicios hogar de Claro para ofrecerles mejores beneficios y mejorar su experiencia con internet, cable y telefonía.</p><p>✅ <em>REQUISITOS:</em></p><ul>\n<li>Experiencia mínima de 3 meses en ventas por Call Center.</li>\n<li>Contar con PC o laptop propia.</li>\n<li>Sistema operativo Windows 10.</li>\n<li>Procesador Core i3 de 5.ª generación o equivalente en adelante.</li>\n<li>Memoria RAM de 8 GB como mínimo.</li>\n<li>Internet cableado con velocidad mínima de 50 Mbps.</li>\n<li>Audífonos con entrada USB.</li>\n<li>Mantener la cámara encendida durante la capacitación.</li>\n<li>Contar con un espacio tranquilo y adecuado para trabajar.</li>\n</ul><p>💰 <em>OFERTA ECONÓMICA – FULL TIME</em></p><ul>\n<li>Básico mensual: <em>S/ 1,230.</em>\n</li>\n<li>Comisiones ilimitadas. 🚀</li>\n<li>Bono de permanencia: <em>S/ 200</em>\n</li>\n</ul><p>🕘 <em>HORARIO FULL TIME</em></p><p>De lunes a sábado, de 9:00 a. m. a 6:00 p. m.</p><p>✅ Descanso todos los domingos.</p><p>💰 <em>OFERTA ECONÓMICA – MINI FULL</em></p><ul>\n<li>Básico mensual: <em>S/ 922.5</em>\n</li>\n<li>Comisiones ilimitadas. 🚀</li>\n<li>Bono de permanencia: hasta <em>S/ 200</em>\n</li>\n</ul><p>🕘 <em>HORARIOS MINI FULL</em></p><p>De lunes a sábado, con jornadas de 6 horas:</p><ul>\n<li>9:00 a. m. a 3:00 p. m.</li>\n<li>10:00 a. m. a 4:00 p. m.</li>\n<li>11:00 a. m. a 5:00 p. m.</li>\n<li>12:00 p. m. a 6:00 p. m.</li>\n<li>1:00 p. m. a 7:00 p. m.</li>\n<li>2:00 p. m. a 8:00 p. m.</li>\n</ul><p>📚 <em>INICIO DE CAPACITACIÓN</em></p><p>📅</p><p>🕘 Horario: de lunes a sábado, de 9:00 a. m. a 5:00 p. m.</p><p>⏳ Duración: 10 días, divididos en 5 días de inducción teórica y 5 días de proceso práctico.</p><p>💵 Pago total de capacitación: <em>S/ 100</em>,</p><p>📄 <em>MODALIDAD DE CONTRATACIÓN</em></p><p>Locación de servicios (recibo por honorarios) durante los primeros meses del periodo de prueba. Es necesario contar con RUC y Clave SOL de SUNAT.</p><h3>Requisitos</h3><h3>Estudios</h3><p>Educación Secundaria</p><h3>Valorado</h3><h3>Experiencia profesional</h3><p>Menos de 1 año</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+    "pubDate": 1797505375,
+    "expiryDate": 1802689375,
+    "applicationLink": "https://himalayas.app/companies/partner-service-sac/jobs/home-office-remoto-trabaja-desde-casa-horarios-a-elegir-comisiones-bono-de-a?utm_source=api",
+    "guid": "https://himalayas.app/companies/partner-service-sac/jobs/home-office-remoto-trabaja-desde-casa-horarios-a-elegir-comisiones-bono-de-a"
+   },
+   {
+    "title": "Director, Product & Design",
+    "excerpt": "CrossFit is looking to hire a Director, Product & Design to lead digital product strategy, design, and execution across our Affiliate, Sport, and Education lines of business.",
+    "companyName": "CrossFit",
+    "companySlug": "crossfit",
+    "companyLogo": "https://cdn-images.himalayas.app/xh8zkwy1y6uj1pvvs8h6mar1qu0m",
+    "employmentType": "Full Time",
+    "minSalary": null,
+    "maxSalary": null,
+    "salaryPeriod": "annual",
+    "seniority": [
+     "Director"
+    ],
+    "currency": null,
+    "locationRestrictions": [
+     "United States"
+    ],
+    "timezoneRestrictions": [
+     -10,
+     -9,
+     -8,
+     -7,
+     -6,
+     -5,
+     14
+    ],
+    "categories": [
+     "Director-of-Product",
+     "Design-Director",
+     "Director-of-Digital-Product",
+     "Head-of-Product"
+    ],
+    "parentCategories": [
+     "Product",
+     "Design"
+    ],
+    "description": "<p><a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a> is looking to hire a Director, Product &amp; Design to lead digital product strategy, design, and execution across our Affiliate, Sport, and Education lines of business.</p><p>In this role, you will lead a team of Product Managers and Product Designers while maintaining hands-on product ownership of a designated line of business. You will translate <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a>'s business priorities and the needs of our global community of affiliates, coaches, athletes, and members into compelling digital experiences, clear product roadmaps, and measurable business outcomes.</p><p>The ideal candidate is a strategic, hands-on leader who thrives at the intersection of product, design, technology, and business. You will partner with cross-functional leaders to prioritize investments, drive innovation, and ensure our digital products deliver meaningful value to our customers and support <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a>'s long-term growth.</p><h3>Responsibilities</h3><ul> <li>\n<strong>Product Strategy &amp; Roadmap:</strong> <ul> <li>Define and co-own the software product vision, strategy, and roadmap, in alignment with company priorities and business objectives.</li> <li>Develop and maintain a prioritized portfolio and roadmap, sequenced against the broader <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a> product ecosystem.</li> <li>Establish clear product goals, success metrics, and KPIs and regularly evaluate product performance against expected outcomes.</li> <li>Use customer insights, product analytics, market trends, and business data to identify opportunities and guide product decisions.</li> <li>Balance customer experience, business impact, technical investment, operational needs, and available resources when establishing priorities.</li> <li>Make and communicate clear trade-off decisions when priorities, resources, or timelines compete.</li> <li>Look for opportunities with repeatable patterns and identify opportunities to streamline current product surfaces to relieve maintenance burdens over time.</li> </ul>\n</li> <li>\n<strong>Product Execution:</strong> <ul> <li>Lead the product development lifecycle from discovery and validation through development, launch, adoption, measurement, and iteration.</li> <li>Partner closely with Engineering to establish priorities, scope initiatives, and deliver high-quality product experiences.</li> <li>Ensure product requirements clearly define the customer problem, business need, expected outcome, and measures of success.</li> <li>Establish operating rhythms that create visibility into roadmap progress, product performance, dependencies, risks, and decisions.</li> <li>Identify and resolve barriers to execution across teams and functions.</li> <li>Ensure launches are supported by appropriate go-to-market, communication, training, and adoption plans in partnership with business stakeholders.</li> <li>Support Product intake processes that keep the business informed and the product team operating with the right knowledge at the right time.</li> <li>Partner with Engineering, Legal, and Marketing on product initiatives so that appropriate business units have insights on and POVs on feature delivery. .</li> </ul>\n</li> <li>\n<strong>Customer &amp; Business Impact:</strong> <ul> <li>Develop a deep understanding of <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a>'s customers, including Affiliates, coaches, athletes, members, and internal stakeholders.</li> <li>Establish mechanisms for incorporating customer feedback, research, analytics, and direct engagement into product decisions.</li> <li>Identify opportunities for technology and digital products to improve customer experience, strengthen user and customer value, drive engagement, increase revenue, or improve operational efficiency.</li> <li>Monitor product adoption and performance and use results to inform future investment and prioritization.</li> </ul>\n</li> <li>\n<strong>Leadership &amp; Team Management:</strong> <ul> <li>Develop business cases for product initiatives that can guide decisions and alignment at the executive level.</li> <li>Lead, develop, and manage Product Managers and Product Designers, establishing clear expectations, accountability, and priorities across the product and design functions.</li> <li>Provide coaching, feedback, and development opportunities that strengthen product management and user experience design capabilities across the team.</li> <li>Establish consistent product and design practices, including discovery, design standards, prioritization, roadmap development, requirements, measurement, and stakeholder communication.</li> <li>Ensure Product Managers and Product Designers have clear ownership and decision-making ability where expected.</li> <li>Allocate team capacity against the highest-priority business and customer opportunities.</li> <li>Build a culture of ownership, customer focus, disciplined decision-making, collaboration, and continuous improvement.</li> <li>Assess organizational capabilities and recommend changes to team structure, skills, processes, or resources as business needs evolve.</li> <li>Ensure product team delivery meets quality and brand standards.</li> <li>Serve as a key Product partner to senior leaders for the products in this role's remit.</li> <li>Partner with Engineering leadership to align product priorities with technical strategy, architecture, capacity, and platform needs.</li> <li>Clearly communicate product strategy, roadmap decisions, progress, risks, and results to executive leadership and other stakeholders.</li> </ul>\n</li> </ul><h3>Product Design Leadership:</h3><ul> <li><ul> <li>Lead the product design function, setting the standard for user experience quality across <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a>'s web and mobile products.</li> <li>Support application of <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a>'s design system so teams build consistent, accessible experiences efficiently.</li> <li>Ensure design is involved from the start of discovery, using research, journey mapping, and prototyping to shape what gets built.</li> <li>Establish design practices including design reviews, usability testing, and clear handoff to Engineering.</li> <li>Champion accessibility and inclusive design, including experiences that work across languages and regions.</li> <li>Partner with Marketing and Brand so the product experience reflects <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a>'s brand while serving user needs.</li> <li>Hire, coach, and develop Product Designers, balancing hands-on craft with growing the team's capability.</li> <li>Use modern design and AI prototyping tools to move quickly from idea to testable concept.</li> </ul></li> </ul><h3>Knowledge and Skills</h3><ul> <li>Strong product leadership and judgment with the ability to connect customer needs, business strategy, technology, and financial outcomes.</li> <li>Demonstrated ability to develop and execute product strategies across multiple products, platforms, or customer experiences.</li> <li>Strong people leadership skills with experience coaching and developing Product Managers and Product Designers.</li> <li>Ability to prioritize investments and make difficult trade-offs in a resource-constrained environment.</li> <li>Strong understanding of modern software development and design systems, with experience partnering closely with Engineering organizations.</li> <li>Highly analytical, with the ability to establish meaningful metrics and use quantitative and qualitative data to drive decisions.</li> <li>Uses modern AI tools (e.g., Claude) fluently to accelerate discovery, requirements, analysis, and delivery, and raises this capability across the Product team as a standard way of working.</li> <li>Leads how <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a> integrates AI into the software development lifecycle at every stage, not just how PMs use AI for traditional product work, partnering with Engineering to embed AI across discovery, design, build, test, and release.</li> <li>Experience with lifecycle marketing and personalization tooling</li> <li>Strong business acumen and understanding of how product investments contribute to revenue, retention, engagement, customer experience, and operational efficiency.</li> <li>Comfortable operating in an evolving environment, bringing structure and clarity to ambiguity.</li> <li>Strong grasp of UX fundamentals, interaction design, and visual design, with a portfolio or examples to show.</li> <li>Experience supporting a design system build across web and mobile.</li> <li>Comfort using research and usability testing to guide decisions and to resolve disagreements.</li> <li>Familiarity with accessibility standards (e.g., WCAG) and designing for localized, multi-language products.</li> <li>Understanding of the <a href=\"https://himalayas.app/companies/crossfit\">CrossFit</a> ecosystem, Affiliate model, or fitness industry preferred.</li> </ul><h3>Education and Experience</h3><ul> <li>Bachelor's degree or equivalent combination of education and relevant experience.</li> <li>8+ years of product management or related experience, including significant ownership of digital products or platforms.</li> <li>3+ years of experience leading and developing multi-disciplinary teams of Product Managers and Product Designers.</li> <li>Demonstrated experience developing product strategy and managing a portfolio or roadmap across multiple initiatives.</li> <li>Demonstrated success launching and scaling products that delivered measurable customer and business outcomes.</li> <li>Experience with consumer, B2B, marketplace, membership, subscription, fitness, or community-based digital products preferred.</li> </ul><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+    "pubDate": 1797505340,
+    "expiryDate": 1802689339,
+    "applicationLink": "https://himalayas.app/companies/crossfit/jobs/director-product-design?utm_source=api",
+    "guid": "https://himalayas.app/companies/crossfit/jobs/director-product-design"
+   },
+   {
+    "title": "Account Executive",
+    "excerpt": "Account Executive Cupix, a leader in 3D virtualization and digital twin technology for the AEC / Construction market has an immediate opening for an Account Executive to join our rapidly growing Sales Team.",
+    "companyName": "Cupix",
+    "companySlug": "cupix",
+    "companyLogo": "https://cdn-images.himalayas.app/1yjeugsd1epuh096v3e4qlpvdko1",
+    "employmentType": "Full Time",
+    "minSalary": null,
+    "maxSalary": null,
+    "salaryPeriod": "annual",
+    "seniority": [
+     "Mid-level"
+    ],
+    "currency": null,
+    "locationRestrictions": [
+     "United States"
+    ],
+    "timezoneRestrictions": [
+     -10,
+     -9,
+     -8,
+     -7,
+     -6,
+     -5,
+     14
+    ],
+    "categories": [
+     "Account-Executive",
+     "Software-Sales-Representative",
+     "SaaS-Sales-Representative",
+     "B2B-Sales-Representative",
+     "Territory-Sales-Representative"
+    ],
+    "parentCategories": [
+     "Sales"
+    ],
+    "description": "<h3>Account Executive</h3><p><a href=\"https://himalayas.app/companies/cupix\">Cupix</a>, a leader in 3D virtualization and digital twin technology for the AEC / Construction market has an immediate opening for an Account Executive to join our rapidly growing Sales Team. <a href=\"https://himalayas.app/companies/cupix\">Cupix</a>’s cloud-based software platform and mobile capture app create the easiest possible way of generating 3D digital twins of physical spaces, providing spatial intelligence to remote teams and facilitating actionable insights. Our products digitally disrupt several industries, including real estate brokerage, architecture design, construction, and facility management.</p><p>In this role, you’ll be responsible for owning a regional territory and applying an understanding of <a href=\"https://himalayas.app/companies/cupix\">Cupix</a>’s products, sales methodology, processes, qualification techniques, and customer base while selling to strategic account with a focus on companies that can benefit our world class 3D digital twin software for the construction, architecture design, BIM/VDC, and facility management industries. <strong>The primary function of this position is to acquire new accounts and upsell or cross-sell leveraging existing accounts in your target territory.</strong></p><p>You'll work closely with both the global sales team and your local territory team, reporting to the VP of Sales.</p><h3>To be successful in this role, you’ll perform the following:</h3><ul> <li>Working from your virtual office, develop a deep understanding of <a href=\"https://himalayas.app/companies/cupix\">Cupix</a>’s products, value proposition, competitive advantages, and industries served, with a demonstrated ability to explain technical concepts and technology to a variety of audiences.</li> <li>Develop sales plans for territory development to build rapport and create and win opportunities.</li> <li>Network within your assigned territory / region, and travel as needed to customer sites.</li> <li>Provide sales management with reports on sales activities and projects as requested forecasts.</li> <li>Manage and maintain accurate contacts, accounts, and opportunity information within our CRM system (Salesforce).</li> <li>Achieve or exceed monthly and quarterly targets</li> <li>Obtain repeat business, referrals, and references by applying the understanding of the unique requirements of your customers</li> <li>Approach all deals with a customer-focused mentality and a long-term consultative approach. <br>Collaborate cross-functionally with key internal partners such as BDR, Customer Success, Product, Marketing, Accounting, and Legal.</li> </ul><h3>Your Qualifications:</h3><ul> <li>Bachelor’s degree or equivalent relevant experience</li> <li>3+ years of demonstrated successful software sales, preferably with B2B software companies focusing on architectural design, construction, facility management, or the 3D reality capture industry</li> <li>Ability to develop trusted relationships</li> <li>Experience at a high-growth startup is a plus</li> <li>Proven ability to develop and manage pipeline and forecasting</li> <li>Experience with CRM systems</li> <li>Highly organized, with strong attention to detail</li> <li>Analytically driven with the ability to understand the difference between interesting and actionable data</li> <li>Collaborative team player and self-starter</li> <li>Excellent written and oral communication skills</li> <li>Ability to manage multiple priorities at the same time</li> <li>Growth mindset - desire to continue to improve, simplify, scale new and existing processes, and professional growth</li> <li>Intellectual curiosity and creativity in solving unique problems</li> </ul><h3>About <a href=\"https://himalayas.app/companies/cupix\">Cupix</a>\n</h3><p><a href=\"https://himalayas.app/companies/cupix\">Cupix</a> is a VC-backed fast-growing startup providing machine-vision based, end-to-end, SaaS products that can transform 360 photos taken by off-the-shelf 360 cameras to a virtual 3D space. Our products are being used by tens of thousands of users, including professional photographers, real-estate brokers, construction jobsite managers, and facility security officers worldwide. We have three offices in the Silicon Valley bay area, Dallas, TX, and Seoul, Korea.</p><h3>Vaccine Requirements:</h3><p><a href=\"https://himalayas.app/companies/cupix\">Cupix</a> Inc. has implemented a voluntary COVID-19 vaccination policy. We strongly encourage all employees to be fully vaccinated. Any not vaccinated employee must wear a mask when at a <a href=\"https://himalayas.app/companies/cupix\">Cupix</a> site or otherwise meet with other <a href=\"https://himalayas.app/companies/cupix\">Cupix</a> employees or customers. Additionally, certain local governments or <a href=\"https://himalayas.app/companies/cupix\">Cupix</a> customers may have vaccine requirements for some of our employees.</p><h3>Travel Requirements</h3><p>Under 50%<br>No Relocation Provided</p><h3>EEO Statement</h3><p><a href=\"https://himalayas.app/companies/cupix\">Cupix</a> Inc. is an Equal Opportunity Employer, and all qualified applicants will receive consideration for employment without regard to race, color, religion, sex, sexual orientation, gender identity, national origin, disability, veteran's status, or any other protected characteristic.</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+    "pubDate": 1797505319,
+    "expiryDate": 1802689318,
+    "applicationLink": "https://himalayas.app/companies/cupix/jobs/account-executive?utm_source=api",
+    "guid": "https://himalayas.app/companies/cupix/jobs/account-executive"
+   },
+   {
+    "title": "Senior Software Engineer",
+    "excerpt": "Why Join GEICO?  At GEICO, we offer a rewarding career where your ambitions are met with endless possibilities.",
+    "companyName": "GEICO",
+    "companySlug": "geico",
+    "companyLogo": "https://cdn-images.himalayas.app/4i48l7wldcxa93hbvd6zov853pcr",
+    "employmentType": "Full Time",
+    "minSalary": 75000,
+    "maxSalary": 230000,
+    "salaryPeriod": "annual",
+    "seniority": [
+     "Senior"
+    ],
+    "currency": "USD",
+    "locationRestrictions": [
+     "United States"
+    ],
+    "timezoneRestrictions": [
+     -10,
+     -9,
+     -8,
+     -7,
+     -6,
+     -5,
+     14
+    ],
+    "categories": [
+     "Software-Engineer",
+     "Full-Stack-Engineer",
+     "Backend-Engineer",
+     "Platform-Engineer"
+    ],
+    "parentCategories": [
+     "Developer"
+    ],
+    "description": "<h3>Why Join <a href=\"https://himalayas.app/companies/geico\">GEICO</a>?</h3><p>At <a href=\"https://himalayas.app/companies/geico\">GEICO</a>, we offer a rewarding career where your ambitions are met with endless possibilities.</p><p>Every day we honor our iconic brand by offering quality coverage to millions of customers and being there when they need us most. We thrive on relentless innovation to exceed our customers' expectations while making a real impact on local communities nationwide.</p><p>Founded in 1936, <a href=\"https://himalayas.app/companies/geico\">GEICO</a> is a member of the Berkshire Hathaway family of companies and one of the largest auto insurers in the United States. When you join our company, we want you to feel valued, supported, and proud to work here. That's why we offer the <a href=\"https://himalayas.app/companies/geico\">GEICO</a> Pledge: Great Company, Great Culture, Great Rewards, and Great Careers.</p><p>Our Senior engineers work to ship fast experiments, improve customer-facing UX, and evolve APIs and platform capabilities that other teams can build on. You will lead technical strategy and execution on initiatives that shorten the path from idea to production—including AI-assisted engineering, agents, and MCP integrations—while raising quality, reliability, and team velocity.</p><p>The ideal candidate brings strong software design judgment, hands-on delivery across web and API tiers, and curiosity about how modern AI tooling changes how we build and operate software.</p><p>Position Responsibilities</p><p>As a Senior Engineer, you will:</p><ul>\n<li>Drive rapid experimentation on front-end UX and API behavior: prototypes, A/B-friendly designs, incremental rollouts, and clear success metrics.</li>\n<li>Own and evolve REST/HTTP APIs (contracts, versioning, performance, observability) and partner with experience teams on integration patterns.</li>\n<li>Lead Agent AI and developer-experience initiatives: evaluate and adopt AI coding tools, design agents and MCP servers/tools that fit SDLC and production guardrails.</li>\n<li>Collaborate with product managers, designers, engineers, and stakeholders to prioritize high-impact changes and unblock delivery.</li>\n<li>Develop and execute a technical roadmap that increases delivery speed and unlocks new capabilities (feature flags, CI/CD, testing strategy).</li>\n<li>Be accountable for quality, usability, and performance of solutions you influence or deliver.</li>\n<li>Improve processes and standards within and across teams (reviews, incidents, postmortems, documentation).</li>\n<li>Contribute to cost, capacity, and operational discussions where they affect architecture and delivery.</li>\n</ul><p>You will work with a modern stack that may include object-oriented backends (e.g. Java, .NET), React front ends, Node services, SQL/NoSQL data stores, containers (Docker/Kubernetes), and cloud services (e.g. Azure). Exact languages are less important than depth in OO design and ability to move across the stack.</p><p>Qualifications</p><ul>\n<li>Demonstrated ability to design and run experiments (hypothesis, metrics, rollout/rollback) and influence product and engineering direction.</li>\n<li>Strong track record shipping user-visible UX improvements and API/platform changes in production.</li>\n<li>Experience with Agent AI in engineering: LLM-assisted development, building or integrating agents, MCP (or similar tool/protocol) design, prompts/guardrails, and safe patterns for production adjacency.</li>\n<li>Solid foundation in CS fundamentals (data structures, algorithms, distributed systems basics).</li>\n<li>Proficiency in object-oriented languages such as Java and/or .NET (C#); comfort reading and contributing across large codebases without being tied to one language.</li>\n<li>Hands-on experience with React and Node.js (or comparable SPA + JS/TS server ecosystem).</li>\n<li>Experience with microservices, extensible REST APIs, and architecture/design patterns (reliability, scaling, evolutionary design).</li>\n<li>Familiarity with continuous delivery, infrastructure as code, and SDLC tooling (source control, build/deploy, task tracking, observability).</li>\n<li>Experience with automated testing (unit, integration, end-to-end) and production monitoring/performance analysis.</li>\n<li>Ability to thrive in a fast-paced, high-ownership environment and communicate clearly with technical and non-technical partners.</li>\n<li>Bonus: experience transferring research or spikes into production; publications or internal tech leadership are a plus, not required.</li>\n</ul><p>Experience</p><ul>\n<li>5+ years professional software development, with meaningful ownership of APIs, web experiences, or platform work (not limited to a single specialty).</li>\n<li>3+ years influencing architecture and design across teams or domains.</li>\n<li>3+ years with modern frameworks and open-source ecosystems in production.</li>\n<li>4+ years with cloud platforms (Azure, AWS, GCP, or equivalent).</li>\n<li>5+ years in large-scale, mission-critical environments preferred.</li>\n<li>2+ years with AI-assisted development, agents, or integration tooling (MCP, plugins, internal copilots, etc.) preferred.</li>\n</ul><p>Education</p><p>Bachelor's degree in Computer Science, Information Systems, or equivalent education or work experience.</p><h3>Annual Salary</h3><p>$75,000.00 - $230,000.00</p><p>The above annual salary range is a general guideline. Multiple factors are taken into consideration to arrive at the final hourly rate/ annual salary to be offered to the selected candidate. Factors include, but are not limited to, the scope and responsibilities of the role, the selected candidate’s work experience, education and training, the work location as well as market and business considerations.</p><p><a href=\"https://himalayas.app/companies/geico\">GEICO</a> will consider sponsoring a new qualified applicant for employment authorization for this position.</p><h3>The <a href=\"https://himalayas.app/companies/geico\">GEICO</a> Pledge:</h3><p><strong>Great Company:</strong> Protecting customers through life’s twists and turns with innovation and integrity.</p><p><strong>Great Careers:</strong> Personalized development programs, mentorship, and certification assistance.</p><p><strong>Great Culture:</strong> Inclusive and collaborative culture rooted in shared success.</p><p><strong>Great Rewards:</strong> Competitive pay, benefits, and flexibility to support your well-being and future.</p><p>The equal employment opportunity policy of the <a href=\"https://himalayas.app/companies/geico\">GEICO</a> Companies provides for a fair and equal employment opportunity for all associates and job applicants regardless of race, color, religious creed, national origin, ancestry, age, gender, pregnancy, sexual orientation, gender identity, marital status, familial status, disability or genetic information, in compliance with applicable federal, state and local law. <a href=\"https://himalayas.app/companies/geico\">GEICO</a> hires and promotes individuals solely on the basis of their qualifications for the job to be filled.</p><p><a href=\"https://himalayas.app/companies/geico\">GEICO</a> reasonably accommodates qualified individuals with disabilities to enable them to receive equal employment opportunity and/or perform the essential functions of the job, unless the accommodation would impose an undue hardship to the Company. This applies to all applicants and associates. <a href=\"https://himalayas.app/companies/geico\">GEICO</a> also provides a work environment in which each associate is able to be productive and work to the best of their ability. We do not condone or tolerate an atmosphere of intimidation or harassment. We expect and require the cooperation of all associates in maintaining an atmosphere free from discrimination and harassment with mutual respect by and for all associates and applicants.</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+    "pubDate": 1797505215,
+    "expiryDate": 1802689215,
+    "applicationLink": "https://himalayas.app/companies/geico/jobs/senior-software-engineer?utm_source=api",
+    "guid": "https://himalayas.app/companies/geico/jobs/senior-software-engineer"
+   },
+   {
+    "title": "2026-7854 Software Engineer (Mid Shift)",
+    "excerpt": "Schedule: Mid Shift The Position: The Software Engineer will play a critical role in the design, development, and operationalization of predictive analytics platforms and analytical applications supporting enterprise-wide insurance analytics initiatives.",
+    "companyName": "Arch Global Services (Philippines) Inc.",
+    "companySlug": "agsi",
+    "companyLogo": "",
+    "employmentType": "Full Time",
+    "minSalary": null,
+    "maxSalary": null,
+    "salaryPeriod": "annual",
+    "seniority": [
+     "Senior"
+    ],
+    "currency": null,
+    "locationRestrictions": [
+     "Philippines"
+    ],
+    "timezoneRestrictions": [
+     8
+    ],
+    "categories": [
+     "Software-Engineer",
+     "Backend-Engineering",
+     "Cloud-Engineer",
+     "API-Development",
+     "Analytics-Engineering"
+    ],
+    "parentCategories": [
+     "Developer"
+    ],
+    "description": "<p>Schedule: Mid Shift</p><h3>The Position:</h3><p>The Software Engineer will play a critical role in the design, development, and operationalization of predictive analytics platforms and analytical applications supporting enterprise-wide insurance analytics initiatives.</p><p>This role sits within the Strategic Analytics function and is responsible not only for hands-on engineering delivery, but also for technical leadership, solution design, code quality governance, and cross-functional collaboration with data scientists, actuaries, product owners, and business stakeholders across global teams.</p><p>The position requires deep expertise in Python-based backend development, API-driven architectures, and Azure cloud services, with the ability to guide technical decisions in a fast-evolving analytics and cloud environment. The Software Engineer is expected to mentor engineers, influence architectural direction, and ensure production stability of analytics-enabled applications.</p><h3>Job Responsibilities:</h3><h3>Technical Leadership &amp; Architecture</h3><ul><li>Serve as a technical lead for analytics-enabled applications, APIs, and backend services supporting predictive models and analytical tools.</li></ul><ul><li>Contribute to solution architecture, design standards, and best practices for scalable, cloud-native analytics platforms.</li></ul><ul><li>Evaluate, recommend, and implement new technologies and frameworks aligned with Azure and analytics modernization initiatives.</li></ul><ul><li>Ensure adherence to secure coding standards, performance benchmarks, and enterprise engineering guidelines.</li></ul><h3>Software Development &amp; Engineering</h3><ul>\n<li>Design, develop, and maintain Python-based backend services supporting analytical models and data-driven applications.</li>\n<li>Lead the development and integration of RESTful APIs, ensuring reliability, scalability, and test coverage.</li>\n</ul><ul><li>Build and support applications leveraging Azure Functions, Azure Container Apps, Blob Storage, and Azure SQL.</li></ul><ul><li>Ensure high-quality code through code reviews, unit testing, and technical documentation.</li></ul><h3>DevOps, Cloud &amp; Automation</h3><ul><li>Lead and improve CI/CD pipelines using Azure DevOps to enable automated testing, deployment, and monitoring.</li></ul><ul><li>Collaborate with DevOps and platform teams to optimize cloud resource utilization, cost efficiency, and system resilience.</li></ul><ul><li>Support production releases, incident response, root-cause analysis, and continuous improvement initiatives.</li></ul><h3>Application Support &amp; Operations</h3><ul><li>Provide Level 3 application support for analytics platforms, including issue investigation, resolution, and post-incident reviews.</li></ul><ul><li>Proactively identify risks and performance bottlenecks and escalate critical issues when required.</li></ul><ul><li>Partner with business and analytics stakeholders to ensure solutions meet functional and operational requirements.</li></ul><h3>Collaboration &amp; People Development</h3><ul><li>Mentor and coach junior and mid-level engineers, fostering technical growth and engineering discipline.</li></ul><ul><li>Work closely with data scientists, actuaries, product owners, and global technology teams to translate analytical requirements into production-ready solutions.</li></ul><ul><li>Act as a technical point of contact for analytics engineering initiatives within the region.</li></ul><h3>Required Skills:</h3><ul><li>8–12 years of professional experience in software engineering, backend development, or analytics platforms</li></ul><ul><li>Strong, hands-on expertise in Python development for enterprise-grade applications</li></ul><ul><li>Proven experience building and consuming RESTful APIs</li></ul><ul><li>Experience with cloud-native and serverless architectures, preferably in Microsoft Azure</li></ul><ul><li>Solid experience with SQL and data warehouse platforms (Azure SQL, Snowflake, or equivalent)</li></ul><ul><li>Demonstrated experience supporting production systems and user-facing applications</li></ul><ul><li>Strong analytical, problem-solving, and debugging skills</li></ul><ul><li>Excellent communication skills, with the ability to collaborate across technical and non-technical teams</li></ul><h3>Technical Skills: Required (R) / Optional (O)</h3><p>Python R</p><p>Application Development and Support Experience R</p><p>API Development (REST) R</p><p>Cloud/Container/Serverless Technologies R</p><p>Azure Functions, Container Apps, Storage, SQL R</p><p>CI/CD (Azure DevOps or equivalent) R</p><p>Unit Testing &amp; Code Quality Practices R</p><p>Design &amp; Architecture O</p><p>Monitoring Tools (Dynatrace, Splunk, Azure Insights) O</p><ul>\n<li>Bachelor’s degree in Computer Science, Information Technology, Data Analytics, or a related field</li>\n<li>Equivalent professional experience may be considered in lieu of formal education</li>\n</ul><p>AGSI was incorporated in April 2016. We are committed to supporting the goals of Arch divisions through exceptional service delivery. We pride ourselves on maintaining flexibility and responsiveness to adapt to business unit and industry demands while focusing on sound project management. We are dedicated to growing and developing our employees as we build strong teams with strategic leadership.</p><p>Originally posted on <a href=\"https://himalayas.app\">Himalayas</a></p>",
+    "pubDate": 1797505199,
+    "expiryDate": 1802689198,
+    "applicationLink": "https://himalayas.app/companies/agsi/jobs/2026-7854-software-engineer-mid-shift?utm_source=api",
+    "guid": "https://himalayas.app/companies/agsi/jobs/2026-7854-software-engineer-mid-shift"
+   }
+  ]
+ }
+}

@@ -2572,5 +2572,203 @@
   "reason": "no board name and no domain evidence",
   "jobs_total": 39,
   "data_ai_yes": 14
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:veo.com",
+  "name": "Veo Technologies",
+  "ats": "lever",
+  "slug": "veo",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 24,
+  "data_ai_yes": 2
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:healx.ai",
+  "name": "Healx",
+  "ats": "lever",
+  "slug": "healx",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 1,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:tines.com",
+  "name": "Tines",
+  "ats": "greenhouse",
+  "slug": "tines",
+  "board_name": "Tines",
+  "identity": "needs_review",
+  "reason": "board name 'Tines' matches a short name; no domain evidence",
+  "jobs_total": 36,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:tiki.vn",
+  "name": "TIKI",
+  "ats": "personio",
+  "slug": "tiki",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 3,
+  "data_ai_yes": 1
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:searce.com",
+  "name": "Searce Inc",
+  "ats": "greenhouse",
+  "slug": "searceinc",
+  "board_name": "Searce Inc.",
+  "identity": "needs_review",
+  "reason": "board name 'Searce Inc.' matches a short name; no domain evidence",
+  "jobs_total": 1,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:sensei.tech",
+  "name": "Sensei",
+  "ats": "greenhouse",
+  "slug": "sensei",
+  "board_name": "Sensei Wellness Holdings Inc.,",
+  "identity": "needs_review",
+  "reason": "board name 'Sensei Wellness Holdings Inc.,' matches a short name; no domain evidence",
+  "jobs_total": 6,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:vivacitylabs.com",
+  "name": "VivaCity",
+  "ats": "lever",
+  "slug": "vivacitylabs",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 0,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:mimicalab.com",
+  "name": "Mimica",
+  "ats": "ashby",
+  "slug": "mimica",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 16,
+  "data_ai_yes": 2
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:sumup.co.uk",
+  "name": "SumUp",
+  "ats": "greenhouse",
+  "slug": "sumup",
+  "board_name": "SumUp",
+  "identity": "needs_review",
+  "reason": "board name 'SumUp' matches a short name; no domain evidence",
+  "jobs_total": 325,
+  "data_ai_yes": 2
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:seldon.io",
+  "name": "Seldon",
+  "ats": "ashby",
+  "slug": "seldon",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 4,
+  "data_ai_yes": 1
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:meetcleo.com",
+  "name": "Cleo",
+  "ats": "greenhouse",
+  "slug": "cleo",
+  "board_name": "Cleo (US) ",
+  "identity": "needs_review",
+  "reason": "board name 'Cleo (US)' matches a short name; no domain evidence",
+  "jobs_total": 11,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:carbonhealth.com",
+  "name": "Carbon Health",
+  "ats": "ashby",
+  "slug": "carbonhealth",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 0,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:quibim.com",
+  "name": "Quibim",
+  "ats": "personio",
+  "slug": "quibim",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 2,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:siftstack.com",
+  "name": "Sift",
+  "ats": "ashby",
+  "slug": "sift",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 6,
+  "data_ai_yes": 1
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:gamma.site",
+  "name": "Gtb AI",
+  "ats": "ashby",
+  "slug": "gamma",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 18,
+  "data_ai_yes": 1
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:tala.co",
+  "name": "Tala",
+  "ats": "lever",
+  "slug": "tala",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 8,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:jobandtalent.com",
+  "name": "Job&Talent",
+  "ats": "lever",
+  "slug": "jobandtalent",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 30,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:maya.ph",
+  "name": "Maya",
+  "ats": "lever",
+  "slug": "maya",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 5,
+  "data_ai_yes": 0
  }
 ]

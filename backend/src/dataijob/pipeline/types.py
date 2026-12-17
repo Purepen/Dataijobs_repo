@@ -44,7 +44,7 @@ def listed_at(posted: datetime | None, first_seen: datetime, first_fetch: bool) 
 
 @dataclass
 class Candidate:
-    company_id: int
+    company_id: int | None              # None for aggregator jobs
     company_name: str
     ats: str
     slug: str
@@ -54,6 +54,8 @@ class Candidate:
     rule_role: str | None
     seniority: str
     label: classify_llm.Label | None = None
+    content_policy: str = "full"        # "snippet" for aggregator jobs (D10)
+    source_key: str | None = None       # aggregator key ("himalayas"); None = company ATS feed
 
 @dataclass
 class RunStats:

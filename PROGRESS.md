@@ -456,7 +456,48 @@ after adding DNS retries: `ottonova` → **found**; `adverity` → not_found. Th
 include other such false negatives. Fix: `sources/http.get_resolving` retries temporary DNS failures (3 s, 6 s, 12 s) for
 every fetcher; Personio uses it before concluding a TLD is absent (tests added).
 
-**Decision (user, 2026-12-17): move to Day 8.** Day 7 left open, recorded as DEFERRED (not done): 7.2 Workable
+**Decision (user, 2026-12-17): move to Day 8.** (Day 8 entry below.) Day 7 left open, recorded as DEFERRED (not done): 7.2 Workable
 remainder (~3,100 CC boards; Workable allows ~1 request / 4 s), 7.3 lists (~1,400 of 1,917 left; ~12/min with
 Teamtailor/Recruitee serialised), 7.4 (full run + region report — after Day 8 so it includes aggregator jobs).
 Registry at this point: 2,264 active / 6,547 watchlist.
+
+## Day 8 — Keyless aggregators — 2026-12-17 — 8.1, 8.2, 8.3 passed; 8.4 pending (combined with 7.4)
+
+User: "while the rest of day 7 test runs, lets quickly finish day 8". List chunks kept running in the background
+(lists chunk 3 after the DNS fix: full 20 min, 1 error, 75 boards found; registry 2,326 active).
+
+**8.1 Terms review — passed.** Pages read by fetch for all 14 job_search aggregators; verbatim quotes, URLs and
+decisions in `backend/data/aggregator_terms.md`. **allow:** himalayas ("You can show the jobs on your own job board, site
+or app without asking us first."; credit + link; never pass on to other boards/Google Jobs; remove expired; ≤ 60/min),
+remoteok ("Please link back (with follow, and without nofollow!) to the URL on Remote OK and mention Remote OK as a
+source"). **undecided (user):** remotive ("Please do not submit Remotive jobs to third Party websites …"). **deny:**
+4dayweek ("do not use the Results to build, train or populate a competing job board"), hn_whos_hiring; unreadable →
+deny: weworkremotely, jobicy, techcabal (403), workingnomads, landing_jobs (404), hotnigerianjobs (302→404), arbeitnow
+(DNS failure while fetching); unclear → deny: arbeitsagentur (no official API), myjobmag (no listing clause).
+Migration 005: `sources` rows with `terms_decision`, `link_follow` (true only for remoteok), `jobs.expires_at`.
+
+**8.2 Port allowed aggregators — passed.** `sources/aggregators/{himalayas,remoteok}.py` (new package layout), captured
+fixtures (2026-12-17), `tests/test_aggregators.py`: one test per enabled source + "only terms-approved sources are
+registered" + Remote OK shape change → FetchError (not empty). Remote OK: element 0 (legal) skipped; job URL = the
+Remote OK page (link-back). Himalayas: cursor paging ("Cursor pagination is now available and is the preferred way").
+Found live: Himalayas caps `limit` at 20 (asked 100, response echoed 20) — first live run silently got 400 jobs, not 2,000.
+Fixed: 20 per page, target 2,000, ≤ 120 pages, 1.1 s apart; a page-size change at the source is now printed.
+
+**8.3 Cross-source dedupe — passed.** Aggregator jobs stored as `snippet` (≤ 300 chars), `company_id` NULL,
+`source` = aggregator key. The company's own board wins in both orders: ATS first → aggregator row duplicate; aggregator
+first → the later ATS job becomes the active row and the aggregator row is demoted (`replaced_aggregator_copy`).
+Source expiry: already-expired postings never stored; stored ones expire once `expires_at` passes (a separate expiry
+parser — `dates.parse` rejects dates > 2 days ahead, which would have meant Himalayas jobs never expire). A failing
+aggregator expires nothing (D12). 5 new pipeline tests (test DB); `sources` truncated in the test fixture so no test can
+reach a real aggregator. Mutation: takeover disabled → `test_aggregator_first_then_company_posting_takes_over` FAILED;
+restored. Suite: **329 passed, 1 skipped**.
+
+**8.4 Full run with aggregators — PENDING (same run as 7.4, when on power).** Live aggregators-only runs
+(`pipeline --once --aggregators-only`, new flag; company jobs untouched because expiry only applies to fetched sources):
+run 8 (before the page-size fix) fetched 500 → 27 stored; run 9: himalayas fetched 2,000 → 85 stored, **10
+duplicates** of existing jobs; remoteok 100 fetched → 0 new (4 seen). 0 unhandled exceptions. The full
+registry + aggregators run (30–60 min, ~$1–2 LLM) closes 8.4 and 7.4 together.
+
+Front-end obligations recorded for Day 10–11: aggregator jobs show "via Himalayas" / "via Remote OK" with a link to the
+source job; Remote OK links WITHOUT nofollow (`sources.link_follow`); no JobPosting markup for snippet jobs (D11 and both
+sources' terms); no Remote OK logo.
