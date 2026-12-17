@@ -159,6 +159,10 @@ Never report a result that was not observed. Never weaken a test to make it gree
 Pace: work a stage, show the Check output, commit, continue; stop at each day boundary to write the PROGRESS entry.
 Network-heavy jobs run as time-boxed, resumable chunks, one at a time (D21). On "@pause@" everything stops at once and
 the PROGRESS entry records exactly what is saved and how to resume — a paused stage is "paused", not "failed".
+**The HANDOFF section at the top of PROGRESS.md is always current.** The context can be cleared or compacted at any
+moment without warning, so it is rewritten in place after every stage boundary, user decision, discovered quirk, and
+before any long or background job (what is running, how to check, stop and resume it) — never only when a clear is
+announced.
 
 ---
 
