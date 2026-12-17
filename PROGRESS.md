@@ -30,15 +30,16 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 12 | 12.1 passed on a 15-company clean install; 12.2, 12.3, 12.5 passed; 12.4 gate passed, no keyed source built (no keys) |
 | **Next (on power, one batch)** | `docker compose up -d --build` (worker 30-min refresh + frontend container) → observe 10.4 (a new job at the top within 5 min); Workable remainder `probe --source cc` + `probe --source lists` (116 retries), reverify, promote; full run → `scripts/region_report.py` (7.4) + 8.4 check; `python -m dataijob.discovery.logos --keep-awake`. Then: domain + hosting (user), Rich Results Test, PageSpeed on the real host |
 
-### State on 2026-12-17 (SQL on the dev DB)
-- jobs: **1,744 active** (1,632 company ATS `full`, 112 aggregator `snippet`), 341 duplicate.
-- companies: **2,326 active**, 6,554 watchlist; **2,027 active companies have never been fetched** (the next full run is their
+### State on 2026-12-18 (SQL on the dev DB, after run 10)
+- jobs: **1,841 active** (1,632 company ATS `full`, 209 aggregator `snippet`), 345 duplicate, 0 expired.
+- companies: **2,725 active**, 8,287 watchlist; **2,426 active companies never fetched** (the next full run is their
   first fetch → undated jobs get `listed_at` NULL by design, D7).
-- discovery_state: cc 8,705 (found 7,079), lists 950 (found 291, error 103), seed 371, yc 2,975.
-- runs: last id 9 (run 4 marked interrupted; run 7 interrupted for low battery, its 310 first-fetch markers reset).
-- LLM ledger (claude-haiku-5-5): 2026-12-16 454 calls, 2026-12-17 40 calls; cache 2,520 rows; cap 3,500/day.
-- migrations 001–005 applied. Enabled sources: himalayas, remoteok. Docker: **only `dataijob-postgres-1` running; the
-  `worker` service is STOPPED** (user's battery pause) — `docker compose start worker` to resume 6-hourly runs.
+- company_logos: 25 ok of 45 checked (sample only; full fetch pending).
+- runs: last id 10 (run 10 = aggregators-only, 98 new jobs). Migrations up to `008_source_health.sql`. `.env` REFRESH_HOURS=0.5.
+- Docker (dev project `dataijob`): `postgres` + `api` running; **`worker` STOPPED** (starts with the on-power batch);
+  `frontend` service defined, not started (a local `npm run start` serves :3000 when needed). The e2e test project
+  `dataijob-e2e` was removed with its volume.
+- LLM: claude-haiku-5-5, cap 3,500/day; a clean install has an empty cache (its first full run costs ≈ $1–2).
 
 ### Exact commands (run from `backend/`, Git Bash; quote paths — "My files" has a space)
 - Tests: `uv run pytest -q` → expect **329 passed, 1 skipped** (~45 s). Pipeline tests use the separate DB `dataijob_test`.
