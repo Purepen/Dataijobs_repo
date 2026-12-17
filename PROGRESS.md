@@ -15,16 +15,91 @@ Each entry answers, for the stages that carried real risk:
 
 A stage that failed is recorded as failed. It does not roll forward.
 
-## Status
+## HANDOFF — read this first (written 2026-12-17 before the user cleared the context)
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). **Day 7R (package refactor) complete.** Order (D20, changed 2026-12-17): **chronological** — finish Day 7 (7.2/7.3 chunks, then 7.4), then Day 8, 9 … Worker still stopped (user's battery pause).
+### Where the build is
+| Day | State |
+|---|---|
+| 1–3, 5 | complete |
+| 4 | 4.1, 4.2, 4.3a, 4.3b, 4.4 passed; **4.3c not passed — user moved past it** (golden v2 was labelled by Claude, not the user; recall-first bar D15b not met: prompt v3 precision 90.1 %, role 87.7 %, recall 86.9 %) |
+| 6 | 6.1, 6.3, 6.4 passed; **6.2 partial** (YC 2,975 / 4,409 probed) |
+| 7R | package refactor complete |
+| 7 | 7.1 passed (Lever caveat); **7.2 partial** (Common Crawl: everything except **3,146 Workable** + 20 Teamtailor/Recruitee slugs; deferred — Workable allows ~1 request / 4 s, ~3.5 h); **7.3 partial** (lists: **967 never probed + 103 in error**); **7.4 not done** |
+| 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
+| **Next** | User wants Day 9 next on a fresh context. Before or alongside it: finish 7.3 chunks, then ONE full run (closes 7.4 + 8.4) when the laptop is on power. Workable/YC remainders are optional long runs. |
 
-Waiting on the user:
-- Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
-- Repo `https://github.com/Purepen/Dataijobs_repo.git` added as `origin`, **not pushed**. User asked (2026-12-15) to make it private; Claude cannot (no `gh`, no token). Re-checked at end of Day 3: page still returns HTTP 200 without login = still public. Push only after it returns 404.
-- ~~`ANTHROPIC_API_KEY` for Day 4~~ — present in `.env` (length checked only; not yet used in a call).
-- Review the golden set at 3.5.
-- Adzuna / Careerjet / Jooble keys for 12.4 (optional; skipped if absent).
+### State on 2026-12-17 (SQL on the dev DB)
+- jobs: **1,744 active** (1,632 company ATS `full`, 112 aggregator `snippet`), 341 duplicate.
+- companies: **2,326 active**, 6,554 watchlist; **2,027 active companies have never been fetched** (the next full run is their
+  first fetch → undated jobs get `listed_at` NULL by design, D7).
+- discovery_state: cc 8,705 (found 7,079), lists 950 (found 291, error 103), seed 371, yc 2,975.
+- runs: last id 9 (run 4 marked interrupted; run 7 interrupted for low battery, its 310 first-fetch markers reset).
+- LLM ledger (claude-haiku-5-5): 2026-12-16 454 calls, 2026-12-17 40 calls; cache 2,520 rows; cap 3,500/day.
+- migrations 001–005 applied. Enabled sources: himalayas, remoteok. Docker: **only `dataijob-postgres-1` running; the
+  `worker` service is STOPPED** (user's battery pause) — `docker compose start worker` to resume 6-hourly runs.
+
+### Exact commands (run from `backend/`, Git Bash; quote paths — "My files" has a space)
+- Tests: `uv run pytest -q` → expect **329 passed, 1 skipped** (~45 s). Pipeline tests use the separate DB `dataijob_test`.
+- Lint for undefined names: `uvx ruff check --select F src scripts tests`
+- List chunk (7.3): `uv run python -m dataijob.discovery.probe --source lists --keep-awake --max-minutes 20 --workers 24`
+- Common Crawl remainder (7.2): `uv run python -m dataijob.discovery.probe --source cc --keep-awake --max-minutes 20`
+- YC remainder (6.2): `uv run python -m dataijob.discovery.probe --source yc --keep-awake --max-minutes 20`
+- After any probe chunk: `uv run python -m dataijob.discovery.reverify` then `uv run python -m dataijob.discovery.promote`
+- Full run (7.4 + 8.4), through the worker lock so it can't double-run:
+  `uv run python -c "from dataijob.discovery.pacing import keep_awake; keep_awake(); from dataijob.worker import run_locked; run_locked('manual')"`
+  then 7.4's region report (SQL on `jobs.regions` of active jobs; flag regions < 50 jobs) — not written yet.
+- Aggregators only (quick live check): `uv run python -m dataijob.pipeline --once --aggregators-only`
+- Migrations: `uv run python -m dataijob.db migrate`. Taxonomy JSON for the web: `uv run python -m dataijob.taxonomy --export > ../web/src/taxonomy.json`
+
+### How to work with this user (standing instructions)
+- **"@pause@" / "pause"** → stop every process I started at once, fix half-written state, log, commit, start nothing.
+- Laptop on weak battery: long network work runs in **20-minute chunks**, one network-heavy job at a time, with keep-awake.
+- **Always check for silent failures**: the probe has a watchdog (stops on 3 min without saves or > 30 % errors in the
+  last 40); check early health ~3 min into any long job; never wait for a chunk that may have failed silently.
+- Explain in plain language; tables are welcome. Ask before outward-facing actions. Pushing to GitHub is approved
+  (the user said "save it in the github"); the repo is PUBLIC by the user's choice ("forget about the public repo issue").
+- Website work: load the **unvibe** skill first (D19). Promotion carousels: **flyer-carousel** skill (uses `toapi` in `.env`).
+
+### This machine and network (learned the hard way)
+- Windows 11, Git Bash + PowerShell. Python 3.12, uv 0.9.25, Node 24, Docker Desktop (must be running), `gh` NOT installed.
+- DB: Docker Postgres 17 on **127.0.0.1:5433** (5432 is a local PostgreSQL install). Use 127.0.0.1, not localhost (2.1 s
+  vs 0.03 s per connect). `.env` holds DATABASE_URL, POSTGRES_PASSWORD, ANTHROPIC_API_KEY, LLM_DAILY_CAP=3500,
+  REFRESH_HOURS=6, `toapi` — **never print `.env` values**.
+- Network is slow (1–1.5 s per request) and **DNS is flaky**: Windows `getaddrinfo` [Errno 11002] = temporary; fixed by
+  `sources/http.get_resolving` retries. Personio once gave false "not found" from this (ottonova is live).
+- Docker Desktop's VM DNS sometimes fails image builds ("lookup registry-1.docker.io: no such host") → just retry.
+- The PC **sleeps** when idle on battery → long runs must use `--keep-awake` (released when the process ends).
+- Each new TLS connection used to reload the CA bundle (~1.7 s CPU) → one shared SSL context in `sources/http.py`.
+- Host behaviour: Workable 429s with `Retry-After: 0` → 1 request at a time, ≥ 4 s apart, excluded from name-guess probing;
+  Teamtailor/Recruitee drop connections under bursts → 1 at a time, 0.5 s, ≤ 2 slug guesses; Personio 2 at a time;
+  Himalayas caps `limit` at 20 per page; `jobs.lever.co` is absent from Common Crawl (3 crawls checked);
+  Common Crawl CDX API returns 504 → the Parquet index via DuckDB works.
+
+### Code map (backend/src/dataijob, D22)
+`core/` config, db, dates, taxonomy · `sources/` http (session, retries), types (RawJob, FetchResult), `ats/<vendor>.py`
+×8 + detail, `aggregators/` himalayas, remoteok · `normalise/` location, description, salary · `classify/` rules,
+prompts (v1–v3; **v3 active**, PROMPT_VERSION in the cache key), ledger, llm (`claude-haiku-5-5`) · `pipeline/` types,
+collect (+ aggregators), label, store (company board beats aggregator copy), expire, run, worker · `discovery/` pacing,
+candidates, probe (watchdog, `--max-minutes`), verify, reverify, promote, common_crawl, lists. Old module paths
+(`dataijob.config`, `.worker`, `.classify_llm` …) are aliases that ARE the new modules.
+
+### Data files (backend/data)
+`companies.json` (regenerated by `promote` from the table — never by `scripts/seed_registry.py`, which rewrites it with
+the 371 seed) · `golden_titles_reviewed.csv` (user-reviewed, dev set) · `golden_v2.csv` (labelled by Claude per its row 1
+note) · `eval_*.json` · `cc_slugs_CC-MAIN-2026-47.json` · `discovery_review.json` (252 boards for a human look) ·
+`aggregator_terms.md` (quotes + decisions) · `GOLDEN_REVIEW.md`, `GOLDEN_V2_REVIEW.md`.
+
+### Open items for the user
+- **Remotive**: terms say "do not submit Remotive jobs to third Party websites" → disabled; recommended: leave off or ask them.
+- 252 boards in `discovery_review.json` (optional review). Rotate the `toapi` key (exposed on 2026-12-15). Adzuna /
+  Careerjet / Jooble keys for 12.4 (optional).
+
+### Known gaps / things that will bite later
+- Common Crawl boards on Ashby/Lever/Personio are **named by slug** (e.g. "openai") — fix display names before Day 10.
+- Website obligations (Day 10–11): aggregator jobs show "via Himalayas" / "via Remote OK" + link; Remote OK links WITHOUT
+  nofollow (`sources.link_follow`); no JobPosting markup on snippet jobs; no Remote OK logo.
+- The full run will send the new companies' unclear titles to Claude: estimate ~$1–2; cap 3,500 calls/day.
+- Classifier has no independent acceptance test (PLAN "Risks carried knowingly").
 
 ## Planning — 2026-12-15
 

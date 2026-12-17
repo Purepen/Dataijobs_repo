@@ -23,7 +23,8 @@ If this session has no context, paste this and stop:
     10, 11, 12 (7R refactor already done). Long network jobs run in
     time-boxed chunks (D21) when the laptop is on power. If the user writes "@pause@": stop everything at once, keep
     state consistent, log it, start nothing new.
-    Check PROGRESS.md for the last completed stage, tell me which stage is
+    Read the HANDOFF section at the top of PROGRESS.md first (state,
+    commands, machine quirks, open items). Then tell me which stage is
     next and whether any stage is recorded as failed, then stop.
 
 ## Context
