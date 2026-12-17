@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 import requests
 
-from ..http import TIMEOUT_S
+from ..http import TIMEOUT_S, get_resolving
 from ..types import FetchError, FetchResult, RawJob
 from ._common import _join, _result
 
@@ -15,9 +15,9 @@ def personio(slug: str, s) -> FetchResult:
     for tld in ("com", "de"):
         url = f"https://{slug}.jobs.personio.{tld}/xml"
         try:
-            r = s.get(url, timeout=TIMEOUT_S, allow_redirects=False)
+            r = get_resolving(s, url, timeout=TIMEOUT_S, allow_redirects=False)
         except requests.ConnectionError:
-            continue                                            # host does not resolve on this TLD
+            continue        # host does not resolve on this TLD, even after the temporary-DNS retries
         except requests.RequestException as e:
             raise FetchError(f"{url}: {type(e).__name__}: {e}")
         if r.status_code != 200 or not r.text.lstrip().startswith("<?xml"):

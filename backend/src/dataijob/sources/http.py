@@ -47,12 +47,33 @@ RETRIES_429 = 5                 # rate limits get more patience than other error
 
 MAX_RETRY_AFTER_S = 30
 
+DNS_RETRY_WAITS = (3, 6, 12)    # seconds; Windows getaddrinfo [Errno 11002] = TEMPORARY failure ("try again")
+
+
+def is_dns_failure(exc: Exception) -> bool:
+    """Name resolution failed. On this machine it is mostly transient under load (2026-12-17: 100+ list probes failed
+    with 11002 on teamtailor/recruitee subdomains that resolve fine one at a time)."""
+    text = repr(exc)
+    return "NameResolutionError" in text or "getaddrinfo failed" in text or "Failed to resolve" in text
+
+
+def get_resolving(s, url: str, **kw):
+    """session.get that retries temporary DNS failures with back-off; other errors propagate unchanged."""
+    for wait in (*DNS_RETRY_WAITS, None):
+        try:
+            return s.get(url, **kw)
+        except requests.ConnectionError as e:
+            if wait is None or not is_dns_failure(e):
+                raise
+            time.sleep(wait)
+
+
 def _get(s, url: str, *, allow_redirects: bool = True):
     """200 -> response; 404 -> _NotFound; 429 -> wait Retry-After (capped) and retry; else retried, then FetchError."""
     last, attempt, limited = None, 0, 0
     while True:
         try:
-            r = s.get(url, timeout=TIMEOUT_S, allow_redirects=allow_redirects)
+            r = get_resolving(s, url, timeout=TIMEOUT_S, allow_redirects=allow_redirects)
         except requests.RequestException as e:
             last, wait = f"{type(e).__name__}: {e}", 1.5 * (attempt + 1)
         else:

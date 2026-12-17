@@ -23,11 +23,11 @@ ORDERS = {
 _sem = {a: threading.Semaphore(HOST_CONCURRENCY) for a in ORDERS["jobsearch"]}
 
 _sem = {**_sem, "workable": threading.Semaphore(1),  # Workable rate-limits hard (30 x HTTP 429 in the first seed run)
-        "teamtailor": threading.Semaphore(2),
+        "teamtailor": threading.Semaphore(1),
         "personio": threading.Semaphore(2),
-        "recruitee": threading.Semaphore(2)}         # 44 connection drops at 5 (Common Crawl chunk 2, 2026-12-17)          # Personio refused connections at 5 (Common Crawl run, 2026-12-17)
+        "recruitee": threading.Semaphore(1)}         # 44 connection drops at 5 (Common Crawl chunk 2, 2026-12-17)          # Personio refused connections at 5 (Common Crawl run, 2026-12-17)
 
-MIN_GAP_S = {"workable": 4.0, "teamtailor": 0.15, "personio": 0.25, "recruitee": 0.15}    # minimum seconds between requests to these hosts
+MIN_GAP_S = {"workable": 4.0, "teamtailor": 0.5, "personio": 0.25, "recruitee": 0.5}    # minimum seconds between requests to these hosts
 
 _last: dict[str, float] = {}
 

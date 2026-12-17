@@ -88,6 +88,11 @@ def board_page(a: str, slug: str) -> str:
             continue
     return ""
 
+# Subdomain ATS that drop connections under load: at most 2 slug guesses each (lists chunk 1, 2026-12-17: watchdog
+# stopped at 14 errors / 40, mostly teamtailor + recruitee ConnectionError). They still gave ~11 % of list finds.
+LIGHT_ATS = {"teamtailor", "recruitee"}
+
+
 def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
     """shuffle: a per-candidate order (seeded by its key, so reruns are reproducible). Without it every worker queued
     on the first ATS's 3 slots (YC run, 2026-12-16: ~20 candidates/min while Ashby answered in 7 s)."""
@@ -104,13 +109,16 @@ def probe(c: dict, order: list[str], shuffle: bool = False) -> dict:
         else:
             slugs = sr_variants(c["name"], c.get("hints", [])) if a == "smartrecruiters" else \
                 variants(c["name"], c.get("domain"), c.get("hints", []))
+            if a in LIGHT_ATS and len(slugs) > 2:
+                slugs = [slugs[0], slugs[-1]]           # first guess (hint or plain name) + the website-domain label
         for slug in slugs:
             try:
                 with _sem[a]:
                     _pace(a)
                     res = ats.fetch(a, slug, _session())
             except ats.FetchError as e:
-                errors.append(str(e)[:150])
+                msg = str(e)                                # keep the END too: the root cause ("Caused by …") is there
+                errors.append(msg if len(msg) <= 300 else msg[:100] + " … " + msg[-200:])
                 continue
             if res.status == "found":
                 found = (a, slug, res.jobs)

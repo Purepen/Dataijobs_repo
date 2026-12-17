@@ -2528,5 +2528,49 @@
   "reason": "no board name and no domain evidence",
   "jobs_total": 45,
   "data_ai_yes": 3
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:vay.io",
+  "name": "Vay",
+  "ats": "greenhouse",
+  "slug": "vay",
+  "board_name": "Vay",
+  "identity": "needs_review",
+  "reason": "board name 'Vay' matches a short name; no domain evidence",
+  "jobs_total": 18,
+  "data_ai_yes": 1
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:nyris.io",
+  "name": "nyris GmbH",
+  "ats": "personio",
+  "slug": "nyris",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 0,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:bold.co",
+  "name": "Bold",
+  "ats": "greenhouse",
+  "slug": "bold",
+  "board_name": "Bold Careers",
+  "identity": "needs_review",
+  "reason": "board name 'Bold Careers' matches a short name; no domain evidence",
+  "jobs_total": 1,
+  "data_ai_yes": 0
+ },
+ {
+  "key": "list:awesome-machine-learning-startups:brainco.tech",
+  "name": "BrainCo Inc",
+  "ats": "ashby",
+  "slug": "brainco",
+  "board_name": null,
+  "identity": "needs_review",
+  "reason": "no board name and no domain evidence",
+  "jobs_total": 39,
+  "data_ai_yes": 14
  }
 ]

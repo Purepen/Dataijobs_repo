@@ -448,3 +448,10 @@ exit 0; `dataijob.worker is dataijob.pipeline.worker` → True; 9 fetchers. Work
 **7R.5 Docs — passed.** No stale module paths in `src` (only "moved from sources/ats.py in Day 7R" provenance notes).
 
 **Day 7 chunk 1 (Common Crawl, 20 min):** cc probed 4,217 → 5,943 of 11,844; promotion re-run afterwards.
+
+**Correction (2026-12-17) to Day 2 / 2.2 and Day 6.1:** "Personio `ottonova` and `adverity` … no longer resolve on
+.com or .de" was partly WRONG. Root cause found on 2026-12-17: Windows `getaddrinfo` returns [Errno 11002] (temporary
+failure) under load on this network, and the Personio fetcher treated any connection error as "not on this TLD". Re-check
+after adding DNS retries: `ottonova` → **found**; `adverity` → not_found. The 6.1 "21 recorded boards gone" count may
+include other such false negatives. Fix: `sources/http.get_resolving` retries temporary DNS failures (3 s, 6 s, 12 s) for
+every fetcher; Personio uses it before concluding a TLD is absent (tests added).

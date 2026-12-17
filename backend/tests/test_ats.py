@@ -214,3 +214,38 @@ def test_endless_429_gives_fetch_error_not_empty(monkeypatch):
     with pytest.raises(ats.FetchError):
         ats.fetch("greenhouse", "x", S())
     assert S.calls == ats.RETRIES_429 + ats.RETRIES
+
+
+class _DnsFailThenOK:
+    """Raises a urllib3-style NameResolutionError `fails` times, then serves `resp`."""
+    def __init__(self, fails, resp):
+        self.fails, self.resp, self.calls = fails, resp, 0
+
+    def get(self, url, **kw):
+        self.calls += 1
+        if self.calls <= self.fails:
+            raise requests.ConnectionError("HTTPSConnectionPool(host='x.teamtailor.com', port=443): Max retries exceeded "
+                                           "(Caused by NameResolutionError(\"Failed to resolve 'x.teamtailor.com' "
+                                           "([Errno 11002] getaddrinfo failed)\"))")
+        return self.resp
+
+
+def test_temporary_dns_failure_is_retried_not_reported(monkeypatch):
+    monkeypatch.setattr(ats.time, "sleep", lambda s: None)
+    s = _DnsFailThenOK(2, Resp(200, (FIX / "teamtailor.xml").read_bytes()))
+    assert ats.fetch("teamtailor", "career", s).status == "found" and s.calls == 3
+
+
+def test_personio_dns_hiccup_is_not_a_false_not_found(monkeypatch):
+    monkeypatch.setattr(ats.time, "sleep", lambda s: None)
+    xml = (FIX / "personio.xml").read_bytes()
+    s = _DnsFailThenOK(1, Resp(200, xml))
+    assert ats.fetch("personio", "prewave", s).status == "found"
+
+
+def test_persistent_dns_failure_still_ends(monkeypatch):
+    monkeypatch.setattr(ats.time, "sleep", lambda s: None)
+    s = _DnsFailThenOK(99, None)
+    with pytest.raises(ats.FetchError):
+        ats.fetch("teamtailor", "career", s)
+    assert ats.fetch("personio", "ottonova", _DnsFailThenOK(99, None)).status == "not_found"   # only after retries
