@@ -1,21 +1,12 @@
-// 10.1 scaffold only: proves a server component reads the API. Design arrives in 10.3–10.4 after DESIGN.md is approved.
-import { getMeta, listJobs } from "@/lib/api";
+import type { Metadata } from "next";
+import { JobBrowser } from "@/components/JobBrowser";
+import type { SearchParams } from "@/lib/filters";
 
-export const revalidate = 300; // seconds; must be a literal (Next.js segment config). Same value as REVALIDATE_SECONDS.
+export const metadata: Metadata = { title: { absolute: "Dataijob: data and AI jobs, newest first" } };
 
-export default async function Home() {
-  const [meta, page] = await Promise.all([getMeta(), listJobs({ limit: "20" })]);
+export default async function Home({ searchParams }: { searchParams: Promise<SearchParams> }) {
   return (
-    <main>
-      <h1>Data and AI jobs</h1>
-      <p>{meta.active_jobs} open roles</p>
-      <ul>
-        {page.jobs.map((j) => (
-          <li key={j.id}>
-            {j.title}, {j.company}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <JobBrowser path="/" searchParams={await searchParams} title="Data and AI jobs, newest first"
+                lede="Straight from company career pages worldwide. Closed jobs drop off on their own." />
   );
 }

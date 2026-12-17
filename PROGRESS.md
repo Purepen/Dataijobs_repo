@@ -27,7 +27,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
 | 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
-| 10 | 10.1 passed (Next.js 16.5.3 scaffold); **10.2 DESIGN.md waiting for user approval**; sample page shown |
+| 10 | 10.1, 10.2 (approved), 10.3, 10.5 passed; **10.4 live check waits for the full run**; site runs with `npm run build && npm run start` in web/ (API_URL) |
 | **Next** | On power: Workable remainder (`--source cc`) + retry 116 list errors (`--source lists`), reverify, promote, then ONE full run (7.4 + 8.4) + `scripts/region_report.py`. Day 10.3 after design approval |
 
 ### State on 2026-12-17 (SQL on the dev DB)
@@ -650,3 +650,56 @@ Teamtailor/Recruitee slugs). Logs in `backend/logs/` (git-ignored).
 - **promote:** added active 399, watchlist 1,733 → **registry: active 2,725, watchlist 8,287** (D16 aim 3,000: not
   reached; reported as is). 2,426 active companies never fetched (next full run is their first fetch, D7).
   426 boards for an optional human look in `discovery_review.json`.
+
+## Day 10 — Website I — 2026-12-17 — 10.1, 10.2, 10.3, 10.5 passed; 10.4 built, its live check waits for the full run
+
+unvibe skill loaded at the start (D19).
+
+**10.1 Scaffold — passed.** Versions read with `npm view` and pinned exactly: next 16.5.3, react / react-dom 19.3.1,
+typescript 7.0.2, @types/react 19.3.4, @types/react-dom 19.3.0, @types/node 26.6.12 (later: @fontsource
+atkinson-hyperlegible-next 5.3.1, ibm-plex-mono 5.3.2, server-only, @playwright/test). Written by hand, not from
+create-next-app (its template imports Geist). `npm run build` → success; font grep (`inter|geist` in src) → no hits.
+
+**10.2 Design brief — approved by the user.** First DESIGN.md (dense rows, "departures board") + sample page. User
+asked for browse tabs as separate pages and one bordered, more colourful card per job (two reference screenshots),
+keeping the palette; second sample built with real jobs; user: **"yes go ahead with this and build it carefully"**.
+DESIGN.md now records the brief, the approval, five job-family colours with computed ratios, and the accent budget.
+
+**10.3 Tokens and components — passed.** `src/app/globals.css`: tokens by job (light + designed dark), type scale in
+rem (body 17 px), spacing 4…160, radii 6/12, reduced-motion rule. Fonts self-hosted from `src/fonts` (OFL texts
+copied) via `next/font/local`, `display: swap`, body face preloaded. Components: JobCard, Finder (search + filters),
+BrowseAside, Pager, EmptyState, closed-job notice (in the job page), FreshInk, Tabs, RelativeTime, Icon.
+`node scripts/contrast.mjs` → **all 56 pairs pass** (lowest: `--line-strong` on `--bg` 3.31:1, UI minimum 3; lowest
+body pair `--sc` on `--sc-tint` 5.27:1); exit 0. `grep -rnE "#[0-9a-fA-F]{3,6}\b" src/components` → no hits.
+unvibe code scan over `src`: only two `outline: none`, both replaced by a ring on the wrapper (`.field:focus-within`,
+`.card:has(.card-link:focus-visible)`) — justified.
+
+**10.4 Job list — built; live check pending.** Home = newest first with "N open roles, updated N min ago" (`/meta`,
+kept true client-side). API data revalidates every 300 s (`fetch` `next.revalidate`); list pages render per request;
+build output shows no page frozen at build time. Fresh ink: jobs listed since the browser's previous visit
+(localStorage, nothing sent). **Check not yet observed**: needs a pipeline run that adds a job, then its appearance at
+the top within 5 min — done together with the 7.4/8.4 full run.
+
+**10.5 Filters and search — passed.** Filters are URL parameters with slugs (`?role=data-engineer&region=uk-europe`):
+q, role, seniority, region, country, remote, pay (salary known), company. Pages: `/`, `/today` (24 h), `/this-week`
+(7 days), `/remote`, `/roles`, `/regions`, `/countries`, `/companies`, `/about`, designed 404 and error page.
+API additions for them: `since`, `has_salary`, `total` (whole result), `GET /companies`, card `summary` (from the role
+heading, 220 chars; paragraphs kept apart without touching the classifier excerpt). `npx playwright test` →
+**20 passed**: each of 7 filters applied through the page's own form changes the URL and the shown count equals the
+API total for the same parameters (and narrows the list); empty state names each filter with a remove link;
+pagination gives 20 new jobs ("21–40"); no horizontal scroll at 390 px on 11 pages.
+
+Found and fixed while checking:
+- Desktop list misaligned with the header (`.layout` padding overrode `.wrap` gutters); phone home 431 px wide in a
+  390 px viewport (long country names in a grid cell) — both fixed, then 0 px overflow on every page.
+- First search after a restart → API 500 "canceling statement due to statement timeout": the result count for a common
+  word seq-scanned and detoasted every stored tsvector (26 MB TOAST; 88 ms warm). Count now runs with
+  `SET LOCAL enable_seqscan = off` (GIN, ~15 ms). Designed `error.tsx` added so a slow API never shows a raw error.
+- "VP, Data Center Solutions" (HVAC company, via Himalayas) was listed as data leadership. Rule: "data center/centre"
+  is neutralised before matching (tests added; golden/rules suites pass). The one live row (id 1967, not referenced
+  by any duplicate) deleted; the next run will not store it again (rules say no).
+- Moving the role-heading excerpt into `normalise.description` was proven neutral: the 4.3c eval re-ran from cache
+  with **0 LLM calls** and identical metrics.
+Job detail (`/jobs/[id]-[slug]`) built now so cards have a target (11.1 content per policy, closed notice, Apply with
+nofollow unless the source's terms ask for a followed link); its Playwright check stays with 11.1.
+Backend suite **357 passed, 1 skipped**; ruff clean; tsc clean.

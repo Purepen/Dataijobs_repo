@@ -85,6 +85,11 @@ ROLE_RULES: list[tuple[str, re.Pattern]] = [
                          r"\binsights analyst\b|\breporting analyst\b|\bdata & analytics analyst\b")),
 ]
 
+# "Data center / centre" is a building, not a data role ("VP, Data Center Solutions" at an HVAC company was listed as
+# data leadership, 2026-12-17). The phrase is neutralised before matching, so it neither makes a title data/AI nor
+# blocks one ("ML Engineer, Data Center Telemetry" still matches ml_engineer; "AI Data Center ..." stays ambiguous).
+DATA_CENTER = _rx(r"\bdata[- ]?cent(er|re)s?\b")
+
 # Leadership that survives a context word like "sales" only when it names a data *function*
 # ("Head of Sales Data Science & Analytics"), not merely "AI" or "data" ("Director, AI-Enabled Fraud Prevention").
 LEADERSHIP_OF_DATA_FUNCTION = _rx(
@@ -117,6 +122,7 @@ def seniority(title: str) -> str:
 def classify(title: str) -> RuleResult:
     t = " ".join((title or "").split())
     sen = seniority(t)
+    t = DATA_CENTER.sub("facility", t)
     if not t:
         return RuleResult(NO, None, sen)
     if ALWAYS_OUT.search(t):

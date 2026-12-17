@@ -105,3 +105,13 @@ def test_at_least_forty_real_titles():
 ])
 def test_seniority(title, level):
     assert seniority(title) == level
+
+
+def test_data_center_is_a_building_not_a_data_role():
+    from dataijob.classify.rules import NO, YES, classify
+    assert classify("VP, Data Center Solutions").is_data_ai == NO
+    assert classify("Data Centre Technician").is_data_ai == NO
+    assert classify("Senior Data Center Mechanical Engineer").is_data_ai == NO
+    r = classify("ML Engineer, Data Center Telemetry")
+    assert (r.is_data_ai, r.role) == (YES, "ml_engineer")
+    assert classify("Head of Data Center Operations").seniority == "lead_plus"

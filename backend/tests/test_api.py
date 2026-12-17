@@ -124,8 +124,40 @@ def test_facets_count_active_jobs_and_list_every_taxonomy_value(client):
     assert f["country"][0] == {"key": "US", "count": 2}
 
 
+def test_since_has_salary_and_total(client):
+    since = (T0 + timedelta(hours=9)).isoformat()
+    assert set(titles(client.get("/jobs", params={"since": since}))) == {"Senior Data Engineer", "Data Scientist"}
+    assert set(titles(client.get("/jobs", params={"has_salary": "true"}))) == {
+        "Senior Data Engineer", "Data Scientist", "Analytics Engineer", "Head of Data"}
+    assert client.get("/jobs", params={"since": "2026-12-01T00:00:00"}).status_code == 422   # no timezone
+    r = client.get("/jobs", params={"limit": 2}).json()
+    assert r["total"] == 7 and len(r["jobs"]) == 2
+    nxt = client.get("/jobs", params={"limit": 2, "cursor": r["next_cursor"]}).json()
+    assert nxt["total"] == 7                                       # the whole result, not what is left
+
+
+def test_list_carries_a_card_summary(client):
+    j = client.get("/jobs").json()["jobs"][0]
+    assert j["summary"] == "Senior Data Engineer building pipelines with Spark" and "description" not in j
+
+
+def test_companies_lists_only_active_jobs_a_to_z(client):
+    got = client.get("/companies").json()["companies"]
+    assert got == [{"name": "Acme AI", "jobs": 2}, {"name": "Globex", "jobs": 2}, {"name": "Initech", "jobs": 2},
+                   {"name": "Umbrella", "jobs": 1}]                # Umbrella's expired job is not counted
+
+
 def test_api_role_cannot_write(client):
     with psycopg.connect(TEST_URL, autocommit=True) as c:
         c.execute("SET ROLE dataijob_read")
         with pytest.raises(psycopg.errors.InsufficientPrivilege):
             c.execute("UPDATE jobs SET title = 'x'")
+
+
+def test_summary_keeps_paragraphs_apart_and_starts_at_the_role():
+    from dataijob.api.app import _summary
+    assert _summary("<p>Join the largest company!</p><p>The work is fun.</p>") == \
+        "Join the largest company! The work is fun."
+    assert _summary("<p>About Acme. We sell.</p><h3>About the role</h3><p>Build pipelines.</p>") == \
+        "About the role Build pipelines."
+    assert _summary(None) is None

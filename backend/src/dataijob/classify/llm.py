@@ -18,7 +18,7 @@ from dataclasses import dataclass
 import anthropic
 
 from ..core import config, db, taxonomy
-from ..normalise.description import snippet
+from ..normalise.description import role_excerpt
 from .ledger import CapReached, _ledger, _reserve, _today  # noqa: F401
 from .prompts import PROMPT_VERSION, PROMPTS, ROLE_ENUM, SCHEMA, SYSTEM_V1, SYSTEM_V2, SYSTEM_V3  # noqa: F401
 from .rules import AMBIGUOUS, RuleResult, classify as rules_classify
@@ -84,32 +84,9 @@ def _call(client, items: list[tuple[str, str | None]], model: str = MODEL,
         # else: "yes" with role "none", or a role outside the taxonomy -> rejected, not stored
     return out, {**stats, "rejected": len(items) - len(out)}   # anything not accepted (incl. missing ids)
 
-# A heading that starts the role's own section. Measured on golden v2's full texts (2026-12-17): the median ad puts
-# it at character ~1,000, i.e. the old "first 1,000 characters" excerpt was mostly company boilerplate.
-ROLE_HEADING = re.compile(
-    r"(about (the|this) (role|position|job|opportunity|team)|the role\b|role overview|position overview|"
-    r"job (description|summary|overview)|what you(’|')?ll (do|be doing|work on)|what you will (do|be doing)|"
-    r"your (role|mission|responsibilities|impact)\b|in this role|responsibilities|the opportunity|the position)",
-    re.I)
-
-def _cut(text: str, limit: int) -> str:
-    if len(text) <= limit:
-        return text
-    cut = text[: limit - 1]
-    if " " in cut:
-        cut = cut[: cut.rindex(" ")]
-    return cut.rstrip(" ,.;:-–") + "…"
-
 def excerpt(description_html: str | None) -> str | None:
-    """≤ 1,000 chars of plain text, starting at the first capitalised role heading when there is one."""
-    text = snippet(description_html, 1_000_000) if description_html else None
-    if not text:
-        return None
-    for m in ROLE_HEADING.finditer(text):
-        if text[m.start()].isupper():          # a heading ("About the role"), not prose ("sizing the opportunity")
-            text = text[m.start():]
-            break
-    return _cut(text, DESCRIPTION_CHARS)
+    """≤ 1,000 chars of plain text, starting at the first capitalised role heading when there is one (4.3c)."""
+    return role_excerpt(description_html, DESCRIPTION_CHARS)
 
 def cache_key(title: str, excerpt_text: str | None, version: int = PROMPT_VERSION) -> str:
     """Prompt version + normalised title + hash of the excerpt: a new prompt or a different description never

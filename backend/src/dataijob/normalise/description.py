@@ -41,3 +41,32 @@ def snippet(raw: str | None, limit: int = SNIPPET_MAX) -> str | None:
     if " " in cut:
         cut = cut[: cut.rindex(" ")]
     return cut.rstrip(" ,.;:-–") + "…"
+
+# --- role-focused excerpt (4.3c, 2026-12-17) --------------------------------------------------------------------------
+# A heading that starts the role's own section. Measured on golden v2's full texts: the median ad puts it at
+# character ~1,000, i.e. the first characters of an ad are mostly company boilerplate. Used by the classifier's
+# excerpt and by the API's card summaries.
+ROLE_HEADING = re.compile(
+    r"(about (the|this) (role|position|job|opportunity|team)|the role\b|role overview|position overview|"
+    r"job (description|summary|overview)|what you(\u2019|')?ll (do|be doing|work on)|what you will (do|be doing)|"
+    r"your (role|mission|responsibilities|impact)\b|in this role|responsibilities|the opportunity|the position)",
+    re.I)
+
+def _cut(text: str, limit: int) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1]
+    if " " in cut:
+        cut = cut[: cut.rindex(" ")]
+    return cut.rstrip(" ,.;:-–") + "…"
+
+def role_excerpt(raw: str | None, limit: int) -> str | None:
+    """≤ limit chars of plain text, starting at the first capitalised role heading when there is one."""
+    text = snippet(raw, 1_000_000) if raw else None
+    if not text:
+        return None
+    for m in ROLE_HEADING.finditer(text):
+        if text[m.start()].isupper():          # a heading ("About the role"), not prose ("sizing the opportunity")
+            text = text[m.start():]
+            break
+    return _cut(text, limit)
