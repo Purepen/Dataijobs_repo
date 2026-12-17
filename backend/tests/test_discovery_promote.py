@@ -42,3 +42,41 @@ def test_probe_time_box_skips_new_work_without_saving(monkeypatch):
     monkeypatch.setattr(P.db, "connect", lambda: Conn())
     counts = P.run([{"key": f"k{i}"} for i in range(5)], ["ashby"], workers=1, max_minutes=-1)   # already expired
     assert saved == [] and called == [] and counts == {"deferred_to_next_chunk": 5}
+
+
+def _fake_db(monkeypatch, P):
+    class Conn:
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def execute(self, *a): return type("R", (), {"fetchall": lambda s: []})()
+    monkeypatch.setattr(P.db, "connect", lambda: Conn())
+
+
+def test_watchdog_stops_on_error_rate(monkeypatch):
+    from dataijob.discovery import probe as P
+    _fake_db(monkeypatch, P)
+    monkeypatch.setattr(P, "save", lambda row: None)
+    monkeypatch.setattr(P, "ERROR_WINDOW", 5)
+    import time as _t
+
+    def slow_error(c, o, s):
+        _t.sleep(0.05)
+        return {"status": "error", **c}
+    monkeypatch.setattr(P, "probe", slow_error)
+    counts = P.run([{"key": f"k{i}"} for i in range(400)], ["ashby"], workers=2)
+    assert "errors in the last" in counts.get("watchdog", "")
+    assert counts.get("deferred_to_next_chunk", 0) > 0          # it stopped starting new work
+
+
+def test_watchdog_stops_on_stall(monkeypatch):
+    from dataijob.discovery import probe as P
+    _fake_db(monkeypatch, P)
+    monkeypatch.setattr(P, "save", lambda row: None)
+    import time as _t
+
+    def hang(c, o, s):
+        _t.sleep(8)                                              # longer than the 0.05-minute stall threshold
+        return {"status": "not_found", **c}
+    monkeypatch.setattr(P, "probe", hang)
+    counts = P.run([{"key": f"k{i}"} for i in range(6)], ["ashby"], workers=2, stall_minutes=0.05)
+    assert "stalled" in counts.get("watchdog", "")

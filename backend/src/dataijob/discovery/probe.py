@@ -13,6 +13,7 @@ import argparse
 import random
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from xml.etree import ElementTree as ET
@@ -152,16 +153,39 @@ def save(row: dict) -> None:
                          ON CONFLICT (key) DO UPDATE SET {', '.join(f'{k} = EXCLUDED.{k}' for k in COLS[1:])},
                          probed_at = now()""", vals)
 
+STALL_MINUTES = 3          # watchdog: stop the chunk if nothing was saved for this long
+ERROR_WINDOW, MAX_ERROR_RATE = 40, 0.30   # ... or if errors exceed this share of the last ERROR_WINDOW results
+
+
 def run(candidates: list[dict], order: list[str], workers: int = WORKERS, shuffle: bool = False,
-        max_minutes: float | None = None) -> dict:
+        max_minutes: float | None = None, stall_minutes: float = STALL_MINUTES) -> dict:
     """max_minutes: time box for one chunk. After it, no NEW candidate starts; finished ones are already saved,
-    so the next run resumes exactly there (laptop on battery: work in chunks, 2026-12-16)."""
+    so the next run resumes exactly there (laptop on battery: work in chunks, 2026-12-16).
+    Watchdog (user, 2026-12-17: "always check … so that we don't spend time waiting for a failed experiment which was
+    silent"): the chunk also stops early when nothing is saved for `stall_minutes`, or when errors exceed
+    MAX_ERROR_RATE of the last ERROR_WINDOW results, and prints WATCHDOG with the reason."""
     deadline = time.monotonic() + max_minutes * 60 if max_minutes else None
+    state = {"last_save": time.monotonic(), "recent": [], "stop": None}
 
     def task(c):
-        if deadline and time.monotonic() > deadline:
-            return None                                 # time is up: skip without saving (picked up next chunk)
+        if state["stop"] or (deadline and time.monotonic() > deadline):
+            return None                                 # time is up / watchdog fired: skip, picked up next chunk
         return probe(c, order, shuffle)
+
+    def watchdog():
+        while not state.get("done"):
+            time.sleep(5)
+            idle = (time.monotonic() - state["last_save"]) / 60
+            if idle >= stall_minutes and not state["stop"]:
+                state["stop"] = f"no result saved for {idle:.1f} min (stalled)"
+            recent = state["recent"][-ERROR_WINDOW:]
+            if len(recent) >= ERROR_WINDOW and sum(recent) / len(recent) > MAX_ERROR_RATE and not state["stop"]:
+                state["stop"] = f"{sum(recent)} errors in the last {len(recent)} results"
+            if state["stop"]:
+                print(f"WATCHDOG: stopping this chunk: {state['stop']}", flush=True)
+                return
+
+    threading.Thread(target=watchdog, daemon=True).start()
 
     with db.connect() as conn:
         done = {r["key"] for r in conn.execute("SELECT key FROM discovery_state WHERE status <> 'error'").fetchall()}
@@ -176,9 +200,14 @@ def run(candidates: list[dict], order: list[str], workers: int = WORKERS, shuffl
                 counts["deferred_to_next_chunk"] = counts.get("deferred_to_next_chunk", 0) + 1
                 continue
             save(row)
+            state["last_save"] = time.monotonic()
+            state["recent"].append(row["status"] == "error")
             counts[row["status"]] = counts.get(row["status"], 0) + 1
             if i % 100 == 0:
                 print(f"  {i}/{len(todo)} {counts}", flush=True)
+    state["done"] = True
+    if state["stop"]:
+        counts["watchdog"] = state["stop"]
     print(f"done: {counts}", flush=True)
     return counts
 
