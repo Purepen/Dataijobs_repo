@@ -22,9 +22,9 @@ A stage that failed is recorded as failed. It does not roll forward.
 |---|---|
 | 1–3, 5 | complete |
 | 4 | 4.1, 4.2, 4.3a, 4.3b, 4.4 passed; **4.3c closed 2026-12-17**: role-heading excerpt → precision 92.7 %, recall 90.5 %, role 89.5 % (one job under 90 %); v2 labels are Claude's, so not independent |
-| 6 | 6.1, 6.3, 6.4 passed; **6.2 partial** (YC 2,975 / 4,409 probed) |
+| 6 | **complete** (6.2 finished 2026-12-17: YC found 841) |
 | 7R | package refactor complete |
-| 7 | 7.1 passed (Lever caveat); **7.2 partial** (Common Crawl: everything except **3,146 Workable** + 20 Teamtailor/Recruitee slugs; deferred — Workable allows ~1 request / 4 s, ~3.5 h); **7.3 partial** (lists: **967 never probed + 103 in error**); **7.4 not done** |
+| 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
 | 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
 | **Next** | Finish 6.2 (YC) and 7.2 (Workable) probes running now, then 7.3 lists, reverify + promote, ONE full run (7.4 + 8.4) + `scripts/region_report.py`; then Day 10 |
@@ -630,3 +630,22 @@ CORS only for `SITE_URL`, none while it is empty. `docker compose build api` →
 api` (worker left stopped). `curl localhost:8000/meta` → `{"last_run_finished_at":"2026-12-17T12:49:59.346056+00:00",
 "last_run_id":9,"active_jobs":1744}`; SQL: run 9 finished 2026-12-17 12:49:59.346056+00 — equal; active 1,744 — equal.
 `/jobs?role=wizard` → 422. Suite: **352 passed, 1 skipped**; ruff F clean.
+
+## Days 6–7 remainders — 2026-12-17 (afternoon)
+
+Ran beside the Day 9/10 code work (no shared hosts: YC excludes Workable, CC remainder was Workable after its 20
+Teamtailor/Recruitee slugs). Logs in `backend/logs/` (git-ignored).
+- **6.2 YC — complete.** Chunk 1 (14:32): watchdog stopped it after 3.1 min without a save (errors 4 → 11, slow
+  network); process stopped by PID, restarted (15:26 local), resumed at 3,658 → `done: found 61, error 5, not_found 664,
+  empty 20`. YC totals: **found 841, empty 133, not_found 3,432, error 5** (4,411 rows; 4,408 candidates today).
+- **7.3 lists — complete.** 879 never-probed candidates (3 lists, commit hashes in the log) → `done: found 261,
+  not_found 570, empty 35, error 13`. List totals: found 552, empty 75, not_found 1,086, **error 116** (retry pending).
+- **7.2 CC — 1,274 Workable slugs left.** Chunk ran 1,892 → found 1,120, empty 746, error 16, not_found 10; then the
+  PC **slept 16:55 → 19:50** (Kernel-Power 42 "Application API" after a power-source change at 16:50; on battery since)
+  and the watchdog stopped the chunk on wake ("no result saved for 174.7 min"). CC totals: found 8,199, empty 1,553.
+- **reverify:** first run while two probes were live → "board page unavailable: 344" of 408; a random 8 fetched by
+  hand all returned 200 → contention, not real. Rerun alone: **unavailable 20 of 405, changed 9**; identity: accepted
+  11,102, needs_review 584, rejected 30.
+- **promote:** added active 399, watchlist 1,733 → **registry: active 2,725, watchlist 8,287** (D16 aim 3,000: not
+  reached; reported as is). 2,426 active companies never fetched (next full run is their first fetch, D7).
+  426 boards for an optional human look in `discovery_review.json`.
