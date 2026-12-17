@@ -455,3 +455,8 @@ failure) under load on this network, and the Personio fetcher treated any connec
 after adding DNS retries: `ottonova` → **found**; `adverity` → not_found. The 6.1 "21 recorded boards gone" count may
 include other such false negatives. Fix: `sources/http.get_resolving` retries temporary DNS failures (3 s, 6 s, 12 s) for
 every fetcher; Personio uses it before concluding a TLD is absent (tests added).
+
+**Decision (user, 2026-12-17): move to Day 8.** Day 7 left open, recorded as DEFERRED (not done): 7.2 Workable
+remainder (~3,100 CC boards; Workable allows ~1 request / 4 s), 7.3 lists (~1,400 of 1,917 left; ~12/min with
+Teamtailor/Recruitee serialised), 7.4 (full run + region report — after Day 8 so it includes aggregator jobs).
+Registry at this point: 2,264 active / 6,547 watchlist.
