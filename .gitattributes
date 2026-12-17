@@ -1,2 +1,2 @@
-# Captured fixtures are byte-for-byte API responses; never convert line endings
-backend/tests/fixtures/** -text
+# Shell scripts must keep LF line endings (bash fails on CRLF in a fresh Windows clone)
+*.sh text eol=lf
