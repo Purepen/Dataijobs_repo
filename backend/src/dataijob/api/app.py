@@ -1,0 +1,195 @@
+"""Public read-only API (PLAN 9.1–9.4).
+
+Every connection runs as `dataijob_read` (SELECT only, migration 006) inside read-only transactions, so a bug here
+cannot change data. Ordering everywhere is D7: `listed_at DESC NULLS LAST, id DESC`; `/jobs` returns active jobs
+only. Pagination is a keyset cursor on (listed_at, id), never OFFSET, so page 50 costs what page 1 costs.
+"""
+from __future__ import annotations
+
+import base64
+import json
+from contextlib import contextmanager
+from datetime import datetime
+from typing import Annotated
+
+import psycopg
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
+from psycopg.rows import dict_row
+
+from ..core import config, taxonomy
+
+PAGE_DEFAULT, PAGE_MAX = 20, 50
+REMOTE_TYPES = ("remote", "hybrid", "onsite", "unknown")
+
+app = FastAPI(title="Dataijob API", version="1", docs_url="/docs", redoc_url=None)
+if config.SITE_URL:                                   # 9.4: CORS limited to the site; none at all until a domain exists
+    app.add_middleware(CORSMiddleware, allow_origins=[config.SITE_URL.rstrip("/")], allow_methods=["GET"])
+
+
+@contextmanager
+def _conn():
+    if not config.DATABASE_URL:
+        raise HTTPException(503, "database not configured")
+    with psycopg.connect(config.DATABASE_URL, row_factory=dict_row, autocommit=True) as c:
+        c.execute("SET ROLE dataijob_read")
+        c.execute("SET default_transaction_read_only = on")
+        c.execute("SET statement_timeout = '5s'")
+        yield c
+
+
+# --- serialisation ------------------------------------------------------------------------------------------------
+
+LIST_COLS = """j.id, j.title, j.company_name, j.location_raw, j.countries, j.regions, j.remote_type, j.salary_min,
+               j.salary_max, j.salary_currency, j.salary_period, j.role, j.seniority, j.listed_at, j.posted_at,
+               j.first_seen, j.content_policy, j.source"""
+
+def _job(r: dict) -> dict:
+    out = {"id": r["id"], "title": r["title"], "company": r["company_name"], "location": r["location_raw"],
+           "countries": r["countries"], "regions": r["regions"], "remote_type": r["remote_type"],
+           "role": r["role"], "seniority": r["seniority"],
+           "salary": None, "listed_at": _iso(r["listed_at"]), "posted_at": _iso(r["posted_at"]),
+           "first_seen": _iso(r["first_seen"]), "content_policy": r["content_policy"]}
+    if r["salary_min"] is not None or r["salary_max"] is not None:          # D9: structured fields only
+        out["salary"] = {"min": _num(r["salary_min"]), "max": _num(r["salary_max"]),
+                         "currency": r["salary_currency"], "period": r["salary_period"]}
+    return out
+
+def _iso(v: datetime | None) -> str | None:
+    return v.isoformat() if v else None
+
+def _num(v):
+    return None if v is None else (int(v) if v == int(v) else float(v))
+
+def _encode_cursor(r: dict) -> str:
+    raw = json.dumps([_iso(r["listed_at"]), r["id"]])
+    return base64.urlsafe_b64encode(raw.encode()).decode().rstrip("=")
+
+def _decode_cursor(s: str) -> tuple[datetime | None, int]:
+    try:
+        ts, i = json.loads(base64.urlsafe_b64decode(s + "=" * (-len(s) % 4)))
+        return (datetime.fromisoformat(ts) if ts else None), int(i)
+    except Exception:
+        raise HTTPException(400, "invalid cursor")
+
+
+# --- filters --------------------------------------------------------------------------------------------------------
+
+def _check(value: str | None, allowed, name: str) -> None:
+    if value is not None and value not in allowed:
+        raise HTTPException(422, f"unknown {name} {value!r}; allowed: {sorted(allowed)}")
+
+def _where(q, role, seniority, region, country, remote, salary_min, company) -> tuple[list[str], list]:
+    _check(role, taxonomy.ROLE_KEYS, "role")
+    _check(seniority, taxonomy.SENIORITY_KEYS, "seniority")
+    _check(region, taxonomy.REGION_KEYS, "region")
+    _check(remote, REMOTE_TYPES, "remote")
+    w, p = ["j.status = 'active'"], []
+    if q and q.strip():
+        w.append("j.search @@ websearch_to_tsquery('simple', %s)")
+        p.append(q.strip())
+    if role:
+        w.append("j.role = %s"); p.append(role)
+    if seniority:
+        w.append("j.seniority = %s"); p.append(seniority)
+    if region:
+        w.append("j.regions @> ARRAY[%s]::text[]"); p.append(region)
+    if country:
+        if len(country) != 2 or not country.isalpha():
+            raise HTTPException(422, "country must be an ISO 3166-1 alpha-2 code")
+        w.append("j.countries @> ARRAY[%s]::text[]"); p.append(country.upper())
+    if remote:
+        w.append("j.remote_type = %s"); p.append(remote)
+    if salary_min is not None:
+        # The job's top of range (or its single figure) reaches the asked amount, in the posting's own currency
+        # and period: no conversion at launch (D9 keeps salaries as the source states them).
+        w.append("coalesce(j.salary_max, j.salary_min) >= %s"); p.append(salary_min)
+    if company and company.strip():
+        w.append("j.company_name ILIKE %s"); p.append(f"%{company.strip()}%")
+    return w, p
+
+
+# --- endpoints ------------------------------------------------------------------------------------------------------
+
+@app.get("/healthz")
+def healthz():
+    with _conn() as c:
+        c.execute("SELECT 1")
+    return {"ok": True}
+
+
+@app.get("/meta")
+def meta():
+    with _conn() as c:
+        run = c.execute("SELECT id, finished FROM runs WHERE finished IS NOT NULL AND error IS NULL "
+                        "ORDER BY finished DESC LIMIT 1").fetchone()
+        n = c.execute("SELECT count(*) n FROM jobs WHERE status = 'active'").fetchone()["n"]
+    return {"last_run_finished_at": _iso(run["finished"]) if run else None,
+            "last_run_id": run["id"] if run else None, "active_jobs": n}
+
+
+@app.get("/jobs")
+def jobs(q: str | None = None, role: str | None = None, seniority: str | None = None, region: str | None = None,
+         country: str | None = None, remote: str | None = None,
+         salary_min: Annotated[float | None, Query(ge=0)] = None, company: str | None = None,
+         cursor: str | None = None, limit: Annotated[int, Query(ge=1, le=PAGE_MAX)] = PAGE_DEFAULT):
+    w, p = _where(q, role, seniority, region, country, remote, salary_min, company)
+    if cursor:
+        ts, cid = _decode_cursor(cursor)
+        if ts is None:                                  # inside the NULL tail: only older ids remain
+            w.append("j.listed_at IS NULL AND j.id < %s"); p.append(cid)
+        else:
+            w.append("(j.listed_at < %s OR j.listed_at IS NULL OR (j.listed_at = %s AND j.id < %s))")
+            p += [ts, ts, cid]
+    sql = (f"SELECT {LIST_COLS} FROM jobs j WHERE {' AND '.join(w)} "
+           f"ORDER BY j.listed_at DESC NULLS LAST, j.id DESC LIMIT %s")
+    with _conn() as c:
+        rows = c.execute(sql, p + [limit + 1]).fetchall()
+    more = len(rows) > limit
+    rows = rows[:limit]
+    return {"jobs": [_job(r) for r in rows], "next_cursor": _encode_cursor(rows[-1]) if more else None}
+
+
+@app.get("/jobs/{job_id}")
+def job(job_id: int):
+    """9.3: expired jobs are returned with status "expired" (the site shows "closed"), not 404. A duplicate row
+    carries `dup_of`, the id of the posting the site should show instead."""
+    with _conn() as c:
+        r = c.execute(f"""SELECT {LIST_COLS}, j.description, j.apply_url, j.external_url, j.status, j.expired_at,
+                                 j.dup_of, s.attribution, s.link_follow
+                          FROM jobs j LEFT JOIN sources s ON s.key = j.source WHERE j.id = %s""",
+                      (job_id,)).fetchone()
+    if not r:
+        raise HTTPException(404, "job not found")
+    out = _job(r)
+    out.update({"description": r["description"], "apply_url": r["apply_url"] or r["external_url"],
+                "source_url": r["external_url"], "status": r["status"], "expired_at": _iso(r["expired_at"]),
+                "dup_of": r["dup_of"],
+                "attribution": ({"text": r["attribution"], "follow": bool(r["link_follow"])}
+                                if r["attribution"] else None)})
+    return out
+
+
+@app.get("/facets")
+def facets():
+    """Counts of active jobs per filter value, for the site's filter menus. Values come from the taxonomy so a
+    filter with zero jobs still appears (with 0)."""
+    with _conn() as c:
+        role = {r["k"]: r["n"] for r in c.execute(
+            "SELECT role k, count(*) n FROM jobs WHERE status = 'active' GROUP BY 1").fetchall()}
+        sen = {r["k"]: r["n"] for r in c.execute(
+            "SELECT seniority k, count(*) n FROM jobs WHERE status = 'active' GROUP BY 1").fetchall()}
+        reg = {r["k"]: r["n"] for r in c.execute(
+            "SELECT unnest(regions) k, count(*) n FROM jobs WHERE status = 'active' GROUP BY 1").fetchall()}
+        rem = {r["k"]: r["n"] for r in c.execute(
+            "SELECT remote_type k, count(*) n FROM jobs WHERE status = 'active' GROUP BY 1").fetchall()}
+        cty = c.execute("SELECT unnest(countries) k, count(*) n FROM jobs WHERE status = 'active' "
+                        "GROUP BY 1 ORDER BY 2 DESC, 1").fetchall()
+
+    def terms(terms_, counts):
+        return [{"key": t.key, "slug": t.slug, "label": t.label, "count": counts.get(t.key, 0)} for t in terms_]
+
+    return {"role": terms(taxonomy.ROLES, role), "seniority": terms(taxonomy.SENIORITY, sen),
+            "region": terms(taxonomy.REGIONS, reg),
+            "remote": [{"key": k, "count": rem.get(k, 0)} for k in REMOTE_TYPES],
+            "country": [{"key": r["k"], "count": r["n"]} for r in cty]}

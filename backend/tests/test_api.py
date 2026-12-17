@@ -1,0 +1,131 @@
+"""Public API contract (PLAN 9.1, 9.3) against the separate test database dataijob_test; production is untouched."""
+from datetime import datetime, timedelta, timezone
+
+import psycopg
+import pytest
+from fastapi.testclient import TestClient
+
+from dataijob.api.app import app
+from dataijob.core import config, db
+
+pytestmark = pytest.mark.skipif(not config.DATABASE_URL, reason="needs the local Postgres")
+TEST_URL = (config.DATABASE_URL or "").rsplit("/", 1)[0] + "/dataijob_test"
+T0 = datetime(2026, 12, 1, 12, tzinfo=timezone.utc)
+
+# (title, company, role, seniority, regions, countries, remote, salary_max, listed_at offset in hours | None, status)
+JOBS = [
+    ("Senior Data Engineer", "Acme AI", "data_engineer", "senior", ["uk_eu"], ["DE"], "hybrid", 90000, 10, "active"),
+    ("Data Scientist", "Acme AI", "data_scientist", "mid", ["us_ca"], ["US"], "onsite", 150000, 9, "active"),
+    ("ML Engineer, Ranking", "Globex", "ml_engineer", "mid", ["remote_worldwide"], [], "remote", None, 8, "active"),
+    ("Analytics Engineer", "Globex", "bi_analytics_engineer", "junior", ["india"], ["IN"], "onsite", 30000, 8,
+     "active"),
+    ("Head of Data", "Initech", "data_ai_leadership", "lead_plus", ["uk_eu", "us_ca"], ["GB", "US"], "remote",
+     200000, 7, "active"),
+    ("LLM Engineer", "Initech", "ai_llm_engineer", "senior", ["apac"], ["SG"], "hybrid", None, None, "active"),
+    ("Data Analyst", "Umbrella", "data_analyst", "junior", ["africa"], ["NG"], "onsite", None, None, "active"),
+    ("Old Data Engineer", "Umbrella", "data_engineer", "senior", ["uk_eu"], ["DE"], "hybrid", 95000, 11, "expired"),
+]
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setattr(config, "DATABASE_URL", TEST_URL)
+    db.migrate()
+    with db.connect() as c:
+        c.execute("TRUNCATE jobs, companies, runs, llm_cache, llm_usage, sources RESTART IDENTITY CASCADE")
+        for i, (t, co, role, sen, reg, cty, rem, smax, off, st) in enumerate(JOBS):
+            c.execute("""INSERT INTO jobs (source, external_url, company_name, title, description, content_policy,
+                                           regions, countries, remote_type, salary_max, salary_currency,
+                                           salary_period, role, seniority, listed_at, status, expired_at)
+                         VALUES ('greenhouse:x', %s, %s, %s, %s, 'full', %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
+                      (f"u/{i}", co, t, f"<p>{t} building pipelines with Spark</p>", reg, cty, rem, smax,
+                       "EUR" if smax else None, "year" if smax else None, role, sen,
+                       T0 + timedelta(hours=off) if off is not None else None, st,
+                       T0 if st == "expired" else None))
+        c.execute("INSERT INTO runs (trigger, started, finished) VALUES ('manual', %s, %s)", (T0, T0 + timedelta(hours=1)))
+        c.execute("INSERT INTO runs (trigger, started, finished, error) VALUES ('manual', %s, %s, 'boom')",
+                  (T0 + timedelta(hours=2), T0 + timedelta(hours=3)))
+    yield TestClient(app)
+    with db.connect() as c:
+        assert c.execute("SELECT current_database() AS d").fetchone()["d"] == "dataijob_test"
+
+
+def titles(resp):
+    assert resp.status_code == 200, resp.text
+    return [j["title"] for j in resp.json()["jobs"]]
+
+
+def test_order_is_listed_at_desc_nulls_last_and_expired_never_listed(client):
+    got = titles(client.get("/jobs"))
+    assert "Old Data Engineer" not in got
+    assert got[:5] == ["Senior Data Engineer", "Data Scientist", "Analytics Engineer", "ML Engineer, Ranking",
+                       "Head of Data"]                       # ties on listed_at broken by id DESC
+    assert set(got[5:]) == {"LLM Engineer", "Data Analyst"} and got[5:] == ["Data Analyst", "LLM Engineer"]
+
+
+@pytest.mark.parametrize("params, expected", [
+    ({"q": "analytics"}, {"Analytics Engineer"}),
+    ({"role": "data_engineer"}, {"Senior Data Engineer"}),
+    ({"seniority": "junior"}, {"Analytics Engineer", "Data Analyst"}),
+    ({"region": "us_ca"}, {"Data Scientist", "Head of Data"}),
+    ({"country": "gb"}, {"Head of Data"}),
+    ({"remote": "remote"}, {"ML Engineer, Ranking", "Head of Data"}),
+    ({"salary_min": 100000}, {"Data Scientist", "Head of Data"}),
+    ({"company": "glob"}, {"ML Engineer, Ranking", "Analytics Engineer"}),
+    ({"role": "data_engineer", "region": "us_ca"}, set()),
+])
+def test_every_filter_narrows(client, params, expected):
+    everything = set(titles(client.get("/jobs")))
+    got = set(titles(client.get("/jobs", params=params)))
+    assert got == expected and got < everything
+
+
+@pytest.mark.parametrize("params", [{"role": "wizard"}, {"region": "mars"}, {"remote": "maybe"}, {"country": "GBR"},
+                                    {"limit": 0}, {"limit": 51}, {"cursor": "not-a-cursor"}])
+def test_bad_parameters_are_rejected(client, params):
+    assert client.get("/jobs", params=params).status_code in (400, 422)
+
+
+def test_cursor_pages_through_everything_once_including_the_null_tail(client):
+    seen, cursor = [], None
+    for _ in range(10):
+        r = client.get("/jobs", params={"limit": 2, **({"cursor": cursor} if cursor else {})}).json()
+        seen += [j["title"] for j in r["jobs"]]
+        cursor = r["next_cursor"]
+        if not cursor:
+            break
+    assert seen == titles(client.get("/jobs", params={"limit": 50}))
+    assert len(seen) == len(set(seen)) == 7
+
+
+def test_expired_detail_is_200_with_status_expired(client):
+    jobs = {j["title"]: j["id"] for j in client.get("/jobs").json()["jobs"]}
+    with db.connect() as c:
+        old = c.execute("SELECT id FROM jobs WHERE status = 'expired'").fetchone()["id"]
+    r = client.get(f"/jobs/{old}")
+    assert r.status_code == 200 and r.json()["status"] == "expired" and r.json()["expired_at"]
+    live = client.get(f"/jobs/{jobs['Data Scientist']}").json()
+    assert live["status"] == "active" and live["description"] and live["apply_url"] == live["source_url"]
+    assert live["salary"] == {"min": None, "max": 150000, "currency": "EUR", "period": "year"}
+    assert client.get("/jobs/999999").status_code == 404
+
+
+def test_meta_reports_last_successful_run_and_active_count(client):
+    m = client.get("/meta").json()
+    assert m["active_jobs"] == 7
+    assert m["last_run_finished_at"] == (T0 + timedelta(hours=1)).isoformat()   # the later run had an error
+
+
+def test_facets_count_active_jobs_and_list_every_taxonomy_value(client):
+    f = client.get("/facets").json()
+    roles = {x["key"]: x["count"] for x in f["role"]}
+    assert roles["data_engineer"] == 1 and roles["research_scientist"] == 0 and len(roles) == 10
+    assert {x["key"]: x["count"] for x in f["region"]}["us_ca"] == 2
+    assert f["country"][0] == {"key": "US", "count": 2}
+
+
+def test_api_role_cannot_write(client):
+    with psycopg.connect(TEST_URL, autocommit=True) as c:
+        c.execute("SET ROLE dataijob_read")
+        with pytest.raises(psycopg.errors.InsufficientPrivilege):
+            c.execute("UPDATE jobs SET title = 'x'")

@@ -26,7 +26,8 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 7R | package refactor complete |
 | 7 | 7.1 passed (Lever caveat); **7.2 partial** (Common Crawl: everything except **3,146 Workable** + 20 Teamtailor/Recruitee slugs; deferred — Workable allows ~1 request / 4 s, ~3.5 h); **7.3 partial** (lists: **967 never probed + 103 in error**); **7.4 not done** |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
-| **Next** | User wants Day 9 next on a fresh context. Before or alongside it: finish 7.3 chunks, then ONE full run (closes 7.4 + 8.4) when the laptop is on power. Workable/YC remainders are optional long runs. |
+| 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
+| **Next** | Finish 6.2 (YC) and 7.2 (Workable) probes running now, then 7.3 lists, reverify + promote, ONE full run (7.4 + 8.4) + `scripts/region_report.py`; then Day 10 |
 
 ### State on 2026-12-17 (SQL on the dev DB)
 - jobs: **1,744 active** (1,632 company ATS `full`, 112 aggregator `snippet`), 341 duplicate.
@@ -593,3 +594,39 @@ registry + aggregators run (30–60 min, ~$1–2 LLM) closes 8.4 and 7.4 togethe
 Front-end obligations recorded for Day 10–11: aggregator jobs show "via Himalayas" / "via Remote OK" with a link to the
 source job; Remote OK links WITHOUT nofollow (`sources.link_follow`); no JobPosting markup for snippet jobs (D11 and both
 sources' terms); no Remote OK logo.
+
+## Day 9 — Public API — 2026-12-17 — 9.1, 9.2, 9.3, 9.4 passed
+
+Done while the 6.2 / 7.2 probes ran (local code only, no network). `backend/src/dataijob/api/app.py`.
+
+**9.1 Endpoints — passed.** `GET /jobs` (q → `websearch_to_tsquery('simple')` on `search`; role, seniority, region,
+country, remote, salary_min, company; keyset cursor on (listed_at, id), limit 1–50, default 20), `GET /jobs/{id}`,
+`GET /facets`, `GET /meta`, `GET /healthz`. Unknown taxonomy values, bad country codes, bad cursors → 400/422.
+Read-only: migration 006 creates `dataijob_read` (NOLOGIN, SELECT on jobs/companies/sources/runs — no new secret);
+every API connection runs `SET ROLE dataijob_read` + `default_transaction_read_only` + 5 s statement timeout.
+Decided: `salary_min` compares the posting's own figures without currency conversion (D9 keeps salaries as stated);
+`company` is a substring match. `/jobs/{id}` adds description, apply_url (falls back to the posting URL), status,
+expired_at, dup_of and aggregator attribution (`text`, `follow` from `sources.link_follow`).
+Tests `tests/test_api.py` (test DB, 22): every filter narrows (8 filters + one combination that empties), order is
+`listed_at DESC NULLS LAST, id DESC` with id tie-break, expired never in `/jobs`, cursor paging visits all 7 active jobs
+exactly once including the NULL tail, `/meta` skips a run with an error, facets list all 10 roles (0 counts kept),
+the read role's UPDATE raises InsufficientPrivilege. Mutations: `NULLS LAST` removed → order + cursor tests FAILED;
+status filter removed → order test FAILED; both restored. `httpx` added as a dev dependency (TestClient).
+
+**9.2 Performance — passed.** Real DB (2,085 job rows, 1,744 active), `EXPLAIN ANALYZE`:
+| query | plan | time |
+|---|---|---|
+| first page, no filter | Index Only Scan `jobs_listing` | 2.3 ms |
+| text "machine learning" | Index Scan `jobs_listing` + filter | 235 ms cold, **1.1–1.6 ms** warm |
+| text "snowflake dbt" (rare) | Bitmap Index Scan `jobs_search` (GIN) + top-N sort | 2.7 ms warm (55 ms first) |
+| region uk_eu + role data_engineer + remote | BitmapAnd `jobs_role` × `jobs_regions` | 16.1 ms |
+| company ILIKE '%data%' | Index Scan `jobs_listing` + filter | 15.6 ms |
+No Seq Scan on `jobs`. Only the first cold-cache text search exceeded 100 ms (235 ms); repeated it is ≤ 2 ms.
+
+**9.3 Expired detail pages — passed.** Test: expired job → 200, `status: "expired"`, `expired_at` set; unknown id → 404.
+
+**9.4 API in Compose — passed.** `api` service (same image, `uvicorn dataijob.api.app:app`, 127.0.0.1:8000);
+CORS only for `SITE_URL`, none while it is empty. `docker compose build api` → built; `docker compose up -d --no-deps
+api` (worker left stopped). `curl localhost:8000/meta` → `{"last_run_finished_at":"2026-12-17T12:49:59.346056+00:00",
+"last_run_id":9,"active_jobs":1744}`; SQL: run 9 finished 2026-12-17 12:49:59.346056+00 — equal; active 1,744 — equal.
+`/jobs?role=wizard` → 422. Suite: **352 passed, 1 skipped**; ruff F clean.

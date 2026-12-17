@@ -1,4 +1,4 @@
-# Dataijob local stack. worker added in 5.5; api and web come in 9.4 and 12.1.
+# Dataijob local stack. worker added in 5.5, api in 9.4; web comes in 12.1.
 # Host port 5433, not 5432: a local PostgreSQL 17 service already listens on 5432 (checked 2026-12-15).
 name: dataijob
 
@@ -29,6 +29,21 @@ services:
       DATABASE_URL: postgresql://dataijob:${POSTGRES_PASSWORD}@postgres:5432/dataijob
       # shell value wins over .env (e.g. REFRESH_HOURS=0.05 docker compose up -d worker for the 5.5 check)
       REFRESH_HOURS: ${REFRESH_HOURS:-6}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    # 9.4: public read-only API. Same image as the worker; reads through the dataijob_read role (migration 006).
+    # CORS allows only SITE_URL (none while SITE_URL is empty).
+    build: ./backend
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://dataijob:${POSTGRES_PASSWORD}@postgres:5432/dataijob
+    command: ["uvicorn", "dataijob.api.app:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+    ports:
+      - "127.0.0.1:8000:8000"
     depends_on:
       postgres:
         condition: service_healthy
