@@ -21,7 +21,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 | Day | State |
 |---|---|
 | 1–3, 5 | complete |
-| 4 | 4.1, 4.2, 4.3a, 4.3b, 4.4 passed; **4.3c not passed — user moved past it** (golden v2 was labelled by Claude, not the user; recall-first bar D15b not met: prompt v3 precision 90.1 %, role 87.7 %, recall 86.9 %) |
+| 4 | 4.1, 4.2, 4.3a, 4.3b, 4.4 passed; **4.3c closed 2026-12-17**: role-heading excerpt → precision 92.7 %, recall 90.5 %, role 89.5 % (one job under 90 %); v2 labels are Claude's, so not independent |
 | 6 | 6.1, 6.3, 6.4 passed; **6.2 partial** (YC 2,975 / 4,409 probed) |
 | 7R | package refactor complete |
 | 7 | 7.1 passed (Lever caveat); **7.2 partial** (Common Crawl: everything except **3,146 Workable** + 20 Teamtailor/Recruitee slugs; deferred — Workable allows ~1 request / 4 s, ~3.5 h); **7.3 partial** (lists: **967 never probed + 103 in error**); **7.4 not done** |
@@ -342,6 +342,23 @@ prompts were measured on it.
 Neither meets D15b (v3 misses recall by 3.1 points and role accuracy by 2.3). Prompt switched to **v3** (best recall);
 no further tuning (user asked to proceed). Risk recorded in PLAN "Risks carried knowingly": no independent classifier
 test exists. Results: `backend/data/eval_v2set_prompt2.json`, `eval_v2set_prompt3.json`.
+
+**4.3c — reopened and closed 2026-12-17 (user: "starting from 4.3c … we must finish whatever issue there first …
+just do what is reasonably okay").** The user will not label a test set; the Claude-labelled v2 stays the only test.
+Fix chosen from the limitation recorded in 4.3b *before* any test (not from the v2 errors): the excerpt was the first
+1,000 characters. Measured on the full live texts: the first role heading sits at median character 999 (p25 544,
+p75 1,626; 167/178 ads have one) — half the old excerpts never reached the job itself.
+- `scripts/fetch_golden_v2_full.py` → full text for 178/180 rows (175 by URL, 3 by title; 2 postings gone keep the
+  CSV excerpt) in `data/golden_v2_full.json`. Labels and titles untouched.
+- `llm.excerpt()` now starts at the first capitalised role heading ("About the role", "What you'll do",
+  "Responsibilities" …; prose like "sizing the opportunity" ignored), else the start; still ≤ 1,000 chars. The cache
+  key already hashes the excerpt, so changed excerpts get fresh answers. Test added. Suite: 330 passed, 1 skipped.
+- One run, prompt v3 unchanged: `eval_golden.py --cap 3500 --golden data/golden_v2.csv --descriptions full
+  --label v2set_prompt3_roleexcerpt` → **precision 92.7 % (≥ 80 ✓), recall 90.5 % (≥ 90 ✓), role accuracy 89.5 %
+  (68/76; bar 90 % = 69/76 ✗ by one job)**; TP 76 / FP 6 / FN 8; 95 LLM calls' worth of titles.
+- Decision (Claude, under the user's instruction above): **closed as "listing bars met, role accuracy one job short"**.
+  The 8 wrong roles are adjacent roles (ml_engineer↔ai_llm_engineer↔mlops, 3 of them from rules); the job is still
+  listed. No tuning on v2 errors — that would turn the only test into training data. Not an independent test.
 
 **4.4 Cost estimate — passed.** Inputs (measured): ledger 20 → 68 calls, input 59,397 → 204,165, output 19,878 → 31,457
 over the two golden-v2 runs = 48 calls for 240 ambiguous titles → 5.0 titles/call, 603 input + 48 output tokens per

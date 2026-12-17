@@ -9,6 +9,7 @@ Run: uv run python scripts/eval_golden.py --cap N [--golden FILE] [--label NAME]
   --descriptions none       titles only (the original 4.3 run)
                  jobsearch  dev set: description looked up read-only in job_search/data/jobs.db by exact title
                  csv        golden set v2: the file's own `description_excerpt` column
+                 full       golden set v2: full live text from data/golden_v2_full.json (CSV excerpt if gone)
 The original 300 (golden_titles_reviewed.csv) is the DEVELOPMENT set since 2026-12-16 (PLAN 4.3a): its scores
 guide prompt changes and are never acceptance results. Acceptance = one run on golden set v2 (4.3c).
 """
@@ -32,6 +33,9 @@ def _descriptions(rows, source):
         return [None] * len(rows)
     if source == "csv":
         return [r.get("description_excerpt") or None for r in rows]
+    if source == "full":
+        full = json.loads((config.DATA / "golden_v2_full.json").read_text(encoding="utf-8"))
+        return [full.get(r["id"]) or r.get("description_excerpt") or None for r in rows]
     c = sqlite3.connect(f"file:{JOB_SEARCH_DB}?mode=ro", uri=True)
     out = []
     for r in rows:
@@ -47,7 +51,7 @@ def main() -> int:
     ap.add_argument("--golden", default=str(config.DATA / "golden_titles_reviewed.csv"))
     ap.add_argument("--label", default="4_3")
     ap.add_argument("--version", type=int, default=L.PROMPT_VERSION)
-    ap.add_argument("--descriptions", choices=["none", "jobsearch", "csv"], default="none")
+    ap.add_argument("--descriptions", choices=["none", "jobsearch", "csv", "full"], default="none")
     a = ap.parse_args()
     rows = list(csv.DictReader(open(a.golden, encoding="utf-8-sig", newline="")))
     descs = _descriptions(rows, a.descriptions)

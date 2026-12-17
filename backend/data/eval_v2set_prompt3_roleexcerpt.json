@@ -1,0 +1,164 @@
+{
+ "metrics": {
+  "tp": 76,
+  "fp": 6,
+  "fn": 8,
+  "tn": 90,
+  "precision": 0.926829268292683,
+  "role_accuracy": 0.8947368421052632,
+  "recall": 0.9047619047619048,
+  "unlabelled": 0,
+  "by_source": {
+   "rules": 60,
+   "cache": 25,
+   "llm": 95
+  },
+  "passes_d15": false,
+  "golden": "golden_v2.csv",
+  "prompt_version": 3,
+  "descriptions": "full",
+  "with_description": 180
+ },
+ "errors": [
+  {
+   "kind": "wrong_role",
+   "title": "People Analytics Manager (m/f/d)",
+   "gold": "data_analyst",
+   "pred": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "FinOps Analyst - Jumia (Full Time)",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Forward Deployed Software Engineer - UK Government",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Forward Deployed Engineer - Defence",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff AI Research Engineer - ML Engineering",
+   "gold": "ml_engineer",
+   "pred": "research_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Senior Backend Software Engineer, AI Observability & Evals Platform",
+   "gold": "mlops_ml_platform",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Strategist Lead, Agent Development",
+   "gold": "data_ai_leadership",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Software Engineer - AI Tooling Infrastructure",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff AI Infrastructure Engineer",
+   "gold": "mlops_ml_platform",
+   "pred": "ai_llm_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Associate Value Engineer (AI-Driven Data Science & Analytics) - Orbit Program",
+   "pred": "data_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Strategist, Agent Development - Financial Services",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "RISC-V AI / HPC & Agentic Software Engineering Lead",
+   "gold": "mlops_ml_platform",
+   "pred": "data_ai_leadership",
+   "by": "cache"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Research Engineer, Privacy",
+   "gold": "research_scientist",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Deployed AI Engineer",
+   "gold": "ml_engineer",
+   "pred": "ai_llm_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Senior Software Engineer -  Forward Deployed Engineering",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Senior Software Engineer, Agent Oversight",
+   "gold": "ai_llm_engineer",
+   "pred": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Salesforce Data Architect, Revenue Solutions",
+   "gold": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "#6 Data Developer Semi Senior (IoT & Control Systems)",
+   "gold": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer - Distributed Data Systems",
+   "pred": "data_engineer",
+   "by": "cache"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Research Engineer, Frontier Data",
+   "gold": "research_scientist",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Strategist, Agent Development (Flemish speaking)",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Credit Model Validation Manager (Machine Learning & NPV Models)",
+   "gold": "data_scientist",
+   "by": "llm"
+  }
+ ]
+}

@@ -116,6 +116,15 @@ def test_description_excerpt_is_sent_and_bounded(clean):
     assert len(desc) <= L.DESCRIPTION_CHARS and "<p>" not in desc and "script" not in desc
 
 
+def test_excerpt_starts_at_the_role_heading_not_company_boilerplate():
+    html = ("<p>About Acme " + "We build things for customers and sizing the opportunity matters. " * 30 + "</p>"
+            "<h3>What you'll do</h3><p>Train ranking models in PyTorch.</p>")
+    ex = L.excerpt(html)
+    assert ex.startswith("What you'll do") and "PyTorch" in ex       # prose "the opportunity" is not a heading
+    assert L.excerpt("<p>Short ad with no headings.</p>") == "Short ad with no headings."
+    assert len(L.excerpt("<p>" + "word " * 1000 + "</p>")) <= L.DESCRIPTION_CHARS
+
+
 def test_batches_respect_the_text_budget():
     items = {str(i): (f"title {i}", "x" * 900) for i in range(30)}
     chunks = L._batches(list(items), items)
