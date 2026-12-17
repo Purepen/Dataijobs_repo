@@ -27,7 +27,8 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
 | 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
-| **Next** | Finish 6.2 (YC) and 7.2 (Workable) probes running now, then 7.3 lists, reverify + promote, ONE full run (7.4 + 8.4) + `scripts/region_report.py`; then Day 10 |
+| 10 | 10.1 passed (Next.js 16.5.3 scaffold); **10.2 DESIGN.md waiting for user approval**; sample page shown |
+| **Next** | On power: Workable remainder (`--source cc`) + retry 116 list errors (`--source lists`), reverify, promote, then ONE full run (7.4 + 8.4) + `scripts/region_report.py`. Day 10.3 after design approval |
 
 ### State on 2026-12-17 (SQL on the dev DB)
 - jobs: **1,744 active** (1,632 company ATS `full`, 112 aggregator `snippet`), 341 duplicate.
