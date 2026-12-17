@@ -19,9 +19,9 @@ If this session has no context, paste this and stop:
     It was seeded from c:\My files\Case_studies\job_search, which must not be
     modified. Nothing personal (CV, .env, outreach, tailoring) is copied.
     Any work in web/ starts by loading the unvibe skill (design authority).
-    Work order since 2026-12-16 (D20): 7R refactor -> 9 -> 10 -> 11, with the
-    rest of Day 7 and Day 8 run in time-boxed chunks (D21) when the laptop is
-    on power. If the user writes "@pause@": stop everything at once, keep
+    Work order (D20, 2026-12-17): chronological -- finish Day 7, then 8, 9,
+    10, 11, 12 (7R refactor already done). Long network jobs run in
+    time-boxed chunks (D21) when the laptop is on power. If the user writes "@pause@": stop everything at once, keep
     state consistent, log it, start nothing new.
     Check PROGRESS.md for the last completed stage, tell me which stage is
     next and whether any stage is recorded as failed, then stop.
@@ -145,7 +145,7 @@ Local git from Day 1.1; remote is a private GitHub repo the user creates. Commit
 | D17 | User-Agent | `Dataijob-bot/0.1 (+https://<domain>/about/bot)` with the domain left as an env var; empty until a domain exists | Finding 3; no personal data |
 | D18 | Teamtailor | Included only if 2.4 verifies a public endpoint on ≥ 2 real customers — **verified 2026-12-15**: `{slug}.teamtailor.com/jobs.rss` on tibber, backtick, career; included | Finding 9 |
 | D19 | Design authority | The unvibe skill, loaded at the start of every session that touches `web/`. Order: user's brief ("very professional, updates itself, newest on top") > its 11 house rules > its principles > its finish defaults | User, 2026-12-15 |
-| D20 | Work order after the Day 7 pause | 7R (package refactor) → 9 → 10 → 11; remaining 7.2/7.3 chunks, 7.4 and Day 8 fitted in when on power; then 12 | User, 2026-12-16: battery can't sustain 1.5 h scans; wants the website sooner |
+| D20 | Work order | **Chronological** (changed 2026-12-17): finish Day 7 (7.2/7.3 in chunks, then 7.4) → Day 8 → 9 → 10 → 11 → 12. 7R was done first (2026-12-16) | User, 2026-12-17: "continue with day 7 and follow the chronological order" (replaces the 2026-12-16 order 7R → 9 → 10 → 11) |
 | D21 | Long network jobs | Time-boxed chunks (`--max-minutes`, default 20), one network-heavy job at a time, resumable; "@pause@" stops everything | User, 2026-12-16; two parallel probes tripped Personio/Teamtailor |
 | D22 | Backend package layout | Responsibilities split into packages `core`, `sources`, `normalise`, `classify`, `pipeline`, `discovery` (layout table). Old `python -m` entry points keep working | User asked to remediate the monolithic modules, 2026-12-16; done before Day 9 so the API imports the final layout once |
 

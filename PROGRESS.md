@@ -17,7 +17,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 
 ## Status
 
-Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). **Day 7R (package refactor) complete.** Day 7 continues in 20-minute chunks (D21). Order (D20): **Day 9 next**, chunks in between; 7.4 when on power. Worker still stopped (user's battery pause).
+Day 4: 4.1–4.2 passed; **4.3 FAILED** (precision 88.3 % < 95 %); day stopped. User decided (2026-12-16): replace with 4.3a–4.3c (PLAN). Day 4 complete: 4.1, 4.2, 4.3a, 4.3b passed; **4.3c not passed — moved past at the user's request** (no independent labels; recall-first bar not met); 4.4 passed. Prompt **v3** active. Day 5 complete. **Day 6: 6.1, 6.3, 6.4 passed; 6.2 PARTIAL** (YC probe stopped at 2,975/4,409 at the user's request; resumable). **Day 7R (package refactor) complete.** Order (D20, changed 2026-12-17): **chronological** — finish Day 7 (7.2/7.3 chunks, then 7.4), then Day 8, 9 … Worker still stopped (user's battery pause).
 
 Waiting on the user:
 - Rotate the `toapi` (ToAPIs) key at the provider and replace it in `.env` — the value there is still the one printed on 2026-12-15 (checked by substring match, value not printed).
