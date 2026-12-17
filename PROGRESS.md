@@ -20,16 +20,15 @@ A stage that failed is recorded as failed. It does not roll forward.
 ### Where the build is
 | Day | State |
 |---|---|
-| 1–3, 5 | complete |
-| 4 | 4.1, 4.2, 4.3a, 4.3b, 4.4 passed; **4.3c closed 2026-12-17**: role-heading excerpt → precision 92.7 %, recall 90.5 %, role 89.5 % (one job under 90 %); v2 labels are Claude's, so not independent |
-| 6 | **complete** (6.2 finished 2026-12-17: YC found 841) |
-| 7R | package refactor complete |
-| 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
-| 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
-| 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
-| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5 partial (perf 70–87 at CPU×4, 99–100 calibrated; a11y + SEO 100); 11.7 built (sample 25 logos ok; full fetch on power); **11.6 passed (user approved 2026-12-18)** |
-| 10 | 10.1, 10.2 (approved), 10.3, 10.5 passed; **10.4 live check waits for the full run**; site runs with `npm run build && npm run start` in frontend/ (API_URL) |
-| **Next** | **On power (tomorrow):** `docker compose start worker` (30-min refresh) → observe 10.4; Workable remainder (`--source cc`) + retry 116 list errors, reverify, promote; full run → 7.4 report + 8.4. Day 11 (11.1–11.7 incl. logos) can start without power |
+| 1–3, 5, 6, 7R | complete |
+| 4 | complete; 4.3c closed 2026-12-17 (precision 92.7 %, recall 90.5 %, role 89.5 %; Claude-labelled test set) |
+| 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left**; **7.4 not done** (needs the full run) |
+| 8 | 8.1–8.3 passed; **8.4 pending** — the same full run as 7.4 |
+| 9 | 9.1–9.4 passed (API in Compose) |
+| 10 | 10.1, 10.2, 10.3, 10.5 passed; **10.4 live check pending** (user: do it on the next on-power day) |
+| 11 | 11.1, 11.3, 11.4, 11.6 (user approved) passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5 partial (perf 70–87 at CPU×4, 99–100 calibrated; a11y + SEO 100); 11.7 built, full logo fetch pending |
+| 12 | 12.1 passed on a 15-company clean install; 12.2, 12.3, 12.5 passed; 12.4 gate passed, no keyed source built (no keys) |
+| **Next (on power, one batch)** | `docker compose up -d --build` (worker 30-min refresh + frontend container) → observe 10.4 (a new job at the top within 5 min); Workable remainder `probe --source cc` + `probe --source lists` (116 retries), reverify, promote; full run → `scripts/region_report.py` (7.4) + 8.4 check; `python -m dataijob.discovery.logos --keep-awake`. Then: domain + hosting (user), Rich Results Test, PageSpeed on the real host |
 
 ### State on 2026-12-17 (SQL on the dev DB)
 - jobs: **1,744 active** (1,632 company ATS `full`, 112 aggregator `snippet`), 341 duplicate.
@@ -828,3 +827,25 @@ allowed boards fetched 2,100 → **98 new jobs stored**, 4 duplicates. Building 
 `core/registry.py load`: inserts missing (ats, slug) only — never overwrites later database state; validates rows;
 the worker runs it after migrating. Tests 3 passed; on the dev DB: in_file 11,012, inserted 0, in_table 11,012.
 Backend suite: **385 passed, 1 skipped**.
+
+**12.1 Compose end to end — passed on a 15-company smoke install; the unlimited first run goes with the on-power
+batch.** Added: `frontend/Dockerfile` (Next standalone, node:24-slim, non-root), compose `frontend` service
+(`API_URL=http://api:8000`, SITE_URL passed through), host ports `PG_PORT/API_PORT/WEB_PORT`, worker knob
+`RUN_COMPANY_LIMIT` (empty = all). Pages that fetch at build time (/roles, /regions, /countries, /companies) now render
+per request (a Docker build has no API). Clean clone (`git clone` of e5574ec into the scratchpad, `.env` copied),
+separate project `-p dataijob-e2e` with its own volume: first attempt on ports 55433/58000/53000 → "bind: forbidden"
+(58000 sits in a Windows-reserved range 57964–58063, `netsh … excludedportrange`) → 15433/18000/13000. Recreating
+postgres for the port change killed the worker's first run (AdminShutdown) — the worker restarted itself
+(`restart: unless-stopped`). Observed: `registry: {'in_file': 11012, 'inserted': 11012, 'in_table': 11012}` →
+`run 2 finished` 21:31:58 → 21:35:10 UTC: fetched 2,861, stored **157**, skipped_no_key 3; API `/meta` →
+active_jobs 157, last_run_id 2; site `GET /` → 200 with **20 job cards** ("Data Engineer II (Remote US)", …). Torn down
+with `down -v --rmi local` on the e2e project only; `dataijob_pgdata` and the dev containers untouched (listed after).
+Noticed: "Supply Chain Analyst - Senior" listed as a data job (LLM decision on an ambiguous "analyst" title) — the
+known precision gap of 4.3c, not changed today.
+
+**12.5 Hand-over — passed.** `README.md`: what it is, the backend/frontend tree, run (Docker only), each `.env`
+setting, configure, rotate keys, add a company, add a job source, backups, develop. The 12.1 smoke install above
+followed only the README's commands (copy `.env`, `docker compose up -d --build`, the documented port and limit
+settings). Found while writing it: `companies.json` is copied into the worker image, so adding a company needs
+`docker compose up -d --build worker` (README says so). `.env.example` brought up to date (LLM_DAILY_CAP 3500,
+REFRESH_HOURS 0.5, RUN_COMPANY_LIMIT, ports).
