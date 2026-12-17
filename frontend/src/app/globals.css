@@ -327,3 +327,12 @@ a { color: inherit; }
 :root { --logo-bg: #ffffff; }
 .badge-logo { background: var(--logo-bg); border: 1px solid var(--line); padding: 4px; overflow: hidden; }
 .badge-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+/* finder on wide screens: a flexible row, so pages that fix some filters (landing pages, /remote) leave no empty
+   columns (screenshot review 2026-12-18) */
+@media (min-width: 760px) {
+  .finder { display: flex; align-items: stretch; }
+  .finder > .field { flex: 1 1 0; }
+  .finder > .field:first-child { flex-grow: 1.5; }
+  .finder > .btn { flex: none; }
+}

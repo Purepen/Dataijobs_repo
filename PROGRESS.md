@@ -27,7 +27,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
 | 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
-| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5 partial (perf 70–87 at CPU×4, 99–100 calibrated; a11y + SEO 100); 11.7 built (sample 25 logos ok; full fetch on power); 11.6 next |
+| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5 partial (perf 70–87 at CPU×4, 99–100 calibrated; a11y + SEO 100); 11.7 built (sample 25 logos ok; full fetch on power); **11.6 checks pass, user sign-off on screenshots pending** |
 | 10 | 10.1, 10.2 (approved), 10.3, 10.5 passed; **10.4 live check waits for the full run**; site runs with `npm run build && npm run start` in frontend/ (API_URL) |
 | **Next** | **On power (tomorrow):** `docker compose start worker` (30-min refresh) → observe 10.4; Workable remainder (`--source cc`) + retry 116 list errors, reverify, promote; full run → 7.4 report + 8.4. Day 11 (11.1–11.7 incl. logos) can start without power |
 
@@ -783,3 +783,15 @@ three.** Performance: default CPU ×4 → home 71, filtered 70, job 87 (TBT 0.5�
 benchmarkIndex varied 597–1,119 between runs (on battery). Calibrated CPU ×1 → **99 / 100 / 100**. The ≥ 90 bar is met
 only under calibrated throttling, so 11.5 is recorded as partial: re-measure with PageSpeed Insights on the real host.
 JS shipped ≈ 140 KB (React/Next runtime); most UI is server-rendered.
+
+**11.6 Unvibe audit and finish — checks pass; waiting for the user's sign-off on the screenshots.**
+(1) `bash frontend/scripts/unvibe-grep.sh` → "clean (2 justified outline:none)", exit 0 (both: the ring is drawn on
+the wrapper). The script's first version matched curly quotes and en dashes (a byte-wise `[·•]` class in Git Bash
+grep); fixed to `·|•`, self-tested with a planted middot (caught). (2) `node frontend/scripts/contrast.mjs` → all 56
+pairs pass. (3) `--accent` used for: ::selection, focus rings (2), the wordmark's "job", the primary button, the pay
+checkbox, fresh-ink dates — inside the DESIGN.md budget. (4) Screenshots 1440 and 390 px of home, a filtered list, a
+landing page, a full job, a snippet job and the 404 (no job has closed yet, so no closed-job screenshot). Found and
+fixed from the screenshots: on pages that fix filters (landing pages) the 4-column search grid left an empty column
+→ flexible row. Finish items added: favicon `app/icon.svg`, theme-color (both schemes), share image
+`/opengraph-image` (1200×630, flat band colour, self-hosted fonts; viewed), ::selection, designed 404 and error page,
+reduced motion. Playwright **26 passed** after the fix.
