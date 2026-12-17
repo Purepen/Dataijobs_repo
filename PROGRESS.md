@@ -27,6 +27,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
 | 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
+| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5, 11.6, 11.7 next |
 | 10 | 10.1, 10.2 (approved), 10.3, 10.5 passed; **10.4 live check waits for the full run**; site runs with `npm run build && npm run start` in frontend/ (API_URL) |
 | **Next** | **On power (tomorrow):** `docker compose start worker` (30-min refresh) → observe 10.4; Workable remainder (`--source cc`) + retry 116 list errors, reverify, promote; full run → 7.4 report + 8.4. Day 11 (11.1–11.7 incl. logos) can start without power |
 
@@ -721,3 +722,40 @@ Backend suite **357 passed, 1 skipped**; ruff clean; tsc clean.
   Worker service **left stopped** (laptop on battery); user: test 10.4 **tomorrow**, not today.
 - **Company logos (user).** New PLAN stage 11.7: logo from the company's own (identity-accepted) ATS board page, else
   the site's touch icon/favicon; cached in our DB and served from our host; initials as fallback.
+
+## Day 11 — Website II and SEO — 2026-12-18 — 11.1, 11.3, 11.4 passed; 11.2 passed locally (Google test needs a domain)
+
+Before Day 11: the plan-to-stages skill gained step "3b. Arrange the project layout, and finish every restructure",
+rule 7 and a "Project layout" template (user request: make today's layout work the skill's format).
+
+**11.1 Job detail — passed.** `npx playwright test tests/job-detail.spec.ts` → 3 passed: a full job (redirected from
+`/jobs/<id>` to `/jobs/<id>-<slug>`) renders > 300 characters, Apply link `rel` has nofollow + noopener, Pay row shown;
+a snippet job renders ≤ 300 characters and "Read the full posting on <host>"; an unknown id → 404 page. Closed-job
+notice is built but **not observed**: no job has expired yet.
+
+**11.2 JobPosting JSON-LD — passed locally; Rich Results Test pending a public URL.** Rules read from Google's
+JobPosting docs (developers.google.com/search/docs/appearance/structured-data/job-posting, 2026-12-18; page shows no
+"last updated" date): required datePosted, description (HTML), hiringOrganization, jobLocation with addressCountry,
+title; TELECOMMUTE only for 100 % remote, with applicantLocationRequirements (then jobLocation not required);
+validThrough only when the expiry is known; single-job pages only; markup must be visible on the page; no expired jobs.
+`lib/jobposting.ts` maps real columns only and returns *no markup* when a required value is missing: not active,
+snippet (D11), no `posted_at` (never first_seen), no country. Hybrid jobs are not TELECOMMUTE. `<` escaped in the
+script JSON. Coverage (SQL): **1,598 of 1,632 active full jobs** get markup; 34 have no country; 0 lack posted_at.
+`tests/jobposting.spec.ts` → 2 passed (3 jobs: one remote, one with salary, one on-site/hybrid — required fields,
+datePosted = the API's posted_at, unitText in HOUR/DAY/WEEK/MONTH/YEAR, salary visible; snippet job has none).
+
+**11.3 Landing pages — passed.** `/<role>-jobs`, `/remote-<role>-jobs`, `/<role>-jobs/<region-slug | country-name-slug>`
+(country "india" yields to the India region page). API `GET /landings` lists only combinations with ≥ 1 active job.
+`node scripts/check-landings.mjs` → **559 routes** (role 10, remote 10, role×region 62, role×country 477),
+**0 failures, 559 unique titles**, every page ≥ 1 job card; 10 empty role×region combinations + 2 invalid paths →
+404. Role links on /roles and in the sidebar now point at the landing pages.
+
+**11.4 Sitemap and robots — passed.** Index `/sitemap.xml` → `/sitemaps/pages.xml` + `/sitemaps/jobs-N.xml` (≤ 50,000
+each; API `GET /sitemap-jobs`). D17 held: **no SITE_URL → `/sitemap.xml` and shards 404** ("SITE_URL is not set …"),
+robots.txt has no Sitemap line (`Allow: /`, `Disallow: /*?*cursor=`). Count check run with a throw-away
+`SITE_URL=http://localhost:3000` on the test server only (not written anywhere): `node scripts/check-sitemap.mjs` →
+shards 2; **urls 2,311 (jobs 1,743, pages 568)**, all unique. SQL: **1,743 active jobs** — equal; pages 568 = 9 static
++ 559 landing pages — equal. Server restarted without SITE_URL afterwards.
+
+Incident: a stray `python -` in one command waited on stdin and held the shell for 3 min; found by PID
+(`python.exe -`), stopped; the edit it blocked then applied exactly once (checked by grep). API tests: 28 passed.

@@ -208,6 +208,40 @@ def companies():
     return {"companies": [dict(r) for r in rows]}
 
 
+SITEMAP_PAGE_MAX = 50_000                # the sitemaps.org limit per file
+
+
+@app.get("/sitemap-jobs")
+def sitemap_jobs(page: Annotated[int, Query(ge=1)] = 1,
+                 size: Annotated[int, Query(ge=1, le=SITEMAP_PAGE_MAX)] = SITEMAP_PAGE_MAX):
+    """Active jobs for the sitemap (PLAN 11.4): id, title (for the URL slug) and last change, newest first."""
+    with _conn() as c:
+        total = c.execute("SELECT count(*) n FROM jobs WHERE status = 'active'").fetchone()["n"]
+        rows = c.execute("""SELECT id, title, greatest(listed_at, last_seen) AS lastmod FROM jobs
+                            WHERE status = 'active' ORDER BY id LIMIT %s OFFSET %s""",
+                         (size, (page - 1) * size)).fetchall()
+    return {"total": total, "jobs": [{"id": r["id"], "title": r["title"], "lastmod": _iso(r["lastmod"])} for r in rows]}
+
+
+@app.get("/landings")
+def landings():
+    """Role x place combinations that have at least one active job (PLAN 11.3 landing pages, 11.4 sitemap).
+    Only combinations that exist are returned, so the site never generates an empty page."""
+    with _conn() as c:
+        def q(sql):
+            return [dict(r) for r in c.execute(sql).fetchall()]
+        return {
+            "role": q("""SELECT role, count(*) AS jobs FROM jobs WHERE status = 'active' AND role IS NOT NULL
+                         GROUP BY 1 ORDER BY 1"""),
+            "role_region": q("""SELECT role, unnest(regions) AS region, count(*) AS jobs FROM jobs
+                                WHERE status = 'active' AND role IS NOT NULL GROUP BY 1, 2 ORDER BY 1, 2"""),
+            "role_country": q("""SELECT role, unnest(countries) AS country, count(*) AS jobs FROM jobs
+                                 WHERE status = 'active' AND role IS NOT NULL GROUP BY 1, 2 ORDER BY 1, 2"""),
+            "remote_role": q("""SELECT role, count(*) AS jobs FROM jobs WHERE status = 'active' AND role IS NOT NULL
+                                AND remote_type = 'remote' GROUP BY 1 ORDER BY 1"""),
+        }
+
+
 @app.get("/facets")
 def facets():
     """Counts of active jobs per filter value, for the site's filter menus. Values come from the taxonomy so a

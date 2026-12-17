@@ -161,3 +161,21 @@ def test_summary_keeps_paragraphs_apart_and_starts_at_the_role():
     assert _summary("<p>About Acme. We sell.</p><h3>About the role</h3><p>Build pipelines.</p>") == \
         "About the role Build pipelines."
     assert _summary(None) is None
+
+
+def test_landings_only_list_combinations_with_active_jobs(client):
+    got = client.get("/landings").json()
+    assert {r["role"]: r["jobs"] for r in got["role"]}["data_engineer"] == 1          # the expired one is not counted
+    assert {"role": "data_ai_leadership", "region": "us_ca", "jobs": 1} in got["role_region"]
+    assert {"role": "data_engineer", "country": "DE", "jobs": 1} in got["role_country"]
+    assert {r["role"] for r in got["remote_role"]} == {"ml_engineer", "data_ai_leadership"}
+    assert not any(r["role"] == "research_scientist" for r in got["role"])            # no jobs -> no page
+
+
+def test_sitemap_jobs_lists_every_active_job_once_and_pages(client):
+    r = client.get("/sitemap-jobs").json()
+    assert r["total"] == 7 and len(r["jobs"]) == 7 and len({j["id"] for j in r["jobs"]}) == 7
+    assert "Old Data Engineer" not in [j["title"] for j in r["jobs"]]
+    p1 = client.get("/sitemap-jobs", params={"size": 4}).json()["jobs"]
+    p2 = client.get("/sitemap-jobs", params={"size": 4, "page": 2}).json()["jobs"]
+    assert len(p1) == 4 and len(p2) == 3 and not {j["id"] for j in p1} & {j["id"] for j in p2}

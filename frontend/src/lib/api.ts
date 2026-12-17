@@ -72,3 +72,14 @@ export async function getJob(id: number): Promise<JobDetail | null> {
 export const getMeta = () => get<Meta>("/meta");
 export const getFacets = () => get<Facets>("/facets");
 export const getCompanies = () => get<{ companies: Company[] }>("/companies").then((r) => r.companies);
+
+export type Landings = {
+  role: { role: string; jobs: number }[];
+  role_region: { role: string; region: string; jobs: number }[];
+  role_country: { role: string; country: string; jobs: number }[];
+  remote_role: { role: string; jobs: number }[];
+};
+export const getLandings = () => get<Landings>("/landings");
+
+export type SitemapJobs = { total: number; jobs: { id: number; title: string; lastmod: string | null }[] };
+export const getSitemapJobs = (page: number, size: number) => get<SitemapJobs>(`/sitemap-jobs?page=${page}&size=${size}`);

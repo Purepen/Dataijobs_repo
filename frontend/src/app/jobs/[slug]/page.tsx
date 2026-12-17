@@ -6,6 +6,7 @@ import { countryName, formatDate, formatListed, formatSalary, initials, jobPath 
 import { ROLES, SENIORITY, WORK_MODES, byKey, familyOf } from "@/lib/taxonomy";
 import { Icon } from "@/components/Icon";
 import { JobCard } from "@/components/JobCard";
+import { jobPosting, toScriptJson } from "@/lib/jobposting";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -56,8 +57,10 @@ export default async function JobPage({ params }: Params) {
   // Aggregator terms (8.1): Remote OK asks for a followed link; everything else is nofollow.
   const rel = job.attribution?.follow ? "noopener" : "nofollow noopener";
   const now = Date.now();
+  const ld = jobPosting(job);
   return (
     <div className="wrap">
+      {ld.data && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toScriptJson(ld.data) }} />}
       <div className="detail">
         <article className={`fam-${familyOf(job.role)}`}>
           <Link className="back" href="/"><Icon name="arrowLeft" />All jobs</Link>

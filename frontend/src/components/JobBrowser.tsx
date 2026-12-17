@@ -7,6 +7,7 @@ import { Finder } from "@/components/Finder";
 import { FreshInk } from "@/components/FreshInk";
 import { JobCard } from "@/components/JobCard";
 import { Pager } from "@/components/Pager";
+import { REGIONS, ROLES, byKey } from "@/lib/taxonomy";
 
 const PAGE_SIZE = 20;
 
@@ -55,7 +56,8 @@ export async function JobBrowser({ path, title, lede, searchParams, base = {}, f
             </>
           )}
         </section>
-        <BrowseAside facets={facets} currentRole={filters.role} currentRegion={filters.region} />
+        <BrowseAside facets={facets} currentRole={filters.role ?? byKey(ROLES, base.role)?.slug}
+                     currentRegion={filters.region ?? byKey(REGIONS, base.region)?.slug} />
       </div>
     </>
   );

@@ -21,7 +21,7 @@ export default async function Roles() {
           const fam = familyOf(r.key);
           return (
             <li key={r.key}>
-              <Link className={`tile fam-${fam}`} href={`/?role=${r.slug}`}>
+              <Link className={`tile fam-${fam}`} href={`/${r.slug}-jobs`}>
                 <div className="tile-head num">{(roleCount[r.key] ?? 0).toLocaleString("en")}</div>
                 <div className="tile-body"><h3>{r.label} jobs</h3><p>{FAMILY_BLURB[fam]}</p></div>
               </Link>

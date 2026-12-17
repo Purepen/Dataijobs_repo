@@ -14,7 +14,7 @@ export function BrowseAside({ facets, currentRole, currentRegion }:
         <ul className="links">
           {ROLES.map((r) => (
             <li key={r.key}>
-              <Link href={`/?role=${r.slug}`} className={`fam-${familyOf(r.key)}`}
+              <Link href={`/${r.slug}-jobs`} className={`fam-${familyOf(r.key)}`}
                     aria-current={currentRole === r.slug ? "page" : undefined}>
                 <span className="dot" aria-hidden="true" />{r.label}<span className="count">{roleCount[r.key] ?? 0}</span>
               </Link>
