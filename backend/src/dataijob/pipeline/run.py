@@ -42,8 +42,12 @@ def run(*, trigger: str = "manual", limit: int | None = None, fetch=None, classi
     with db.connect() as conn:
         run_id = conn.execute("INSERT INTO runs (trigger, started) VALUES (%s, %s) RETURNING id",
                               (trigger, started)).fetchone()["id"]
-        companies = conn.execute("""SELECT id, name, ats, slug, first_fetched_at, last_job_count
-                                    FROM companies WHERE status = 'active' ORDER BY id""").fetchall()
+        # active companies, plus those watchlisted by source health (12.2) once a day, to see if they recovered
+        companies = conn.execute("""SELECT id, name, ats, slug, first_fetched_at, last_job_count, watchlist_reason
+                                    FROM companies WHERE status = 'active'
+                                       OR (status = 'watchlist' AND watchlist_reason = 'failures'
+                                           AND (last_attempt_at IS NULL OR last_attempt_at < %s - interval '24 hours'))
+                                    ORDER BY id""", (started,)).fetchall()
     if limit:
         companies = companies[:limit]
     if aggregators_only:                                # live check of aggregators without the long company sweep

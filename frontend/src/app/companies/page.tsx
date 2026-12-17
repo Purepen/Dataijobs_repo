@@ -1,3 +1,6 @@
+// Rendered per request (data cached 5 min by fetch): a Docker build has no API to prerender from (12.1).
+export const dynamic = "force-dynamic";
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getCompanies } from "@/lib/api";

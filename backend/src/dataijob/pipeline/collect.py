@@ -9,7 +9,7 @@ from ..classify.rules import NO, YES, classify as rules_classify
 from ..core import config, db
 from ..sources import ats
 from ..sources.aggregators import AGGREGATORS
-from .types import Candidate, RunStats
+from .types import LOG, Candidate, RunStats
 
 
 def _fetch(company: dict, session) -> tuple[dict, ats.FetchResult | None, str | None]:
@@ -17,6 +17,9 @@ def _fetch(company: dict, session) -> tuple[dict, ats.FetchResult | None, str | 
         return company, ats.fetch(company["ats"], company["slug"], session), None
     except ats.FetchError as e:
         return company, None, str(e)[:300]
+
+WATCHLIST_AFTER_FAILURES = 5        # PLAN 12.2
+
 
 def _collect(companies, fetch, stats: RunStats, started: datetime):
     session = ats.session()
@@ -32,10 +35,20 @@ def _collect(companies, fetch, stats: RunStats, started: datetime):
                 if err is not None or (res.status != "found" and had_jobs):
                     # D12: an error, or a board that had jobs and now says empty / not_found, is a failed fetch
                     reason = err or f"{res.status} after {c['last_job_count']} jobs"
-                    conn.execute("UPDATE companies SET consecutive_failures = consecutive_failures + 1 WHERE id = %s",
-                                 (c["id"],))
+                    n = conn.execute("""UPDATE companies SET consecutive_failures = consecutive_failures + 1,
+                                        last_attempt_at = %s WHERE id = %s RETURNING consecutive_failures""",
+                                     (started, c["id"])).fetchone()["consecutive_failures"]
                     stats.add(source, "fetch_failed")
                     stats.failures[source] = reason[:200]
+                    if n >= WATCHLIST_AFTER_FAILURES and conn.execute(
+                            """UPDATE companies SET status = 'watchlist', watchlist_reason = 'failures'
+                               WHERE id = %s AND status = 'active' RETURNING id""", (c["id"],)).fetchone():
+                        # 12.2: its jobs can no longer be verified as open -> closed, reopened if the board recovers
+                        closed = conn.execute("""UPDATE jobs SET status = 'expired', expired_at = %s,
+                                                 expired_reason = 'source_unreachable'
+                                                 WHERE source = %s AND status = 'active'""", (started, source)).rowcount
+                        stats.add(source, "watchlisted")
+                        stats.add(source, "closed_source_unreachable", closed)
                     continue
                 jobs = res.jobs
                 stats.add(source, "fetched", len(jobs))
@@ -43,9 +56,18 @@ def _collect(companies, fetch, stats: RunStats, started: datetime):
                 known = {r["external_url"] for r in conn.execute(
                     "SELECT external_url FROM jobs WHERE source = %s", (source,)).fetchall()}
                 seen = [j.url for j in jobs if j.url in known]
+                if c.get("watchlist_reason") == "failures":       # 12.2: the board answers again
+                    conn.execute("UPDATE companies SET status = 'active', watchlist_reason = NULL WHERE id = %s",
+                                 (c["id"],))
+                    stats.add(source, "recovered")
                 if seen:
                     conn.execute("UPDATE jobs SET last_seen = %s, missed_fetches = 0 WHERE external_url = ANY(%s)",
                                  (started, seen))
+                    reopened = conn.execute("""UPDATE jobs SET status = 'active', expired_at = NULL, expired_reason = NULL
+                                               WHERE external_url = ANY(%s) AND status = 'expired'
+                                               AND expired_reason = 'source_unreachable'""", (seen,)).rowcount
+                    if reopened:
+                        stats.add(source, "reopened", reopened)
                     # a seen duplicate keeps its active twin alive (the job is still open in another location)
                     conn.execute("""UPDATE jobs SET last_seen = %s, missed_fetches = 0 WHERE id IN
                                     (SELECT dup_of FROM jobs WHERE external_url = ANY(%s) AND dup_of IS NOT NULL)""",
@@ -62,8 +84,8 @@ def _collect(companies, fetch, stats: RunStats, started: datetime):
                                                 r.role if r.is_data_ai == YES else None, r.seniority,
                                                 classify_llm.Label(True, r.role, "rules") if r.is_data_ai == YES else None))
                 conn.execute("""UPDATE companies SET last_ok_at = %s, last_job_count = %s, consecutive_failures = 0,
-                                first_fetched_at = COALESCE(first_fetched_at, %s) WHERE id = %s""",
-                             (started, len(jobs), started, c["id"]))
+                                last_attempt_at = %s, first_fetched_at = COALESCE(first_fetched_at, %s) WHERE id = %s""",
+                             (started, len(jobs), started, started, c["id"]))
                 ok_sources.append(source)
     return candidates, ok_sources
 
@@ -103,9 +125,32 @@ def _agg_fetch(key: str, session) -> tuple[str, ats.FetchResult | None, str | No
         return key, None, str(e)[:300]
 
 
+# PLAN 12.4: aggregators that need an API key. Each is built only once its key exists AND it has its own terms entry
+# in aggregator_terms.md (8.1); until then a run logs the skip instead of failing or guessing.
+KEYED_AGGREGATORS = {"adzuna": ("ADZUNA_APP_ID", "ADZUNA_APP_KEY"), "careerjet": ("CAREERJET_AFFID",),
+                     "jooble": ("JOOBLE_KEY",)}
+
+
+def keyed_aggregator_status() -> dict[str, str]:
+    out = {}
+    for key, names in KEYED_AGGREGATORS.items():
+        missing = [n for n in names if not getattr(config, n, None)]
+        if missing:
+            out[key] = f"skipped: no key ({', '.join(missing)})"
+        elif key not in AGGREGATORS:
+            out[key] = "skipped: key present, source not built yet (needs its 8.1 terms entry and fixtures)"
+        else:
+            out[key] = "enabled"
+    return out
+
+
 def _collect_aggregators(stats: RunStats, started: datetime, fetch=None):
     """Same safeguards as company boards (D12), for sources whose terms ALLOW display (aggregator_terms.md)."""
     fetch = fetch or _agg_fetch
+    for key, status in keyed_aggregator_status().items():
+        if status != "enabled":
+            LOG(f"aggregator {key} {status}")
+            stats.add(key, "skipped_no_key" if status.startswith("skipped: no key") else "skipped_not_built")
     with db.connect() as conn:
         sources = conn.execute("""SELECT key, content_policy, first_fetched_at, last_job_count FROM sources
                                   WHERE kind = 'aggregator' AND enabled AND terms_decision = 'allow' ORDER BY key""").fetchall()

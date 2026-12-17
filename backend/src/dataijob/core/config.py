@@ -48,6 +48,7 @@ CAREERJET_AFFID = _str("CAREERJET_AFFID")
 JOOBLE_KEY = _str("JOOBLE_KEY")
 
 INGEST_WORKERS = _num("INGEST_WORKERS", int, 6)     # job_search OOM'd a 1 GB container at 16 (2026-10-12)
+RUN_COMPANY_LIMIT = _num("RUN_COMPANY_LIMIT", int)   # test knob (12.1 smoke install): fetch only the first N companies
 
 
 def user_agent() -> str:

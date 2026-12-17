@@ -24,3 +24,4 @@ out/
 Thumbs.db
 .vscode/
 backend/logs/
+backend/backups/

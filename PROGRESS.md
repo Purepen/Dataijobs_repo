@@ -27,7 +27,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
 | 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
-| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5 partial (perf 70–87 at CPU×4, 99–100 calibrated; a11y + SEO 100); 11.7 built (sample 25 logos ok; full fetch on power); **11.6 checks pass, user sign-off on screenshots pending** |
+| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5 partial (perf 70–87 at CPU×4, 99–100 calibrated; a11y + SEO 100); 11.7 built (sample 25 logos ok; full fetch on power); **11.6 passed (user approved 2026-12-18)** |
 | 10 | 10.1, 10.2 (approved), 10.3, 10.5 passed; **10.4 live check waits for the full run**; site runs with `npm run build && npm run start` in frontend/ (API_URL) |
 | **Next** | **On power (tomorrow):** `docker compose start worker` (30-min refresh) → observe 10.4; Workable remainder (`--source cc`) + retry 116 list errors, reverify, promote; full run → 7.4 report + 8.4. Day 11 (11.1–11.7 incl. logos) can start without power |
 
@@ -795,3 +795,5 @@ fixed from the screenshots: on pages that fix filters (landing pages) the 4-colu
 → flexible row. Finish items added: favicon `app/icon.svg`, theme-color (both schemes), share image
 `/opengraph-image` (1200×630, flat band colour, self-hosted fonts; viewed), ::selection, designed 404 and error page,
 reduced motion. Playwright **26 passed** after the fix.
+
+**11.6 sign-off (user, 2026-12-18):** "move to day 12, approved!" → 11.6 passed.

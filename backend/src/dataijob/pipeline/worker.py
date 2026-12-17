@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 
 import psycopg
 
-from ..core import config, db
+from ..core import config, db, registry
 from .run import run as pipeline_run
 
 LOCK_KEY = 4242_0001             # arbitrary constant, unique to Dataijob's pipeline
@@ -30,7 +30,7 @@ def run_locked(trigger: str = "scheduled") -> bool:
             return False
         try:
             print(f"{_now()} run starting ({trigger})", flush=True)
-            out = pipeline_run(trigger=trigger)
+            out = pipeline_run(trigger=trigger, limit=config.RUN_COMPANY_LIMIT)
             print(f"{_now()} run {out['run_id']} finished: {out['totals']}", flush=True)
         except Exception:
             print(f"{_now()} run failed:\n{traceback.format_exc()}", flush=True)
@@ -41,6 +41,7 @@ def run_locked(trigger: str = "scheduled") -> bool:
 
 def main() -> int:
     db.migrate()
+    print(f"{_now()} registry: {registry.load()}", flush=True)     # clean install: companies.json -> table (12.1)
     interval = config.REFRESH_HOURS * 3600
     print(f"{_now()} worker up; refresh every {config.REFRESH_HOURS} h", flush=True)
     while True:

@@ -247,3 +247,57 @@ def test_failing_aggregator_expires_nothing(test_db):
                            aggregator_fetch=lambda key, s: (key, None, "HTTP 503"))
         assert out["failures"].get("himalayas") == "HTTP 503"
     assert rows()[0]["status"] == "active"
+
+
+# --- 12.2 source health -------------------------------------------------------------------------------------------
+
+def test_company_is_watchlisted_after_5_failed_runs_not_before_and_recovers(test_db):
+    ok = ats.FetchResult("found", [job("Data Engineer", "u/h1")])
+    pipeline.run(fetch=feeds(ok), classify=no_llm)
+    company = lambda: rows("SELECT status, watchlist_reason, consecutive_failures FROM companies")[0]
+    for n in range(1, 5):
+        pipeline.run(fetch=feeds(RuntimeError("boom")), classify=no_llm)
+        assert company()["status"] == "active" and company()["consecutive_failures"] == n
+        assert rows("SELECT status FROM jobs")[0]["status"] == "active"           # D12: failures expire nothing
+    out = pipeline.run(fetch=feeds(RuntimeError("boom")), classify=no_llm)
+    assert company() == {"status": "watchlist", "watchlist_reason": "failures", "consecutive_failures": 5}
+    j = rows("SELECT status, expired_reason FROM jobs")[0]
+    assert (j["status"], j["expired_reason"]) == ("expired", "source_unreachable")
+    assert out["totals"]["watchlisted"] == 1
+    # not retried within 24 h
+    calls = []
+    def spy(c, s):
+        calls.append(c["slug"])
+        return c, ok, None
+    pipeline.run(fetch=spy, classify=no_llm)
+    assert calls == []
+    # a day later it is retried; the board answers -> active again, the still-posted job reopens
+    with db.connect() as c:
+        c.execute("UPDATE companies SET last_attempt_at = last_attempt_at - interval '25 hours'")
+    pipeline.run(fetch=spy, classify=no_llm)
+    assert calls == ["acme"]
+    assert company() == {"status": "active", "watchlist_reason": None, "consecutive_failures": 0}
+    j = rows("SELECT status, expired_reason, expired_at FROM jobs")[0]
+    assert (j["status"], j["expired_reason"], j["expired_at"]) == ("active", None, None)
+
+
+def test_source_health_view_lists_failing_companies(test_db):
+    pipeline.run(fetch=feeds(RuntimeError("boom")), classify=no_llm)
+    r = rows("SELECT kind, source, consecutive_failures FROM source_health WHERE kind = 'company'")
+    assert r == [{"kind": "company", "source": "greenhouse:acme", "consecutive_failures": 1}]
+
+
+# --- 12.4 keyed aggregators ---------------------------------------------------------------------------------------
+
+def test_keyed_aggregators_without_keys_are_skipped_with_a_log_line(test_db, monkeypatch, capsys):
+    from dataijob.pipeline import collect
+    for n in ("ADZUNA_APP_ID", "ADZUNA_APP_KEY", "CAREERJET_AFFID", "JOOBLE_KEY"):
+        monkeypatch.setattr(config, n, None)
+    monkeypatch.setattr(config, "JOOBLE_KEY", "present-in-test")              # key but no source built yet
+    out = pipeline.run(fetch=feeds(ats.FetchResult("found", [])), classify=no_llm, aggregators_only=True)
+    log = capsys.readouterr().out
+    assert "aggregator adzuna skipped: no key (ADZUNA_APP_ID, ADZUNA_APP_KEY)" in log
+    assert "aggregator careerjet skipped: no key (CAREERJET_AFFID)" in log
+    assert "aggregator jooble skipped: key present, source not built yet" in log
+    assert out["sources"]["adzuna"] == {"skipped_no_key": 1}
+    assert collect.keyed_aggregator_status()["jooble"].startswith("skipped: key present")
