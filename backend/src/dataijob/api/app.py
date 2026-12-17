@@ -14,7 +14,7 @@ from datetime import datetime
 from typing import Annotated
 
 import psycopg
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from psycopg.rows import dict_row
 
@@ -45,7 +45,8 @@ def _conn():
 
 LIST_COLS = """j.id, j.title, j.company_name, j.location_raw, j.countries, j.regions, j.remote_type, j.salary_min,
                j.salary_max, j.salary_currency, j.salary_period, j.role, j.seniority, j.listed_at, j.posted_at,
-               j.first_seen, j.content_policy, j.source, j.description"""
+               j.first_seen, j.content_policy, j.source, j.description,
+               (SELECT l.company_id FROM company_logos l WHERE l.company_id = j.company_id AND l.status = 'ok') AS logo_id"""
 
 _BLOCK = re.compile(r"<(/?(?:p|br|li|ul|ol|div|h[1-6]|tr|td|blockquote)\b[^>]*)>", re.I)
 
@@ -60,7 +61,7 @@ def _job(r: dict) -> dict:
            "role": r["role"], "seniority": r["seniority"],
            "salary": None, "listed_at": _iso(r["listed_at"]), "posted_at": _iso(r["posted_at"]),
            "first_seen": _iso(r["first_seen"]), "content_policy": r["content_policy"],
-           "summary": _summary(r["description"])}
+           "summary": _summary(r["description"]), "logo_id": r["logo_id"]}
     if r["salary_min"] is not None or r["salary_max"] is not None:          # D9: structured fields only
         out["salary"] = {"min": _num(r["salary_min"]), "max": _num(r["salary_max"]),
                          "currency": r["salary_currency"], "period": r["salary_period"]}
@@ -221,6 +222,18 @@ def sitemap_jobs(page: Annotated[int, Query(ge=1)] = 1,
                             WHERE status = 'active' ORDER BY id LIMIT %s OFFSET %s""",
                          (size, (page - 1) * size)).fetchall()
     return {"total": total, "jobs": [{"id": r["id"], "title": r["title"], "lastmod": _iso(r["lastmod"])} for r in rows]}
+
+
+@app.get("/logos/{company_id}")
+def logo(company_id: int):
+    """A company's stored logo (PLAN 11.7): PNG <= 128 px, re-encoded on fetch, never hot-linked."""
+    with _conn() as c:
+        r = c.execute("SELECT image, content_type FROM company_logos WHERE company_id = %s AND status = 'ok'",
+                      (company_id,)).fetchone()
+    if not r:
+        raise HTTPException(404, "no logo")
+    return Response(content=bytes(r["image"]), media_type=r["content_type"],
+                    headers={"Cache-Control": "public, max-age=86400", "X-Content-Type-Options": "nosniff"})
 
 
 @app.get("/landings")

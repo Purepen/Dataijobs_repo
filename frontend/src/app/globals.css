@@ -322,3 +322,8 @@ a { color: inherit; }
 .badge { font-family: var(--font-body); font-weight: 700; }           /* mono "O" read as zero */
 .more-grid .field { background: var(--surface); border-color: var(--line-strong); }
 .applybox .btn { width: 100%; white-space: nowrap; padding: 0 var(--s-4); }
+
+/* company logos (PLAN 11.7): always on a white tile so transparent and dark logos stay visible in dark mode */
+:root { --logo-bg: #ffffff; }
+.badge-logo { background: var(--logo-bg); border: 1px solid var(--line); padding: 4px; overflow: hidden; }
+.badge-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }

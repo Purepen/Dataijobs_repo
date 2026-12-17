@@ -27,7 +27,7 @@ A stage that failed is recorded as failed. It does not roll forward.
 | 7 | 7.1 passed (Lever caveat); 7.3 complete (116 list errors to retry); **7.2: 1,274 Workable slugs left** (PC slept); **7.4 not done**; registry active 2,725 |
 | 8 | 8.1, 8.2, 8.3 passed; **8.4 pending** — the same full run as 7.4 |
 | 9 | **9.1–9.4 passed 2026-12-17** (API in Compose on 127.0.0.1:8000) |
-| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5, 11.6, 11.7 next |
+| 11 | 11.1, 11.3, 11.4 passed; 11.2 passed locally (Rich Results Test needs a domain); 11.5 partial (perf 70–87 at CPU×4, 99–100 calibrated; a11y + SEO 100); 11.7 built (sample 25 logos ok; full fetch on power); 11.6 next |
 | 10 | 10.1, 10.2 (approved), 10.3, 10.5 passed; **10.4 live check waits for the full run**; site runs with `npm run build && npm run start` in frontend/ (API_URL) |
 | **Next** | **On power (tomorrow):** `docker compose start worker` (30-min refresh) → observe 10.4; Workable remainder (`--source cc`) + retry 116 list errors, reverify, promote; full run → 7.4 report + 8.4. Day 11 (11.1–11.7 incl. logos) can start without power |
 
@@ -759,3 +759,27 @@ shards 2; **urls 2,311 (jobs 1,743, pages 568)**, all unique. SQL: **1,743 activ
 
 Incident: a stray `python -` in one command waited on stdin and held the shell for 3 min; found by PID
 (`python.exe -`), stopped; the edit it blocked then applied exactly once (checked by grep). API tests: 28 passed.
+
+**11.7 Company logos — built and checked on a sample; full fetch with the on-power batch.** Where each ATS keeps the
+company logo was read off live boards (2 per ATS), not assumed: Greenhouse `.../external_greenhouse_job_boards/logos/`,
+Ashby `logoSquareImageUrl` in the page data, Lever `lever-client-logos`, SmartRecruiters `sr-company-logo-prod`,
+Workable `/accounts/<id>/192x192/`, Personio `assets.cdn.personio.de/logos/`, Teamtailor `favicon_apple`;
+Recruitee boards have none. Rejected on purpose: vendor icons (Ashby, Workable, SmartRecruiters), banners
+(Databricks og:image, Ashby social card), SVG. Fallback: the company website's apple-touch-icon (540 of 2,725 active
+companies have a website). `discovery/logos.py` (+ migration 007 `company_logos`, Pillow 13.0.0): PNG ≤ 128 px,
+aspect 0.4–3.5, stored once, re-checked after 30 days; API `GET /logos/{id}` + `logo_id` on jobs; the site serves it
+at `/logos/<id>` (own host). Live sample, 5 random active companies per ATS (45): first pass found Lever serves logos
+as `application/octet-stream` and wordmarks (~3:1) were rejected — both fixed (content sniffing; ratio 3.5);
+**25 logos ok** (board 18, site icon 7), others none (SVG-only, no logo on board, no website). Contact sheet of all
+25 checked by eye against names: all belong to their boards ("AIS" shows "Advansys": board slug `advansys-is`,
+board name "AIS" — correct). Tests: `test_logos.py` 19 passed; API 29 passed; Playwright `logos.spec.ts`: logo
+rendered from `/logos/<id>` and **the only host requested is localhost:3000**. Full run:
+`uv run python -m dataijob.discovery.logos --keep-awake --max-minutes 20` (≈ 5,500 requests; Workable 4 s gap).
+
+**11.5 Performance and accessibility — PARTIAL.** Lighthouse 13.9.0 (pinned), Playwright's Chromium 1259, mobile
+preset, production build. Canonical URLs were relative (SEO 92 on the job page) → `metadataBase` from SITE_URL; with a
+throw-away `SITE_URL=http://localhost:3000`: canonical absolute, **SEO 100 on all three**. **Accessibility 100 on all
+three.** Performance: default CPU ×4 → home 71, filtered 70, job 87 (TBT 0.5–2.8 s, LCP ≤ 2.0 s, CLS 0); this laptop's
+benchmarkIndex varied 597–1,119 between runs (on battery). Calibrated CPU ×1 → **99 / 100 / 100**. The ≥ 90 bar is met
+only under calibrated throttling, so 11.5 is recorded as partial: re-measure with PageSpeed Insights on the real host.
+JS shipped ≈ 140 KB (React/Next runtime); most UI is server-rendered.

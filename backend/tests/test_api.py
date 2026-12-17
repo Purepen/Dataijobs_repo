@@ -179,3 +179,20 @@ def test_sitemap_jobs_lists_every_active_job_once_and_pages(client):
     p1 = client.get("/sitemap-jobs", params={"size": 4}).json()["jobs"]
     p2 = client.get("/sitemap-jobs", params={"size": 4, "page": 2}).json()["jobs"]
     assert len(p1) == 4 and len(p2) == 3 and not {j["id"] for j in p1} & {j["id"] for j in p2}
+
+
+def test_logo_id_and_logo_bytes(client):
+    import io
+    from PIL import Image
+    buf = io.BytesIO(); Image.new("RGB", (32, 32), (1, 2, 3)).save(buf, "PNG")
+    with db.connect() as c:
+        c.execute("INSERT INTO companies (name, ats, slug, status) VALUES ('Acme AI', 'greenhouse', 'acme', 'active')")
+        cid = c.execute("SELECT id FROM companies WHERE slug = 'acme'").fetchone()["id"]
+        c.execute("UPDATE jobs SET company_id = %s WHERE company_name = 'Acme AI'", (cid,))
+        c.execute("INSERT INTO company_logos (company_id, status, source, content_type, image, width, height) "
+                  "VALUES (%s, 'ok', 'board', 'image/png', %s, 32, 32)", (cid, buf.getvalue()))
+    jobs = {j["company"]: j["logo_id"] for j in client.get("/jobs").json()["jobs"]}
+    assert jobs["Acme AI"] == cid and jobs["Globex"] is None
+    r = client.get(f"/logos/{cid}")
+    assert r.status_code == 200 and r.headers["content-type"] == "image/png" and r.content == buf.getvalue()
+    assert client.get("/logos/999999").status_code == 404

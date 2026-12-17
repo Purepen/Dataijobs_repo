@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { getJob, listJobs, type JobDetail } from "@/lib/api";
-import { countryName, formatDate, formatListed, formatSalary, initials, jobPath } from "@/lib/format";
+import { countryName, formatDate, formatListed, formatSalary, jobPath } from "@/lib/format";
 import { ROLES, SENIORITY, WORK_MODES, byKey, familyOf } from "@/lib/taxonomy";
+import { CompanyBadge } from "@/components/CompanyBadge";
 import { Icon } from "@/components/Icon";
 import { JobCard } from "@/components/JobCard";
 import { jobPosting, toScriptJson } from "@/lib/jobposting";
@@ -72,7 +73,7 @@ export default async function JobPage({ params }: Params) {
             </div>
           )}
           <header className="detail-head" style={{ marginTop: "var(--s-4)" }}>
-            <div className="badge" aria-hidden="true">{initials(job.company)}</div>
+            <CompanyBadge company={job.company} logoId={job.logo_id} />
             <div>
               <h1>{job.title}</h1>
               <p className="company">at <b>{job.company}</b></p>

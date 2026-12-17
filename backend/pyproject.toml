@@ -12,6 +12,7 @@ dependencies = [
     "fastapi>=0.168.1",
     "geonamescache>=3.0.2",
     "nh3>=0.3.8",
+    "pillow>=13.0.0",
     "psycopg[binary]>=3.3.10",
     "pycountry>=26.2.16",
     "requests>=2.34.2",

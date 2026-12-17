@@ -21,6 +21,7 @@ export type JobSummary = {
   first_seen: string;
   content_policy: "full" | "snippet";
   summary: string | null;
+  logo_id: number | null;
 };
 
 export type JobDetail = JobSummary & {

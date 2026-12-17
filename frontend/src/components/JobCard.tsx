@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { JobSummary } from "@/lib/api";
-import { formatListed, formatSalary, initials, jobPath } from "@/lib/format";
+import { formatListed, formatSalary, jobPath } from "@/lib/format";
 import { ROLES, WORK_MODES, byKey, familyOf } from "@/lib/taxonomy";
+import { CompanyBadge } from "@/components/CompanyBadge";
 import { Icon } from "@/components/Icon";
 
 // One bordered card per job (DESIGN.md section 3). The title link stretches over the whole card.
@@ -11,7 +12,7 @@ export function JobCard({ job, now }: { job: JobSummary; now: number }) {
   const mode = byKey(WORK_MODES, job.remote_type);
   return (
     <li className={`card fam-${familyOf(job.role)}`} data-listed={job.listed_at ?? undefined}>
-      <div className="badge" aria-hidden="true">{initials(job.company)}</div>
+      <CompanyBadge company={job.company} logoId={job.logo_id} />
       <div>
         <h3>
           <Link className="card-link" href={jobPath(job.id, job.title)}>{job.title}</Link>

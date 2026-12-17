@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getMeta } from "@/lib/api";
+import { siteUrl } from "@/lib/site";
 import { RelativeTime } from "@/components/RelativeTime";
 import { Tabs } from "@/components/Tabs";
 import "./globals.css";
@@ -23,7 +24,11 @@ const mono = localFont({
   variable: "--font-mono", display: "swap", preload: false,
 });
 
+const SITE = siteUrl();
+
 export const metadata: Metadata = {
+  // Canonical and share URLs become absolute once SITE_URL exists (D17); until then they stay relative.
+  ...(SITE ? { metadataBase: new URL(SITE) } : {}),
   title: { default: "Dataijob: data and AI jobs, newest first", template: "%s | Dataijob" },
   description: "Data and AI jobs from company career pages worldwide, checked every few hours, newest first.",
 };
