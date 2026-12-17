@@ -1,6 +1,6 @@
 """Postgres access (psycopg 3) and numbered SQL migrations.
 
-Run:  uv run python -m dataijob.db migrate
+Run:  uv run python -m dataijob.core.db migrate
 Migrations are backend/migrations/NNN_name.sql, applied in order, each in its own transaction, recorded in
 schema_migrations. An applied file is never edited; changes go in a new file.
 """
@@ -55,7 +55,7 @@ def migrate() -> list[str]:
 
 def main(argv: list[str]) -> int:
     if argv[1:] != ["migrate"]:
-        print("usage: python -m dataijob.db migrate")
+        print("usage: python -m dataijob.core.db migrate")
         return 2
     applied = migrate()
     print(f"applied {len(applied)} migration(s)" + (f": {', '.join(applied)}" if applied else ""))

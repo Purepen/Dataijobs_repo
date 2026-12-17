@@ -1,6 +1,6 @@
 """The single definition of Dataijob's role, seniority and region vocabularies (PLAN 3.1, D5, D6).
 
-The API validates against these; the web app reads the generated JSON (`python -m dataijob.taxonomy --export`).
+The API validates against these; the frontend reads the generated JSON (`python -m dataijob.core.taxonomy --export`).
 Changing a slug changes public URLs (/<role-slug>-jobs), so slugs are permanent once the site is live.
 """
 from __future__ import annotations
@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     if (sys.argv[1:] if argv is None else argv) == ["--export"]:
         print(json.dumps(export(), indent=2))
         return 0
-    print("usage: python -m dataijob.taxonomy --export")
+    print("usage: python -m dataijob.core.taxonomy --export")
     return 2
 
 

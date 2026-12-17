@@ -1,6 +1,6 @@
-/* Dataijob design tokens and component styles (PLAN 10.3, web/DESIGN.md, approved 2026-12-17).
+/* Dataijob design tokens and component styles (PLAN 10.3, frontend/DESIGN.md, approved 2026-12-17).
    Every colour lives here as a token named by its job; components never use raw hex.
-   Contrast for every text/background pair is computed by web/scripts/contrast.mjs. */
+   Contrast for every text/background pair is computed by frontend/scripts/contrast.mjs. */
 
 :root {
   color-scheme: light dark;

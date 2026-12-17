@@ -2,7 +2,7 @@
 
 A session-level Postgres advisory lock is held on a dedicated connection for the whole run, so a second worker (or a
 manual run that takes the same lock) skips instead of running twice. `runs` rows record start / finish / error.
-Run: python -m dataijob.worker            (in Docker: the `worker` service)
+Run: python -m dataijob.pipeline.worker            (in Docker: the `worker` service)
 """
 from __future__ import annotations
 

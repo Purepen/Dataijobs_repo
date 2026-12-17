@@ -12,13 +12,13 @@ If this session has no context, paste this and stop:
     Read c:\My files\Case_studies\Dataijob\PLAN.md and GUARDRAILS.md.
     Dataijob is a public website listing data & AI jobs worldwide, refreshed
     automatically every REFRESH_HOURS (default 6), newest first. Python
-    (FastAPI + ingestion pipeline + Postgres) in backend/, Next.js in web/,
+    (FastAPI + ingestion pipeline + Postgres) in backend/, Next.js in frontend/,
     run locally with Docker Compose. Job data comes from company ATS feeds
     (Greenhouse, Ashby, Lever, Workable, Recruitee, Personio, SmartRecruiters)
     and aggregator APIs; the company registry is backend/data/companies.json.
     It was seeded from c:\My files\Case_studies\job_search, which must not be
     modified. Nothing personal (CV, .env, outreach, tailoring) is copied.
-    Any work in web/ starts by loading the unvibe skill (design authority).
+    Any work in frontend/ starts by loading the unvibe skill (design authority).
     Work order (D20, 2026-12-17): chronological -- finish Day 7, then 8, 9,
     10, 11, 12 (7R refactor already done). Long network jobs run in
     time-boxed chunks (D21) when the laptop is on power. If the user writes "@pause@": stop everything at once, keep
@@ -75,10 +75,18 @@ final day, gated on the user's keys. Monetisation, email alerts, accounts and ho
 
 ### Layout
 
-| Path | Purpose | Stage |
-|---|---|---|
-| `backend/pyproject.toml`, `uv.lock` | Python project (uv) | 1.3 |
-Code lives under `backend/src/dataijob/` (uv src layout, Day 1). Package layout after 7R (D22):
+Two apps side by side in one repository (user, 2026-12-18: the frontend must be visible as its own folder):
+
+```
+Dataijob/
+  backend/     Python: ingestion pipeline, company discovery, public API (FastAPI), Postgres migrations, tests
+  frontend/    Next.js website (pages, components, design tokens, Playwright tests)
+  docker-compose.yml   postgres, worker, api (frontend service in 12.1)
+  PLAN.md  GUARDRAILS.md  PROGRESS.md
+```
+
+Backend code lives under `backend/src/dataijob/` (uv src layout), one package per responsibility (D22, Day 7R; the
+temporary alias modules from 7R were removed 2026-12-18):
 
 | Package / module | Purpose | Stage |
 |---|---|---|
@@ -86,16 +94,20 @@ Code lives under `backend/src/dataijob/` (uv src layout, Day 1). Package layout 
 | `sources/http.py`, `sources/types.py` | Shared HTTP session (one TLS context, 429 handling), `RawJob`, `FetchResult`, errors | 2.1, 6.x |
 | `sources/ats/<vendor>.py`, `sources/ats/__init__.py` | One module per ATS (greenhouse, ashby, lever, workable, recruitee, personio, smartrecruiters, teamtailor) + `fetch`, `fetch_detail` | 2.1–2.4 |
 | `sources/aggregators/` | Aggregator fetchers (terms-gated) | 8.x, 12.x |
-| `normalise/location.py`, `normalise/description.py`, `normalise/salary.py` | Countries/regions/remote; HTML cleaning + snippets; structured salary | 2.5, 3.3–3.4 |
+| `normalise/location.py`, `normalise/description.py`, `normalise/salary.py` | Countries/regions/remote; HTML cleaning, snippets, role excerpt; structured salary | 2.5, 3.3–3.4 |
 | `classify/rules.py`, `classify/prompts.py`, `classify/llm.py`, `classify/ledger.py` | Title rules; Claude prompts; Claude calls + cache; usage ledger and cap | 3.2, 4.x |
-| `pipeline/collect.py`, `label.py`, `store.py`, `expire.py`, `run.py`, `worker.py` | One ingestion stage per module; the run; the 6-hourly loop | 5.x |
+| `pipeline/collect.py`, `label.py`, `store.py`, `expire.py`, `run.py`, `worker.py` | One ingestion stage per module; the run; the refresh loop | 5.x |
 | `discovery/candidates.py`, `pacing.py`, `probe.py`, `verify.py`, `promote.py`, `reverify.py`, `common_crawl.py`, `lists.py` | Company discovery | 6.x–7.x |
-| old module names (`dataijob.pipeline`, `dataijob.worker`, …) | Kept as thin aliases so existing commands and the Docker image keep working | 7R |
+| `api/app.py` | Public read-only FastAPI | 9.x |
+| `backend/migrations/`, `backend/tests/`, `backend/scripts/` | SQL migrations; pytest suite; one-off scripts (golden sets, reports) | — |
 | `backend/data/companies.json` | Company registry (versioned in git) | 6.1 |
-| `backend/data/golden_titles.csv` | User-reviewed labelled titles | 3.5 |
-| `backend/dataijob/api/` | Public read-only FastAPI | 9.x |
-| `web/` | Next.js SSR site | 10.x–11.x |
-| `docker-compose.yml` | postgres, api, worker, web | 1.4, 12.x |
+| `frontend/src/app/` | Pages (App Router) and `globals.css` design tokens | 10.x–11.x |
+| `frontend/src/components/`, `frontend/src/lib/` | UI components; API client, filters, formatting, taxonomy | 10.x |
+| `frontend/tests/`, `frontend/scripts/` | Playwright tests; contrast check | 10.x |
+
+Entry points: `python -m dataijob.core.db migrate`, `python -m dataijob.pipeline --once`,
+`python -m dataijob.pipeline.worker`, `python -m dataijob.core.taxonomy --export`, `python -m dataijob.discovery.<probe|reverify|promote|common_crawl>`,
+`uvicorn dataijob.api.app:app`; in `frontend/`: `npm run build`, `npm run start`, `npx playwright test`.
 
 ### Must not be edited
 - Anything in `c:\My files\Case_studies\job_search` — read and copy from it only. It is the user's live personal tool.
@@ -115,7 +127,7 @@ Code lives under `backend/src/dataijob/` (uv src layout, Day 1). Package layout 
 - Backend tests: `cd backend && uv run pytest -q`
 - Stack: `docker compose up -d --build` · logs: `docker compose logs -f worker`
 - One pipeline run: `docker compose run --rm worker python -m dataijob.pipeline --once`
-- Web: `cd web && npm run dev` (dev) · `npm run build` (must pass before a stage that touches web/ is done)
+- Web: `cd web && npm run dev` (dev) · `npm run build` (must pass before a stage that touches frontend/ is done)
 - Windows note: use the Bash tool with forward slashes; paths contain a space (`My files`) — always quote.
 
 ### Version control
@@ -133,7 +145,7 @@ Local git from Day 1.1; remote is a private GitHub repo the user creates. Commit
 | D5 | Taxonomy | Data Analyst, BI/Analytics Engineer, Data Scientist, Data Engineer, ML Engineer, AI/LLM Engineer, MLOps/ML Platform, Research Scientist, Data/AI Product Manager, Data/AI Leadership | User |
 | D6 | Seniority | intern, junior, mid, senior, lead+ ; unknown allowed | User; "unknown" because many titles carry none |
 | D7 | Sort order | `listed_at DESC` where `listed_at` = `posted_at` capped at `first_seen`, or `first_seen` if no `posted_at`; jobs from a company's **first** fetch with no `posted_at` get `listed_at = NULL` and sort after dated jobs | Finding 4; stops a new company's old backlog landing on top |
-| D8 | Refresh | `REFRESH_HOURS` env, default 6; one run at a time (Postgres advisory lock) | User asked "every X hrs"; 6 is a chosen default |
+| D8 | Refresh | `REFRESH_HOURS` env, default 6; **set to 0.5 (30 min) in .env by the user, 2026-12-18**; the worker sleeps that long after each run ends, so runs never overlap; one run at a time (Postgres advisory lock) | User asked "every X hrs"; 6 is a chosen default |
 | D9 | Salary | Structured source fields only (e.g. Ashby `compensation`, Adzuna `salary_min/max`); never parsed out of prose at launch | Finding 6; prose parsing invents ranges |
 | D10 | Content policy | `content_policy` per source: `full` (company ATS) or `snippet` (aggregators, ≤ 300 chars + link). Workable is `full` only if 2.3 verifies a description endpoint | User: mixed by source |
 | D11 | Google for Jobs | `JobPosting` JSON-LD only on `full` jobs that are active; removed when expired | Markup on thin snippet pages risks a manual action |
@@ -145,7 +157,7 @@ Local git from Day 1.1; remote is a private GitHub repo the user creates. Commit
 | D16 | Registry target | 3,000 companies is the **aim**, not a check. The check is the computed count, reported as-is | Findings 7–8: reachable count unknown until probed |
 | D17 | User-Agent | `Dataijob-bot/0.1 (+https://<domain>/about/bot)` with the domain left as an env var; empty until a domain exists | Finding 3; no personal data |
 | D18 | Teamtailor | Included only if 2.4 verifies a public endpoint on ≥ 2 real customers — **verified 2026-12-15**: `{slug}.teamtailor.com/jobs.rss` on tibber, backtick, career; included | Finding 9 |
-| D19 | Design authority | The unvibe skill, loaded at the start of every session that touches `web/`. Order: user's brief ("very professional, updates itself, newest on top") > its 11 house rules > its principles > its finish defaults | User, 2026-12-15 |
+| D19 | Design authority | The unvibe skill, loaded at the start of every session that touches `frontend/`. Order: user's brief ("very professional, updates itself, newest on top") > its 11 house rules > its principles > its finish defaults | User, 2026-12-15 |
 | D20 | Work order | Chronological, with the rest of Day 7 **deferred** (user, 2026-12-17 "shall we move to stage 8?"): Day 8 now; 7.3 list chunks, the CC Workable remainder (slow, 4 s gap) and 7.4 run when on power, 7.4 after Day 8 so the region report includes aggregator jobs; then 9 → 10 → 11 → 12 | User, 2026-12-17: "continue with day 7 and follow the chronological order" (replaces the 2026-12-16 order 7R → 9 → 10 → 11) |
 | D21 | Long network jobs | Time-boxed chunks (`--max-minutes`, default 20), one network-heavy job at a time, resumable; "@pause@" stops everything | User, 2026-12-16; two parallel probes tripped Personio/Teamtailor |
 | D22 | Backend package layout | Responsibilities split into packages `core`, `sources`, `normalise`, `classify`, `pipeline`, `discovery` (layout table). Old `python -m` entry points keep working | User asked to remediate the monolithic modules, 2026-12-16; done before Day 9 so the API imports the final layout once |
@@ -189,7 +201,7 @@ announced.
 
 ### 1.5 Schema v1
 **Do.** `migrations/001_init.sql` + `dataijob/db.py migrate`: tables `companies` (name, ats, slug, website, regions[], status, first_fetched_at, last_ok_at, consecutive_failures), `sources`, `jobs` (id, source, external_url UNIQUE, apply_url, company_id, title, description, content_policy, location_raw, countries[], region, remote_type, salary_min, salary_max, salary_currency, salary_period, role, seniority, classified_by, posted_at, first_seen, last_seen, listed_at, missed_fetches, status active|expired|duplicate, dup_of, group_key, search tsvector), `runs`, `llm_cache`, `schema_migrations`. Indexes: `(status, listed_at DESC)`, GIN on search, trgm on company name.
-**Check.** `uv run python -m dataijob.db migrate` twice → second run applies 0 migrations; `psql ... -c "\d jobs"` lists every column above.
+**Check.** `uv run python -m dataijob.core.db migrate` twice → second run applies 0 migrations; `psql ... -c "\d jobs"` lists every column above.
 **Watch.** `listed_at` nullable but ordered `DESC NULLS LAST` everywhere; Postgres puts NULLs **first** on DESC by default, which floats undated jobs to the top.
 
 ---
@@ -228,7 +240,7 @@ announced.
 
 ### 3.1 Taxonomy module
 **Do.** `taxonomy.py`: the 10 roles of D5 and 6 seniority values of D6 as enums with display names and URL slugs. Single definition imported by API and (via generated JSON) by web.
-**Check.** `uv run python -m dataijob.taxonomy --export > ../web/src/taxonomy.json`; test asserts exactly 10 roles, slugs unique.
+**Check.** `uv run python -m dataijob.core.taxonomy --export > ../frontend/src/taxonomy.json`; test asserts exactly 10 roles, slugs unique.
 
 ### 3.2 Title rules
 **Do.** `classify_rules.py`: title → (role | None, seniority | unknown, is_data_ai: yes/no/ambiguous). Ordered regexes; seniority from title words (Intern, Junior, Senior, Staff, Principal, Lead, Head, Director, VP).
@@ -363,7 +375,7 @@ announced.
 *Reorganise the backend into packages by responsibility. No behaviour change, no network needed except the live check.*
 
 ### 7R.1 Baseline
-**Do.** Record the full test count and the public entry points that must keep working: `python -m dataijob.db migrate`, `python -m dataijob.pipeline --once`, `python -m dataijob.worker`, `python -m dataijob.taxonomy --export`, `python -m dataijob.discovery.{probe,promote,reverify,common_crawl}`, the scripts in `backend/scripts/`, the Docker `CMD`.
+**Do.** Record the full test count and the public entry points that must keep working: `python -m dataijob.core.db migrate`, `python -m dataijob.pipeline --once`, `python -m dataijob.pipeline.worker`, `python -m dataijob.core.taxonomy --export`, `python -m dataijob.discovery.{probe,promote,reverify,common_crawl}`, the scripts in `backend/scripts/`, the Docker `CMD`.
 **Check.** `uv run pytest -q` passes; the list is in PROGRESS with the exact counts.
 
 ### 7R.2 Move into packages
@@ -376,7 +388,7 @@ announced.
 **Check.** `grep` finds no internal import of an alias module; suite passes; a module-dependency check shows no import cycles (`python -X importtime` or a small script).
 
 ### 7R.4 Live and Docker check
-**Do.** One real fetch per ATS through the new `sources.ats.fetch`; rebuild the worker image; run `docker compose run --rm worker python -m dataijob.db migrate`.
+**Do.** One real fetch per ATS through the new `sources.ats.fetch`; rebuild the worker image; run `docker compose run --rm worker python -m dataijob.core.db migrate`.
 **Check.** Each ATS returns found/empty/not_found as before (counts recorded); the image builds and the command exits 0.
 
 ### 7R.5 Docs and log
@@ -429,17 +441,17 @@ announced.
 *Load the unvibe skill (Skill tool, `unvibe`) before any UI work, every session (D19).*
 
 ### 10.1 Next.js scaffold
-**Do.** `web/` with the current stable Next.js (version read from `npm view next version`, pinned exactly), TypeScript, App Router. Server components fetch the API. No UI kit or template theme (they bring Inter, gradients and rounded-2xl cards with them).
-**Check.** `npm run build` succeeds; `grep -ri "inter\|geist" web/src web/app` → no font imports.
+**Do.** `frontend/` with the current stable Next.js (version read from `npm view next version`, pinned exactly), TypeScript, App Router. Server components fetch the API. No UI kit or template theme (they bring Inter, gradients and rounded-2xl cards with them).
+**Check.** `npm run build` succeeds; `grep -ri "inter\|geist" frontend/src frontend/app` → no font imports.
 
 ### 10.2 Design brief (unvibe "before you design anything")
-**Do.** Write `web/DESIGN.md` (a design spec, not a plan): the one-line definition of quality; who visits (job seekers scanning many listings, often on phones) and what each page must do, cut until every section has one job; the look chosen from the subject (a dense, trustworthy listings index, not a marketing landing page); the one in-text highlight idea (rule 3); fonts (≤ 2 families, none on rule 6's banned list) with a one-line reason each; cool palette (rule 7).
+**Do.** Write `frontend/DESIGN.md` (a design spec, not a plan): the one-line definition of quality; who visits (job seekers scanning many listings, often on phones) and what each page must do, cut until every section has one job; the look chosen from the subject (a dense, trustworthy listings index, not a marketing landing page); the one in-text highlight idea (rule 3); fonts (≤ 2 families, none on rule 6's banned list) with a one-line reason each; cool palette (rule 7).
 **Check.** `DESIGN.md` has all six items; the user approves it (logged) before 10.3.
 **Watch.** The template homepage (centred hero, two buttons, "trusted by" logo row, three icon cards) is the default reflex for a job site. Dataijob's home page *is* the job list.
 
 ### 10.3 Design tokens and components
 **Do.** CSS custom properties named by job (`--text`, `--text-muted`, `--bg`, `--surface`, `--line`, `--accent`, `--danger`), light and designed dark mode, the unvibe type scale in rem (body ≥ 16px, `tabular-nums` for salaries and dates), spacing scale 4…160, ~3 radii. Self-host fonts with `font-display: swap`, preload the display face. Components: job row, filter panel, pagination, empty state, "closed job" notice.
-**Check.** `web/scripts/contrast.mjs` computes WCAG ratios for every text/background token pair in both themes and exits non-zero if any body pair < 4.5:1 or large/UI pair < 3:1; output pasted into PROGRESS. `grep -rn "#[0-9a-fA-F]\{3,6\}" web/src/components` → no raw hex.
+**Check.** `frontend/scripts/contrast.mjs` computes WCAG ratios for every text/background token pair in both themes and exits non-zero if any body pair < 4.5:1 or large/UI pair < 3:1; output pasted into PROGRESS. `grep -rn "#[0-9a-fA-F]\{3,6\}" frontend/src/components` → no raw hex.
 **Watch.** Job metadata (remote, seniority, salary, country) invites a row of pills joined with `·` — rule 1 bans exactly that. Put it in a table-like row or running text, designed in this stage, not improvised in 10.4.
 
 ### 10.4 Job list
@@ -476,9 +488,22 @@ announced.
 **Do.** Lighthouse on home, list-with-filters, job detail.
 **Check.** Scores recorded; Performance ≥ 90, Accessibility ≥ 95, SEO = 100 on all three (thresholds chosen).
 
+### 11.7 Company logos (user, 2026-12-18)
+**Do.** Replace the initials badge with the company's own logo where one can be found, cached so it is fetched once
+and reused for every later posting by that company. Sources in order, each recorded per logo: (1) the logo the
+company's own ATS board page shows (Greenhouse, Ashby, Lever, Workable … boards carry one), (2) the company website's
+`apple-touch-icon` / favicon when the registry knows the domain. Store in a `company_logos` table (company id, source
+URL, content type, bytes or file path, fetched_at, status), max 64 KB, re-checked monthly; served by the API from our
+own host (never hot-linked, so visitors are not tracked by third parties). Initials stay the fallback.
+**Check.** Count of active companies with a logo, by source, printed; 20 random logos viewed in a contact sheet and
+each matched to its company (a wrong logo is worse than initials); no request from the site to a third-party host
+(Playwright network log).
+**Watch.** Aggregator jobs have no registry company: never guess a logo by name. A board logo can belong to a
+parent or a recruiter (the wrong-company problem of 6.3): only use logos from boards whose identity is `accepted`.
+
 ### 11.6 Unvibe audit and finish
 **Do.** Run the skill's audit mode in its order: (1) code search for gradients, `border-left: [3-9]px`, `<hr`/`border-bottom`, small uppercase eyebrows, `·`/`•` in markup, banned fonts, `01`–`09` in headings, `infinite` animations, missing `prefers-reduced-motion`, `transition: all`, `outline: none` without `:focus-visible`, `<img>` without size; (2) contrast for every pair (10.3 script); (3) count `--accent` uses; (4) screenshots at 390px and 1440px of home, a filtered list, a full job, a snippet job, a closed job, 404. Also: favicon, theme-color, share image, `::selection`, designed 404. Copy pass for hype words ("Unlock", "Seamless", "cutting-edge"…).
-**Check.** `web/scripts/unvibe-grep.sh` exits 0 (each remaining hit justified in PROGRESS); contrast script exits 0; every item in the skill's finish checklist ticked in PROGRESS with evidence; user signs off on the screenshots.
+**Check.** `frontend/scripts/unvibe-grep.sh` exits 0 (each remaining hit justified in PROGRESS); contrast script exits 0; every item in the skill's finish checklist ticked in PROGRESS with evidence; user signs off on the screenshots.
 **Watch.** `--accent` creeps onto every link, icon and heading; rule 11 allows it on the one action that matters (Apply) and the one highlight idea.
 
 ---
@@ -509,7 +534,7 @@ announced.
 ## Verification
 
 1. `cd backend && uv run pytest -q` — all tests.
-2. `uv run python -m dataijob.db migrate` — idempotent.
+2. `uv run python -m dataijob.core.db migrate` — idempotent.
 3. **`docker compose run --rm worker python -m dataijob.pipeline --once` then compare `runs` counts with `SELECT count(*) FROM jobs WHERE status='active'`** — the one that matters most: it proves the site shows what the sources returned, no more, no less.
 4. `uv run pytest tests/test_golden.py` — classifier against user-reviewed labels.
 5. `cd web && npm run build && npx playwright test`.
@@ -541,5 +566,5 @@ Monetisation (affiliate optimisation, paid listings, employer posting), email al
 deployment, analytics, admin dashboard, Workday, LinkedIn/Indeed/Glassdoor data, mobile apps, multilingual UI.
 
 Launch promotion (social posts) is out of scope for the build. When it starts, use the **flyer-carousel** skill
-(it uses the `toapi` key in `.env`); the carousels use the palette and fonts from `web/DESIGN.md` so the posts and
+(it uses the `toapi` key in `.env`); the carousels use the palette and fonts from `frontend/DESIGN.md` so the posts and
 the site read as one brand, and every job count on a slide comes from a SQL query, not a round number.

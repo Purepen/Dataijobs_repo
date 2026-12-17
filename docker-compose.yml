@@ -1,4 +1,4 @@
-# Dataijob local stack. worker added in 5.5, api in 9.4; web comes in 12.1.
+# Dataijob local stack. worker added in 5.5, api in 9.4; frontend comes in 12.1.
 # Host port 5433, not 5432: a local PostgreSQL 17 service already listens on 5432 (checked 2026-12-15).
 name: dataijob
 

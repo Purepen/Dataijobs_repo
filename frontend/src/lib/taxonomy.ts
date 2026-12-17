@@ -1,5 +1,5 @@
-// The site's vocabulary comes from the backend taxonomy (web/src/taxonomy.json, exported by
-// `python -m dataijob.taxonomy --export`): URLs use slugs, the API uses keys.
+// The site's vocabulary comes from the backend taxonomy (frontend/src/taxonomy.json, exported by
+// `python -m dataijob.core.taxonomy --export`): URLs use slugs, the API uses keys.
 import tax from "@/taxonomy.json";
 
 export type Term = { key: string; slug: string; label: string };

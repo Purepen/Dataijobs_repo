@@ -13,4 +13,4 @@ COPY data/companies.json ./data/companies.json
 RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:$PATH"
-CMD ["python", "-m", "dataijob.worker"]
+CMD ["python", "-m", "dataijob.pipeline.worker"]
