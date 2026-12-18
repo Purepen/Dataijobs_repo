@@ -41,18 +41,13 @@ A stage that failed is recorded as failed. It does not roll forward.
   `dataijob-e2e` was removed with its volume.
 - LLM: claude-haiku-5-5, cap 3,500/day; a clean install has an empty cache (its first full run costs ≈ $1–2).
 
-### PAUSED by the user ("pause", 2026-12-18 ~16:25 UTC) — nothing of mine is running
-- Stopped: the dump-part upload loop, the `fly proxy` tunnel, all flyctl processes; local `worker` container
-  (`docker compose stop worker`). Still up locally: postgres, api, frontend containers (site at localhost:3000).
-- **Fly state (half-done, consistent):** apps `dataijob` (website) and `dataijob-api` deployed and answering;
-  `dataijob-db` running (512 MB) with an **EMPTY** `dataijob` database (recreated after the OOM crash) and the role
-  `dataijob_read`. So https://dataijob.fly.dev shows the error page. `/tmp/part*` on the DB machine = partial upload
-  pieces (harmless; delete on resume). DB password: scratchpad `fly-db-pw.txt` (session-only).
-- **User chose option A (2026-12-18), to be done LATER when the user says resume — do not start on your own.** A) upload the 33 MB dump in 4 MB parts (scratchpad `dumpparts/`, md5
-  a89b3a4b0581e51c3b86cc6d156b58d6) → `cat` + `pg_restore` on the machine (~60 min at ~9 KB/s upload);
-  B) upload a small dump (companies, sources, llm_cache) and run one refresh on Fly (~30–40 min, logos as initials).
-- Local resume: `docker compose start worker`.
-- Charges while paused: the Fly DB machine runs (~$3.70/month rate); api/web sleep when idle. Take-down below.
+### Fly.io trial LIVE (2026-12-18 19:55 UTC): https://dataijob.fly.dev — take down when the user says
+- Resumed with option A: 8 × 4 MB parts uploaded in 5 min (no retries), md5 a89b3a4b0581e51c3b86cc6d156b58d6 matched,
+  `pg_restore` on the machine 19:53:53 → 19:54:36, exit 0. Fly DB: 12,030 active jobs, 12,290 companies, 1,366 logos.
+- Checked from outside: `/` 200 ("12,030 open roles", 20 cards), `/data-engineer-jobs`, `/roles`, `/companies`, a job
+  page, a logo (image/png) all 200; robots.txt `Disallow: /`; pages carry `noindex, nofollow`.
+- The Fly copy is a snapshot (no worker on Fly). Local stack: postgres, api, frontend up; **local worker stopped** since
+  the pause (`docker compose start worker` to resume). Temp password copy and upload parts deleted.
 
 ### Fly.io one-day trial (2026-12-18, user: "just for today … bring it down asap") — TAKE DOWN WHEN THE USER SAYS
 - Apps (org `personal`, region lhr): `dataijob` (website, 512 MB, sleeps when idle, NOINDEX=1),
