@@ -236,8 +236,9 @@ def main(argv=None) -> int:
     elif a.source == "lists":
         from .lists import candidates as list_candidates
         with db.connect() as conn:
+            # domains with a real result; an "error" row is retried (it was skipped forever before 2026-12-18)
             probed = {r["domain"] for r in conn.execute(
-                "SELECT domain FROM discovery_state WHERE domain IS NOT NULL").fetchall()}
+                "SELECT domain FROM discovery_state WHERE domain IS NOT NULL AND status <> 'error'").fetchall()}
         cands, report = list_candidates(probed)
         for repo, r in report.items():
             print(f"list {repo} @ {r['commit'][:12]}: parsed {r['parsed']}, new candidates {r['new_candidates']}")

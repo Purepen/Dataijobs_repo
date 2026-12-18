@@ -858,3 +858,11 @@ followed only the README's commands (copy `.env`, `docker compose up -d --build`
 settings). Found while writing it: `companies.json` is copied into the worker image, so adding a company needs
 `docker compose up -d --build worker` (README says so). `.env.example` brought up to date (LLM_DAILY_CAP 3500,
 REFRESH_HOURS 0.5, RUN_COMPANY_LIMIT, ports).
+
+## On-power batch — 2026-12-18 (laptop reported on battery: PowerOnline False, 96 % → 90 %; run in 20-min chunks per D21)
+
+- Bug found: `probe --source lists` skipped every domain already in `discovery_state`, **including error rows**, so
+  the 116 list errors could never be retried ("new candidates 0"). Fixed: only non-error domains are skipped.
+  Retry chunk: 113 candidates → found 4, empty 1, not_found 103, error 5.
+- Workable remainder chunk 1 (10:46): found 218, empty 128, not_found 2, error 7 (the 7 are old Recruitee 403 /
+  Teamtailor bad-RSS boards re-tried, not Workable); deferred 935. Chunk 2 started.
