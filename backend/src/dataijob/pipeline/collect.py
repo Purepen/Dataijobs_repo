@@ -94,15 +94,19 @@ def _details(candidates: list[Candidate], stats: RunStats):
     """Workable / SmartRecruiters list items carry no description (2.3). The list URL stays the job's identity."""
     todo = [c for c in candidates if c.ats in ats.NEEDS_DETAIL and c.raw.description_html is None]
     session = ats.session()
-    for c in todo[: ats.DETAIL_CAP_PER_RUN]:
+    # A third of the budget is kept for stored jobs still missing a description: in run 12 new jobs used all 600
+    # fetches and the backlog grew (3,151 -> 3,545). New jobs get the rest, and any backfill budget they leave.
+    backfill_reserve = ats.DETAIL_CAP_PER_RUN // 3
+    new_cap = ats.DETAIL_CAP_PER_RUN - backfill_reserve
+    for c in todo[:new_cap]:
         try:
             ats.fetch_detail(c.ats, c.slug, c.raw, session)
             stats.add(f"{c.ats}:{c.slug}", "detail_fetched")
         except ats.FetchError:
             stats.add(f"{c.ats}:{c.slug}", "detail_failed")
-    if len(todo) > ats.DETAIL_CAP_PER_RUN:
-        stats.totals["detail_deferred"] += len(todo) - ats.DETAIL_CAP_PER_RUN
-    _backfill_details(stats, ats.DETAIL_CAP_PER_RUN - min(len(todo), ats.DETAIL_CAP_PER_RUN), session)
+    if len(todo) > new_cap:
+        stats.totals["detail_deferred"] += len(todo) - new_cap
+    _backfill_details(stats, ats.DETAIL_CAP_PER_RUN - min(len(todo), new_cap), session)
 
 
 def _detail_ref(ats_name: str, slug: str, url: str) -> dict | None:

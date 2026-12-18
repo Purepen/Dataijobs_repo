@@ -916,3 +916,9 @@ Fallback added: when the company's own board redirects off the ATS host, the des
 site-icon logos checked by eye: all correct (Faire, Unqork, Mixpanel, ALO, Instacart, Zipline, SumUp, HackerRank,
 Figma, Scandit, N26, Apptronik, Descript, Prospa, C3 AI, Sendbird, Airbnb, Overwatch). Wide wordmarks (4:1–9:1)
 stay rejected on purpose: unreadable in a 56 px badge; initials instead.
+
+**Run 12 (12:41:37 → 13:10:14 UTC):** stored 1,323, duplicates 544, expired 148, detail_fetched 600,
+detail_deferred 7,245, **no over-ceiling errors and no unlabelled titles** (the 6,561 from run 11 labelled; LLM today
+1,632 calls / 11,783 titles). Active **11,986**. But the description backfill got **0** budget (new jobs used all 600)
+and jobs without a description grew 3,151 → 3,545. Fixed: a third of the detail budget is reserved for the backfill
+(test added). Laptop back on power ~13:45 (PowerOnline True, 61 %). Logos so far: 1,340 ok.

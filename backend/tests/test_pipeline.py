@@ -321,3 +321,20 @@ def test_stored_job_without_description_is_backfilled_next_run(test_db, monkeypa
     assert seen["args"] == ("workable", "lago-1", {"shortcode": "DD2A36A571"})
     assert rows("SELECT description FROM jobs WHERE source = 'workable:lago-1'")[0]["description"] == "<p>Build pipelines.</p>"
     assert out["totals"]["backfill_description"] == 1
+
+
+def test_backfill_keeps_a_third_of_the_detail_budget_when_new_jobs_exceed_it(test_db, monkeypatch):
+    from dataijob.pipeline import collect
+    from dataijob.sources.ats import detail
+    monkeypatch.setattr(detail, "DETAIL_CAP_PER_RUN", 6)
+    monkeypatch.setattr(ats, "DETAIL_CAP_PER_RUN", 6, raising=False)
+    calls = {"new": 0, "backfill": 0}
+    monkeypatch.setattr(collect, "_backfill_details", lambda stats, budget, s: calls.__setitem__("backfill", budget))
+    def fake_detail(a, slug, job, s=None):
+        calls["new"] += 1
+        return job
+    monkeypatch.setattr(ats, "fetch_detail", fake_detail)
+    cands = [type("C", (), {"ats": "workable", "slug": "x", "raw": ats.RawJob("t", f"u/{i}", None, "", None, None)})()
+             for i in range(10)]
+    collect._details(cands, collect.RunStats())
+    assert calls == {"new": 4, "backfill": 2}
