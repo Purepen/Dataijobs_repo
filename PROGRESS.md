@@ -954,3 +954,4 @@ Workable logos (held back while the worker used Workable) started with the worke
 - Logo table: ok 1,471, none 1,355, error 42 (company careers sites answering 403 after the board redirect; they keep initials).
 - Local refresh worker restarted (`docker compose start worker`), 30-minute interval.
 - Fly trial still live at https://dataijob.fly.dev with the 14:10 UTC snapshot (12,030 jobs, no refresh on Fly). Awaiting the user's take-down or keep decision.
+- Fly trial taken down at the user's request: apps dataijob, dataijob-api, dataijob-db destroyed (volume went with the app); `fly apps list` shows none. Config files (fly.toml, fly.db.toml, frontend/fly.toml) kept in the repo for a later redeploy. Next session: the user will describe website adjustments.
