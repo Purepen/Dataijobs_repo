@@ -26,6 +26,8 @@ from .rules import AMBIGUOUS, RuleResult, classify as rules_classify
 
 MODEL = "claude-haiku-5-5"
 
+LOG = print
+
 BATCH = 25
 
 MAX_INPUT_TOKENS = 4000        # per call; a 25-title batch plus the system prompt is far below this
@@ -34,7 +36,7 @@ MAX_OUTPUT_TOKENS = 2048
 
 DESCRIPTION_CHARS = 1000         # excerpt of the cleaned description sent with the title
 
-BATCH_CHARS = 6000               # text budget per call; 9,000 chars + prompt v2 measured 4,417 input tokens,
+BATCH_CHARS = 4500               # text budget per call; 9,000 chars + prompt v2 measured 4,417 input tokens,
 
 @dataclass(frozen=True)
 class Label:
@@ -138,8 +140,12 @@ def classify_jobs(jobs: list[tuple[str, str | None]], *, cap: int | None = None,
             answers, st = _call(client, [items[k] for k in chunk], model, version)
             _ledger(conn, model=model, in_tok=st["in"], out_tok=st["out"], titles=len(chunk), rejected=st["rejected"])
             if st.get("over_ceiling"):
-                conn.commit()                                  # the billed call stays ledgered even though we stop
-                raise RuntimeError(f"LLM call used {st['in']} input tokens (> {MAX_INPUT_TOKENS})")
+                # The billed call stays ledgered; its answers are dropped (those titles retry next run) and the other
+                # batches go on. Raising here stopped a whole labelling thread: 6,561 titles unlabelled in run 11
+                # after three calls of 4,059-4,202 tokens (2026-12-18).
+                conn.commit()
+                LOG(f"LLM call used {st['in']} input tokens (> {MAX_INPUT_TOKENS}); {len(chunk)} titles left for next run")
+                continue
             for idx, (is_yes, role) in answers.items():
                 k = chunk[idx - 1]
                 conn.execute("""INSERT INTO llm_cache (title_norm, is_data_ai, role, model) VALUES (%s, %s, %s, %s)

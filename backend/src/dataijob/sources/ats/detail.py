@@ -12,7 +12,7 @@ from ..types import RawJob, _NotFound
 # already classified as data/AI, and at most DETAIL_CAP_PER_RUN times per run, so a 500-job board is not 500 requests.
 # Workable's endpoint is the one its own careers pages call (v1 and v2 returned identical keys on 2026-12-15); it is
 # not in Workable's public docs, so a change there degrades these jobs to "no description", never to an error page.
-DETAIL_CAP_PER_RUN = 300
+DETAIL_CAP_PER_RUN = 600           # ~1.2 s each, sequential: ~12 min, inside the 30-min refresh (2026-12-18)
 
 def _sections_html(sections: dict) -> str:
     out = []

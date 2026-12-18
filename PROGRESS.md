@@ -867,3 +867,37 @@ REFRESH_HOURS 0.5, RUN_COMPANY_LIMIT, ports).
   Retry chunk: 113 candidates → found 4, empty 1, not_found 103, error 5.
 - Workable remainder chunk 1 (10:46): found 218, empty 128, not_found 2, error 7 (the 7 are old Recruitee 403 /
   Teamtailor bad-RSS boards re-tried, not Workable); deferred 935. Chunk 2 started.
+
+**Batch, continued (2026-12-18).** Workable remainder done in 5 chunks (7.2 complete: CC found 8,957, empty 2,070,
+not_found 808, error 7 dead boards). reverify (unavailable 18, changed 0) → promote: +143 active, +1,135 watchlist →
+**registry 2,868 active**. `docker compose up -d --build` at 11:47 UTC (worker, api, frontend); keep-awake holder
+started (laptop on battery the whole time, PowerOnline False).
+
+**Run 11 (first full run, 11:52:01 → 12:32:34 UTC, no run error):** fetched 245,025; not_data_ai 223,734; **stored
+9,091**; duplicates 3,759; expired 82; fetch_failed 7 (6 boards emptied/vanished after having jobs + 1 Workable 429);
+detail_fetched 300, detail_deferred 13,124; unlabelled 6,561 (see bug 1). LLM today: 1,233 calls, 3,681,938 in /
+351,333 out tokens (≈ $0.54). Active jobs **10,816** (full 10,640, snippet 176).
+
+**10.4 — passed.** run 11 `finished` 12:32:34 UTC; site at 12:33:15 still showed 1,841 (cache); at **12:37:23 UTC
+(4 min 49 s)** `GET /` showed "10,816 open roles" and the top card was job 9738 "Data Engineer" = the DB's newest
+(`ORDER BY listed_at DESC NULLS LAST, id DESC`). No deploy.
+
+**7.4 — passed.** `scripts/region_report.py` → `backend/data/region_report.md` (run 11): remote worldwide **40
+(low, < 50)**, US+Canada 5,292, UK+Europe 3,347, Africa 281, India 757, APAC 1,085, other 986, no region 180.
+Aggregator focus for "remote worldwide".
+
+**8.4 — passed.** Run 11 row: error NULL; per-source counts for 2,875 sources (himalayas fetched 2,000 / stored 81 /
+duplicates 17 / expired 81; remoteok fetched 100 / stored 1; adzuna, careerjet, jooble skipped_no_key); 0 unhandled
+exceptions; **duplicates 3,759 > 0**; replaced_aggregator_copy 34.
+
+Bugs found by run 11 and fixed (tests added; suite **386 passed, 1 skipped**):
+1. Three Claude calls used 4,059 / 4,118 / 4,202 input tokens (ceiling 4,000); the ceiling *raised*, which stopped a
+   whole labelling thread → 6,561 titles unlabelled. Now: the billed call is ledgered, its answers dropped, the other
+   batches continue; `BATCH_CHARS` 6,000 → 4,500 (the role-heading excerpts are denser text). The test that expected a
+   raise was changed deliberately (what it protects — ledgering, no trust in an over-ceiling answer — is unchanged).
+2. Jobs whose detail fetch was deferred were stored **without a description**, and later runs fetched details only for
+   NEW jobs → 3,087 live Workable/SmartRecruiters jobs would never get text. Now every run backfills them, newest
+   first, with the detail budget left after new jobs; the detail reference is rebuilt from the stored URL (Workable
+   `/j/<SHORTCODE>`, SmartRecruiters `api.smartrecruiters.com/v1/companies/<slug>/postings/<id>`, both checked live).
+   `DETAIL_CAP_PER_RUN` 300 → 600 (~12 min sequential, inside the 30-min cycle).
+Worker rebuilt and restarted with both fixes; its start-up run (12) retries the unlabelled titles and starts the backfill.

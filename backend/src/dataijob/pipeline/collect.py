@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 
 from ..classify import llm as classify_llm
 from ..classify.rules import NO, YES, classify as rules_classify
+from .. import normalise
 from ..core import config, db
 from ..sources import ats
 from ..sources.aggregators import AGGREGATORS
@@ -101,6 +102,53 @@ def _details(candidates: list[Candidate], stats: RunStats):
             stats.add(f"{c.ats}:{c.slug}", "detail_failed")
     if len(todo) > ats.DETAIL_CAP_PER_RUN:
         stats.totals["detail_deferred"] += len(todo) - ats.DETAIL_CAP_PER_RUN
+    _backfill_details(stats, ats.DETAIL_CAP_PER_RUN - min(len(todo), ats.DETAIL_CAP_PER_RUN), session)
+
+
+def _detail_ref(ats_name: str, slug: str, url: str) -> dict | None:
+    """Rebuild the detail reference from a stored posting URL (formats checked live 2026-12-18):
+    Workable https://apply.workable.com/j/<SHORTCODE>; SmartRecruiters https://jobs.smartrecruiters.com/<slug>/<id>
+    -> https://api.smartrecruiters.com/v1/companies/<slug>/postings/<id>."""
+    tail = url.rstrip("/").rsplit("/", 1)[-1]
+    if not tail:
+        return None
+    if ats_name == "workable":
+        return {"shortcode": tail}
+    if ats_name == "smartrecruiters" and tail.isdigit():
+        return {"ref": f"https://api.smartrecruiters.com/v1/companies/{slug}/postings/{tail}"}
+    return None
+
+
+def _backfill_details(stats: RunStats, budget: int, session) -> None:
+    """Stored Workable / SmartRecruiters jobs whose detail was deferred got no description, and later runs only
+    fetched details for NEW jobs, so 3,087 live jobs had none after run 11 (2026-12-18). The run's leftover detail
+    budget now fills them, newest first."""
+    if budget <= 0:
+        return
+    with db.connect() as conn:
+        rows = conn.execute("""SELECT id, source, external_url, title FROM jobs
+                               WHERE status = 'active' AND description IS NULL
+                                 AND split_part(source, ':', 1) = ANY(%s)
+                               ORDER BY listed_at DESC NULLS LAST, id DESC LIMIT %s""",
+                            (list(ats.NEEDS_DETAIL), budget)).fetchall()
+    for r in rows:
+        ats_name, slug = r["source"].split(":", 1)
+        ref = _detail_ref(ats_name, slug, r["external_url"])
+        if not ref:
+            stats.add(r["source"], "backfill_unparseable")
+            continue
+        raw = ats.RawJob(title=r["title"], url=r["external_url"], apply_url=None, location_raw="",
+                         description_html=None, posted_raw=None, source_meta=ref)
+        try:
+            ats.fetch_detail(ats_name, slug, raw, session)
+        except ats.FetchError:
+            stats.add(r["source"], "backfill_failed")
+            continue
+        if raw.description_html:
+            with db.connect() as conn:
+                conn.execute("UPDATE jobs SET description = %s WHERE id = %s AND description IS NULL",
+                             (normalise.clean_html(raw.description_html), r["id"]))
+            stats.add(r["source"], "backfill_description")
 
 
 def parse_expiry(raw) -> datetime | None:

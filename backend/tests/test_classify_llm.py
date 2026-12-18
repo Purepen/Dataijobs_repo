@@ -132,14 +132,17 @@ def test_batches_respect_the_text_budget():
     assert sum(len(c) for c in chunks) == 30
 
 
-def test_over_ceiling_call_is_ledgered_before_raising(clean):
+def test_over_ceiling_call_is_ledgered_and_its_titles_left_unlabelled(clean):
+    # Changed deliberately 2026-12-18: an over-ceiling call no longer raises (it stopped a whole labelling thread in
+    # run 11). What this test protects is unchanged: the billed call is ledgered, and nothing from it is trusted.
     class Big(FakeClient):
         def _create(self, **kw):
             r = super()._create(**kw)
             r.usage.input_tokens = L.MAX_INPUT_TOKENS + 1
             return r
-    with pytest.raises(RuntimeError, match="input tokens"):
-        L.classify_titles(_titles(1), cap=5, model=FAKE_MODEL, client=Big(lambda p: []))
+    out = L.classify_titles(_titles(1), cap=5, model=FAKE_MODEL,
+                            client=Big(lambda p: [{"id": 1, "is_data_ai": True, "role": "ml_engineer"}]))
+    assert out == {}
     with db.connect() as c:
         row = c.execute("SELECT calls, input_tokens FROM llm_usage WHERE model = %s", (FAKE_MODEL,)).fetchone()
     assert row["calls"] == 1 and row["input_tokens"] == L.MAX_INPUT_TOKENS + 1

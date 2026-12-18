@@ -301,3 +301,23 @@ def test_keyed_aggregators_without_keys_are_skipped_with_a_log_line(test_db, mon
     assert "aggregator jooble skipped: key present, source not built yet" in log
     assert out["sources"]["adzuna"] == {"skipped_no_key": 1}
     assert collect.keyed_aggregator_status()["jooble"].startswith("skipped: key present")
+
+
+# --- description backfill (2026-12-18) ----------------------------------------------------------------------------
+
+def test_stored_job_without_description_is_backfilled_next_run(test_db, monkeypatch):
+    with db.connect() as c:
+        c.execute("INSERT INTO companies (name, ats, slug, status) VALUES ('Lago', 'workable', 'lago-1', 'active')")
+        c.execute("""INSERT INTO jobs (source, external_url, company_name, title, content_policy, status, role)
+                     VALUES ('workable:lago-1', 'https://apply.workable.com/j/DD2A36A571', 'Lago', 'Data Engineer',
+                             'full', 'active', 'data_engineer')""")
+    seen = {}
+    def fake_detail(ats_name, slug, job, s=None):
+        seen["args"] = (ats_name, slug, job.source_meta)
+        job.description_html = "<p>Build pipelines.</p><script>x()</script>"
+        return job
+    monkeypatch.setattr(ats, "fetch_detail", fake_detail)
+    out = pipeline.run(fetch=feeds(ats.FetchResult("found", []), ats.FetchResult("found", [])), classify=no_llm)
+    assert seen["args"] == ("workable", "lago-1", {"shortcode": "DD2A36A571"})
+    assert rows("SELECT description FROM jobs WHERE source = 'workable:lago-1'")[0]["description"] == "<p>Build pipelines.</p>"
+    assert out["totals"]["backfill_description"] == 1
