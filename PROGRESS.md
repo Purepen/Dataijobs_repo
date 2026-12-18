@@ -41,13 +41,14 @@ A stage that failed is recorded as failed. It does not roll forward.
   `dataijob-e2e` was removed with its volume.
 - LLM: claude-haiku-5-5, cap 3,500/day; a clean install has an empty cache (its first full run costs ≈ $1–2).
 
-### Running right now (2026-12-18, batch started; laptop reported ON BATTERY 96 % — user said on power; asked to check)
-- `probe --source cc --keep-awake --max-minutes 20` (Workable remainder, 1,274 slugs, ~4 s/request) — log backend/logs/probe_cc_*.log
-- `probe --source lists --keep-awake --max-minutes 20 --workers 12` (116 list retries) — log backend/logs/probe_lists_*.log
-- Check: newest lines of those logs, or `SELECT … FROM discovery_state WHERE probed_at > now()-interval '5 min'`.
-  Stop: kill the python PIDs running `dataijob.discovery.probe` (both resume from discovery_state).
-- Next in the batch: reverify → promote → `docker compose up -d --build` (worker full run + frontend) → 10.4 observe →
-  `scripts/region_report.py` (7.4) + 8.4 → `discovery.logos --keep-awake`.
+### Running right now (2026-12-18 11:52 UTC; laptop ON BATTERY, PowerOnline False, 71 %)
+- Docker project `dataijob`: postgres, api, **worker (30-min refresh; first full run started 11:52:01 UTC over 2,868
+  active companies, ~2,570 never fetched)**, frontend on http://localhost:3000. Stop: `docker compose stop worker`.
+- A keep-awake holder (python, `pacing.keep_awake`, sleeps 3 h) keeps Windows awake during the run; kill its PID after.
+- Progress: `SELECT count(*) FROM companies WHERE last_attempt_at > '2026-12-18 11:52:00+00'`; `docker logs dataijob-worker-1`.
+- After the run: 10.4 (site shows the run's jobs within 5 min of `runs.finished`), `uv run python scripts/region_report.py`
+  (7.4), 8.4 check (runs row: per-source counts, duplicates > 0), then `python -m dataijob.discovery.logos --keep-awake`.
+- Done earlier today: 7.2 Workable remainder (5 chunks), list retries (bug fixed), reverify, promote (active 2,868).
 
 ### Exact commands (run from `backend/`, Git Bash; quote paths — "My files" has a space)
 - Tests: `uv run pytest -q` → expect **329 passed, 1 skipped** (~45 s). Pipeline tests use the separate DB `dataijob_test`.
