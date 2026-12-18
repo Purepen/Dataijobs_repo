@@ -48,7 +48,7 @@ A stage that failed is recorded as failed. It does not roll forward.
   `dataijob-db` running (512 MB) with an **EMPTY** `dataijob` database (recreated after the OOM crash) and the role
   `dataijob_read`. So https://dataijob.fly.dev shows the error page. `/tmp/part*` on the DB machine = partial upload
   pieces (harmless; delete on resume). DB password: scratchpad `fly-db-pw.txt` (session-only).
-- **Resume options (user to choose):** A) upload the 33 MB dump in 4 MB parts (scratchpad `dumpparts/`, md5
+- **User chose option A (2026-12-18), to be done LATER when the user says resume — do not start on your own.** A) upload the 33 MB dump in 4 MB parts (scratchpad `dumpparts/`, md5
   a89b3a4b0581e51c3b86cc6d156b58d6) → `cat` + `pg_restore` on the machine (~60 min at ~9 KB/s upload);
   B) upload a small dump (companies, sources, llm_cache) and run one refresh on Fly (~30–40 min, logos as initials).
 - Local resume: `docker compose start worker`.
