@@ -940,3 +940,11 @@ at 256 MB** (kernel log 15:51:15: "Out of memory: Killed process … postgres"; 
 scaled to 512 MB, database recreated empty. Uploading the dump to the machine failed twice ("connection lost" after
 5 MB; this connection uploads ~9 KB/s; today's dump is 33 MB, not 5 MB). Chunked upload started, then the user said
 "pause"; everything stopped.
+
+**11.5 re-measured on the real host (Fly, 2026-12-18 ~20:20 UTC).** Google PageSpeed Insights API without a key →
+HTTP 429 "Quota exceeded … Queries per day" (shared anonymous quota), so local Lighthouse 13.9.0 (mobile, CPU ×4)
+against https://dataijob.fly.dev: home perf 84 / a11y 100 / seo 66; `/data-engineer-jobs` 83 / 100 / 58; a job page
+82 / 100 / 61. TTFB 370–550 ms, LCP 1.2–1.5 s, TBT 560–680 ms; benchmarkIndex 860–1,022. SEO is low **by design** on
+the trial (NOINDEX=1: robots `Disallow: /` + `noindex`); it was 100 locally without NOINDEX. Performance still < 90
+(React hydration under ×4 CPU) → 11.5 stays partial; next lever: fewer client components / smaller first render.
+Workable logos (held back while the worker used Workable) started with the worker paused.
