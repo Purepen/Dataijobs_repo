@@ -39,7 +39,7 @@ from ..sources.http import session
 MAX_SIDE = 128
 MAX_DOWNLOAD = 2_000_000          # bytes; a logo larger than this is not a logo
 REFRESH_DAYS = 30
-MIN_GAP_S = {"workable": 4.0, "teamtailor": 0.5, "personio": 0.25, "recruitee": 0.5}   # same limits as discovery
+MIN_GAP_S = {"workable": 4.0, "teamtailor": 0.5, "personio": 0.25, "recruitee": 0.5, "greenhouse": 1.0}   # same limits as discovery
 
 RULES: dict[str, list[re.Pattern]] = {
     "greenhouse": [re.compile(r'"(https://[^"]*recruiting\.cdn\.greenhouse\.io/external_greenhouse_job_boards/logos/[^"]+)"')],
@@ -120,13 +120,18 @@ def find_logo(s, company: dict) -> dict:
     ats, slug = company["ats"], company["slug"]
     tried = []
     try:
-        url = None
+        url, board_status = None, None
         for tpl in BOARD_PAGES.get(ats, []):
             _pace(ats)
             r = s.get(tpl.format(s=slug), timeout=30)
+            board_status = r.status_code
             if r.status_code == 200:
                 url = board_logo_url(ats, r.text[:600_000])
                 break
+        if board_status in (403, 429) or (board_status or 0) >= 500:
+            # blocked or failing (Greenhouse answered 403 to its board pages on 2026-12-18): retry later; never
+            # record "no logo" for a page we could not read
+            return {"status": "error", "error": f"board page HTTP {board_status}"}
         source = "board"
         if not url and company.get("website"):
             home = company["website"] if company["website"].startswith("http") else f"https://{company['website']}"
@@ -161,15 +166,16 @@ def save(company_id: int, row: dict) -> None:
                       row.get("height"), row.get("error")))
 
 
-def todo(limit: int | None) -> list[dict]:
+def todo(limit: int | None, exclude_ats: list[str] | None = None) -> list[dict]:
     """Active companies with no logo row, an error row, or a row older than REFRESH_DAYS."""
     with db.connect() as conn:
         return conn.execute(f"""SELECT c.id, c.name, c.ats, c.slug, c.website FROM companies c
                                 LEFT JOIN company_logos l ON l.company_id = c.id
-                                WHERE c.status = 'active' AND (l.company_id IS NULL OR l.status = 'error'
-                                      OR l.fetched_at < now() - interval '{REFRESH_DAYS} days')
+                                WHERE c.status = 'active' AND NOT (c.ats = ANY(%s))
+                                  AND (l.company_id IS NULL OR l.status = 'error'
+                                       OR l.fetched_at < now() - interval '{REFRESH_DAYS} days')
                                 ORDER BY c.id {'LIMIT %s' if limit else ''}""",
-                            (limit,) if limit else ()).fetchall()
+                            (exclude_ats or [], limit) if limit else (exclude_ats or [],)).fetchall()
 
 
 def main(argv=None) -> int:
@@ -178,10 +184,12 @@ def main(argv=None) -> int:
     ap.add_argument("--max-minutes", type=float)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--keep-awake", action="store_true")
+    ap.add_argument("--exclude-ats", nargs="*", default=[],
+                    help="skip these boards (e.g. workable while the worker is fetching its details)")
     a = ap.parse_args(argv)
     if a.keep_awake:
         keep_awake()
-    companies = todo(a.limit)
+    companies = todo(a.limit, a.exclude_ats)
     deadline = time.monotonic() + a.max_minutes * 60 if a.max_minutes else None
     print(f"companies to check: {len(companies)}", flush=True)
     s = session()

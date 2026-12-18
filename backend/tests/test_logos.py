@@ -58,3 +58,16 @@ def test_banners_tiny_images_and_svg_are_rejected(raw):
 def test_wordmark_logos_are_kept():
     png, w, h = to_png(_img(561, 183))
     assert w == 128 and 40 <= h <= 43
+
+
+def test_a_blocked_board_page_is_an_error_to_retry_not_no_logo():
+    from dataijob.discovery.logos import find_logo
+
+    class Resp:
+        status_code, text, url = 403, "<html>blocked</html>", "https://job-boards.greenhouse.io/acme"
+
+    class S:
+        def get(self, *a, **k):
+            return Resp()
+    row = find_logo(S(), {"ats": "greenhouse", "slug": "acme", "website": None})
+    assert row["status"] == "error" and "403" in row["error"]

@@ -901,3 +901,11 @@ Bugs found by run 11 and fixed (tests added; suite **386 passed, 1 skipped**):
    `/j/<SHORTCODE>`, SmartRecruiters `api.smartrecruiters.com/v1/companies/<slug>/postings/<id>`, both checked live).
    `DETAIL_CAP_PER_RUN` 300 → 600 (~12 min sequential, inside the 30-min cycle).
 Worker rebuilt and restarted with both fixes; its start-up run (12) retries the unlabelled titles and starts the backfill.
+
+**Logos (11.7 full fetch), 2026-12-18 12:41–.** First chunk (all ATS but Workable, 6 workers) reached 1,400 / 2,419
+fast, but results turned to "none" in a row: **Greenhouse answered HTTP 403 (919-byte bot page) to its board pages**
+(`job-boards.greenhouse.io/<slug>`), while its job API (`boards-api.greenhouse.io`, used by the refresh) still answered
+200 — the pipeline is not affected. The logo code recorded a 403 page as "no logo" (silent failure, 30-day re-check).
+Fixed: a 403 / 429 / 5xx board page → `error` (retried next run); Greenhouse pages paced ≥ 1 s apart; test added
+(logos 20 passed). Process stopped by PID; today's 788 Greenhouse "none" rows reset to `error` for re-check.
+Resumed with `--exclude-ats workable greenhouse`; Greenhouse and Workable follow later.
