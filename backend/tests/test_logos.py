@@ -71,3 +71,27 @@ def test_a_blocked_board_page_is_an_error_to_retry_not_no_logo():
             return Resp()
     row = find_logo(S(), {"ats": "greenhouse", "slug": "acme", "website": None})
     assert row["status"] == "error" and "403" in row["error"]
+
+
+def test_board_redirected_to_the_company_site_uses_that_sites_touch_icon():
+    from dataijob.discovery import logos
+
+    class Resp:
+        status_code, url = 200, "https://careers.acme.com/"
+        text = '<link rel="apple-touch-icon" href="/icons/touch.png">'
+
+    class S:
+        def get(self, *a, **k):
+            return Resp()
+    seen = {}
+    def fake_download(s, url):
+        seen["url"] = url
+        return _img(180, 180)
+    import pytest as _p
+    mp = _p.MonkeyPatch()
+    mp.setattr(logos, "_download", fake_download)
+    try:
+        row = logos.find_logo(S(), {"ats": "greenhouse", "slug": "acme", "website": None})
+    finally:
+        mp.undo()
+    assert row["status"] == "ok" and row["source"] == "site_icon" and seen["url"] == "https://careers.acme.com/icons/touch.png"

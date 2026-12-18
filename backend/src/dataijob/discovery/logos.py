@@ -27,7 +27,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from PIL import Image
 
@@ -78,6 +78,14 @@ def board_logo_url(ats: str, page: str) -> str | None:
     return None
 
 
+ATS_HOSTS = ("greenhouse.io", "ashbyhq.com", "lever.co", "workable.com", "smartrecruiters.com", "personio.de",
+             "personio.com", "recruitee.com", "teamtailor.com")
+
+
+def _is_ats_host(host: str) -> bool:
+    return any(host == h or host.endswith("." + h) for h in ATS_HOSTS)
+
+
 def site_icon_url(home_url: str, page: str) -> str | None:
     tag = TOUCH_ICON.search(page)
     href = re.search(r'href="([^"]+)"', tag.group(0)) if tag else None
@@ -120,19 +128,23 @@ def find_logo(s, company: dict) -> dict:
     ats, slug = company["ats"], company["slug"]
     tried = []
     try:
-        url, board_status = None, None
+        url, board_status, source = None, None, "board"
         for tpl in BOARD_PAGES.get(ats, []):
             _pace(ats)
             r = s.get(tpl.format(s=slug), timeout=30)
             board_status = r.status_code
             if r.status_code == 200:
                 url = board_logo_url(ats, r.text[:600_000])
+                # The company's own board redirected to the company's own careers site (Greenhouse -> careers.<co>,
+                # 2026-12-18): that site's touch icon is the company's icon, chosen by the company itself.
+                if not url and urlparse(r.url).hostname and not _is_ats_host(urlparse(r.url).hostname):
+                    url = site_icon_url(r.url, r.text[:300_000])
+                    source = "site_icon" if url else source
                 break
         if board_status in (403, 429) or (board_status or 0) >= 500:
             # blocked or failing (Greenhouse answered 403 to its board pages on 2026-12-18): retry later; never
             # record "no logo" for a page we could not read
             return {"status": "error", "error": f"board page HTTP {board_status}"}
-        source = "board"
         if not url and company.get("website"):
             home = company["website"] if company["website"].startswith("http") else f"https://{company['website']}"
             r = s.get(home, timeout=30)

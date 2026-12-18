@@ -909,3 +909,10 @@ fast, but results turned to "none" in a row: **Greenhouse answered HTTP 403 (919
 Fixed: a 403 / 429 / 5xx board page → `error` (retried next run); Greenhouse pages paced ≥ 1 s apart; test added
 (logos 20 passed). Process stopped by PID; today's 788 Greenhouse "none" rows reset to `error` for re-check.
 Resumed with `--exclude-ats workable greenhouse`; Greenhouse and Workable follow later.
+Greenhouse block lifted ~13:10 UTC (board page 302 → company careers site). Second finding: many Greenhouse boards
+now redirect to the company's own careers site (robinhood → careers.robinhood.com), so no Greenhouse logo exists there.
+Fallback added: when the company's own board redirects off the ATS host, the destination's apple-touch-icon is used
+(the company chose that redirect). Test added (logos 21 passed); 114 rows re-queued. Contact sheet of 18 random new
+site-icon logos checked by eye: all correct (Faire, Unqork, Mixpanel, ALO, Instacart, Zipline, SumUp, HackerRank,
+Figma, Scandit, N26, Apptronik, Descript, Prospa, C3 AI, Sendbird, Airbnb, Overwatch). Wide wordmarks (4:1–9:1)
+stay rejected on purpose: unreadable in a 56 px badge; initials instead.
