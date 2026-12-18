@@ -48,6 +48,9 @@ CAREERJET_AFFID = _str("CAREERJET_AFFID")
 JOOBLE_KEY = _str("JOOBLE_KEY")
 
 INGEST_WORKERS = _num("INGEST_WORKERS", int, 6)     # job_search OOM'd a 1 GB container at 16 (2026-10-12)
+# The API's database role (9.1). Default: the SELECT-only role from migration 006. Set API_DB_ROLE=- on a host whose
+# managed Postgres does not allow creating roles; connections stay read-only transactions either way.
+API_DB_ROLE = None if os.environ.get("API_DB_ROLE", "").strip() == "-" else (_str("API_DB_ROLE") or "dataijob_read")
 RUN_COMPANY_LIMIT = _num("RUN_COMPANY_LIMIT", int)   # test knob (12.1 smoke install): fetch only the first N companies
 
 

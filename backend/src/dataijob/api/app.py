@@ -35,7 +35,8 @@ def _conn():
     if not config.DATABASE_URL:
         raise HTTPException(503, "database not configured")
     with psycopg.connect(config.DATABASE_URL, row_factory=dict_row, autocommit=True) as c:
-        c.execute("SET ROLE dataijob_read")
+        if config.API_DB_ROLE:                 # read-only role (migration 006); empty where roles cannot be created
+            c.execute(f'SET ROLE "{config.API_DB_ROLE}"')
         c.execute("SET default_transaction_read_only = on")
         c.execute("SET statement_timeout = '5s'")
         yield c

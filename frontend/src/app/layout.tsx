@@ -29,6 +29,8 @@ const SITE = siteUrl();
 export const metadata: Metadata = {
   // Canonical and share URLs become absolute once SITE_URL exists (D17); until then they stay relative.
   ...(SITE ? { metadataBase: new URL(SITE) } : {}),
+  // NOINDEX=1 for temporary deployments: no page may be indexed
+  ...(process.env.NOINDEX === "1" ? { robots: { index: false, follow: false } } : {}),
   title: { default: "Dataijob: data and AI jobs, newest first", template: "%s | Dataijob" },
   description: "Data and AI jobs from company career pages worldwide, checked every few hours, newest first.",
 };

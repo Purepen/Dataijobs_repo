@@ -1,0 +1,33 @@
+# Fly.io: the public API (one-day trial, 2026-12-18). The refresh worker is NOT run here; it stays local.
+# Deploy from backend/: fly deploy. Secrets: DATABASE_URL (set by `fly mpg attach`), API_DB_ROLE.
+app = "dataijob-api"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[processes]
+  app = "uvicorn dataijob.api.app:app --host 0.0.0.0 --port 8000 --proxy-headers"
+
+[env]
+  SITE_URL = ""
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"      # sleeps when idle: billed only while running
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+  processes = ["app"]
