@@ -41,14 +41,18 @@ A stage that failed is recorded as failed. It does not roll forward.
   `dataijob-e2e` was removed with its volume.
 - LLM: claude-haiku-5-5, cap 3,500/day; a clean install has an empty cache (its first full run costs ≈ $1–2).
 
-### Running right now (2026-12-18 11:52 UTC; laptop ON BATTERY, PowerOnline False, 71 %)
-- Docker project `dataijob`: postgres, api, **worker (30-min refresh; first full run started 11:52:01 UTC over 2,868
-  active companies, ~2,570 never fetched)**, frontend on http://localhost:3000. Stop: `docker compose stop worker`.
-- A keep-awake holder (python, `pacing.keep_awake`, sleeps 3 h) keeps Windows awake during the run; kill its PID after.
-- Progress: `SELECT count(*) FROM companies WHERE last_attempt_at > '2026-12-18 11:52:00+00'`; `docker logs dataijob-worker-1`.
-- After the run: 10.4 (site shows the run's jobs within 5 min of `runs.finished`), `uv run python scripts/region_report.py`
-  (7.4), 8.4 check (runs row: per-source counts, duplicates > 0), then `python -m dataijob.discovery.logos --keep-awake`.
-- Done earlier today: 7.2 Workable remainder (5 chunks), list retries (bug fixed), reverify, promote (active 2,868).
+### PAUSED by the user ("pause", 2026-12-18 ~16:25 UTC) — nothing of mine is running
+- Stopped: the dump-part upload loop, the `fly proxy` tunnel, all flyctl processes; local `worker` container
+  (`docker compose stop worker`). Still up locally: postgres, api, frontend containers (site at localhost:3000).
+- **Fly state (half-done, consistent):** apps `dataijob` (website) and `dataijob-api` deployed and answering;
+  `dataijob-db` running (512 MB) with an **EMPTY** `dataijob` database (recreated after the OOM crash) and the role
+  `dataijob_read`. So https://dataijob.fly.dev shows the error page. `/tmp/part*` on the DB machine = partial upload
+  pieces (harmless; delete on resume). DB password: scratchpad `fly-db-pw.txt` (session-only).
+- **Resume options (user to choose):** A) upload the 33 MB dump in 4 MB parts (scratchpad `dumpparts/`, md5
+  a89b3a4b0581e51c3b86cc6d156b58d6) → `cat` + `pg_restore` on the machine (~60 min at ~9 KB/s upload);
+  B) upload a small dump (companies, sources, llm_cache) and run one refresh on Fly (~30–40 min, logos as initials).
+- Local resume: `docker compose start worker`.
+- Charges while paused: the Fly DB machine runs (~$3.70/month rate); api/web sleep when idle. Take-down below.
 
 ### Fly.io one-day trial (2026-12-18, user: "just for today … bring it down asap") — TAKE DOWN WHEN THE USER SAYS
 - Apps (org `personal`, region lhr): `dataijob` (website, 512 MB, sleeps when idle, NOINDEX=1),
@@ -933,3 +937,11 @@ detail_deferred 7,245, **no over-ceiling errors and no unlabelled titles** (the 
 1,632 calls / 11,783 titles). Active **11,986**. But the description backfill got **0** budget (new jobs used all 600)
 and jobs without a description grew 3,151 → 3,545. Fixed: a third of the detail budget is reserved for the backfill
 (test added). Laptop back on power ~13:45 (PowerOnline True, 61 %). Logos so far: 1,340 ok.
+
+**Fly trial, 2026-12-18 (paused).** Deployed `dataijob` (website) and `dataijob-api` with remote builds (both
+answered: site 500 = no data, API /healthz 200). Self-run `postgres:17` app `dataijob-db` (Managed Postgres $4 plan
+not offered by flyctl v0.5.10). First restore streamed through `fly proxy` for ~40 min and Postgres was **OOM-killed
+at 256 MB** (kernel log 15:51:15: "Out of memory: Killed process … postgres"; restore "errors ignored: 41") → machine
+scaled to 512 MB, database recreated empty. Uploading the dump to the machine failed twice ("connection lost" after
+5 MB; this connection uploads ~9 KB/s; today's dump is 33 MB, not 5 MB). Chunked upload started, then the user said
+"pause"; everything stopped.
