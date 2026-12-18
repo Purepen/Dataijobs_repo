@@ -41,6 +41,14 @@ A stage that failed is recorded as failed. It does not roll forward.
   `dataijob-e2e` was removed with its volume.
 - LLM: claude-haiku-5-5, cap 3,500/day; a clean install has an empty cache (its first full run costs ≈ $1–2).
 
+### Running right now (2026-12-18, batch started; laptop reported ON BATTERY 96 % — user said on power; asked to check)
+- `probe --source cc --keep-awake --max-minutes 20` (Workable remainder, 1,274 slugs, ~4 s/request) — log backend/logs/probe_cc_*.log
+- `probe --source lists --keep-awake --max-minutes 20 --workers 12` (116 list retries) — log backend/logs/probe_lists_*.log
+- Check: newest lines of those logs, or `SELECT … FROM discovery_state WHERE probed_at > now()-interval '5 min'`.
+  Stop: kill the python PIDs running `dataijob.discovery.probe` (both resume from discovery_state).
+- Next in the batch: reverify → promote → `docker compose up -d --build` (worker full run + frontend) → 10.4 observe →
+  `scripts/region_report.py` (7.4) + 8.4 → `discovery.logos --keep-awake`.
+
 ### Exact commands (run from `backend/`, Git Bash; quote paths — "My files" has a space)
 - Tests: `uv run pytest -q` → expect **329 passed, 1 skipped** (~45 s). Pipeline tests use the separate DB `dataijob_test`.
 - Lint for undefined names: `uvx ruff check --select F src scripts tests`
