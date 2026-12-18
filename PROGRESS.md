@@ -948,3 +948,9 @@ against https://dataijob.fly.dev: home perf 84 / a11y 100 / seo 66; `/data-engin
 the trial (NOINDEX=1: robots `Disallow: /` + `noindex`); it was 100 locally without NOINDEX. Performance still < 90
 (React hydration under ×4 CPU) → 11.5 stays partial; next lever: fewer client components / smaller first render.
 Workable logos (held back while the worker used Workable) started with the worker paused.
+
+### 2026-12-18 evening — logos finished, worker restarted
+- Workable logo chunk: 66 board + 6 site icons; second chunk: 33 more. Deferred list now empty.
+- Logo table: ok 1,471, none 1,355, error 42 (company careers sites answering 403 after the board redirect; they keep initials).
+- Local refresh worker restarted (`docker compose start worker`), 30-minute interval.
+- Fly trial still live at https://dataijob.fly.dev with the 14:10 UTC snapshot (12,030 jobs, no refresh on Fly). Awaiting the user's take-down or keep decision.
