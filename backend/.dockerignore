@@ -6,3 +6,6 @@ scripts
 data/*.csv
 data/*.json
 !data/companies.json
+backups
+logs
+fly*.toml

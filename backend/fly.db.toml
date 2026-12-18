@@ -1,0 +1,21 @@
+# Fly.io: Postgres for the one-day trial (2026-12-18). The official postgres:17 image on one small machine with a
+# 1 GB volume; private network only (no public service). Managed Postgres's $4 Developer plan was not offered by
+# flyctl v0.5.10, and Basic is $38/month. Deploy from backend/: fly deploy -c fly.db.toml
+app = "dataijob-db"
+primary_region = "lhr"
+
+[build]
+  image = "postgres:17"
+
+[env]
+  POSTGRES_USER = "dataijob"
+  POSTGRES_DB = "dataijob"
+  PGDATA = "/var/lib/postgresql/data/pgdata"
+
+[mounts]
+  source = "pgdata"
+  destination = "/var/lib/postgresql/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

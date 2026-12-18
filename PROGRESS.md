@@ -50,6 +50,17 @@ A stage that failed is recorded as failed. It does not roll forward.
   (7.4), 8.4 check (runs row: per-source counts, duplicates > 0), then `python -m dataijob.discovery.logos --keep-awake`.
 - Done earlier today: 7.2 Workable remainder (5 chunks), list retries (bug fixed), reverify, promote (active 2,868).
 
+### Fly.io one-day trial (2026-12-18, user: "just for today … bring it down asap") — TAKE DOWN WHEN THE USER SAYS
+- Apps (org `personal`, region lhr): `dataijob` (website, 512 MB, sleeps when idle, NOINDEX=1),
+  `dataijob-api` (API only, 256 MB, sleeps when idle), `dataijob-db` (postgres:17 image, 256 MB, 1 GB volume `pgdata`,
+  private network only). No worker on Fly: the Fly copy is a snapshot; refreshes keep running locally.
+- Managed Postgres was not used: flyctl v0.5.10 offers only Basic ($38/mo) and up; the docs' $4 Developer plan was
+  rejected (`unknown plan "dev-256"`).
+- Secrets: `dataijob-db` POSTGRES_PASSWORD, `dataijob-api` DATABASE_URL (→ dataijob-db.internal). Password copy in the
+  session scratchpad only, deleted after the restore.
+- **Take down (stops all charges):** `fly apps destroy dataijob -y; fly apps destroy dataijob-api -y;
+  fly apps destroy dataijob-db -y` (destroying dataijob-db also deletes its volume). Check: `fly apps list`.
+
 ### Exact commands (run from `backend/`, Git Bash; quote paths — "My files" has a space)
 - Tests: `uv run pytest -q` → expect **329 passed, 1 skipped** (~45 s). Pipeline tests use the separate DB `dataijob_test`.
 - Lint for undefined names: `uvx ruff check --select F src scripts tests`
