@@ -5,6 +5,8 @@ primary_region = "lhr"
 
 [build]
   dockerfile = "Dockerfile"
+  [build.args]
+    NOINDEX = "1"
 
 [env]
   API_URL = "https://dataijob-api.fly.dev"

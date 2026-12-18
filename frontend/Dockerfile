@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
+# build-time copies of runtime settings that pre-rendered pages read (fly.toml [build.args])
+ARG NOINDEX=""
+ARG SITE_URL=""
+ENV NOINDEX=$NOINDEX SITE_URL=$SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
