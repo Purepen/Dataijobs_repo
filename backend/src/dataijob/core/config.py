@@ -37,6 +37,7 @@ def _num(name: str, cast, default=None):
 
 DATABASE_URL = _str("DATABASE_URL")
 ANTHROPIC_API_KEY = _str("ANTHROPIC_API_KEY")
+OPENROUTER_API_KEY = _str("OPENROUTER_API_KEY")     # only for comparing free models (eval_golden --provider openrouter)
 LLM_DAILY_CAP = _num("LLM_DAILY_CAP", int)          # None until set from the Day 4.4 estimate
 REFRESH_HOURS = _num("REFRESH_HOURS", float, 6.0)   # D8: chosen default
 SITE_URL = _str("SITE_URL")                         # D17: empty until a domain exists

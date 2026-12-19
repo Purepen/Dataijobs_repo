@@ -955,3 +955,10 @@ Workable logos (held back while the worker used Workable) started with the worke
 - Local refresh worker restarted (`docker compose start worker`), 30-minute interval.
 - Fly trial still live at https://dataijob.fly.dev with the 14:10 UTC snapshot (12,030 jobs, no refresh on Fly). Awaiting the user's take-down or keep decision.
 - Fly trial taken down at the user's request: apps dataijob, dataijob-api, dataijob-db destroyed (volume went with the app); `fly apps list` shows none. Config files (fly.toml, fly.db.toml, frontend/fly.toml) kept in the repo for a later redeploy. Next session: the user will describe website adjustments.
+
+### 2026-12-19 — free-model test (OpenRouter), user request
+- Added `OpenRouterClient` + `classify_nostore` (llm.py) and `--provider openrouter --model` (eval_golden.py): rules -> model with NO cache, NO ledger, NO database, so Claude's cached answers can't leak into the comparison. Key copied from job_search/.env (read only, never printed; .env is git-ignored).
+- Same settings as accepted 4.3c (golden_v2, prompt 3, full descriptions; 117 ambiguous jobs in 30 calls).
+- openai/gpt-oss-120b:free: no longer free (HTTP 404). z-ai/glm-5.3:free, gemma-4-31b/26b, intellect-4: HTTP 429 (free models overloaded; the key itself is not limited).
+- nvidia/nemotron-3.5-super-vl:free: 10 of 30 calls before 429; 1 call cut off (finish=length). On the 36 jobs it answered: 33/36 right vs Claude Haiku 30/36 on the same 36. Sample too small to rank; reliability (429s) is the blocker, not accuracy. Results: data/eval_or_*.json.
+- Docker engine hung today (docker version times out), so DB-backed tests in test_classify_llm.py could not run; Claude path unchanged.

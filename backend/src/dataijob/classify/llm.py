@@ -86,6 +86,113 @@ def _call(client, items: list[tuple[str, str | None]], model: str = MODEL,
         # else: "yes" with role "none", or a role outside the taxonomy -> rejected, not stored
     return out, {**stats, "rejected": len(items) - len(out)}   # anything not accepted (incl. missing ids)
 
+OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
+
+class OpenRouterClient:
+    """Duck-typed stand-in for the Anthropic client, used only by the free-model comparison (2026-12-19).
+    Free models may not honour json_schema, so the schema is also spelled out in the prompt and the reply is
+    parsed leniently. The same taxonomy check as Claude's path applies to every answer."""
+    provider = "openrouter"
+
+    def __init__(self, key: str | None = None):
+        import httpx
+        self.key = key or config.OPENROUTER_API_KEY
+        if not self.key:
+            raise RuntimeError("OPENROUTER_API_KEY is not set")
+        self.http = httpx.Client(timeout=180)
+
+    def complete(self, model: str, system: str, user: str) -> tuple[str | None, dict]:
+        import time
+        body = {"model": model, "temperature": 0, "max_tokens": 4096,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+                "response_format": {"type": "json_schema",
+                                    "json_schema": {"name": "labels", "strict": True, "schema": SCHEMA}}}
+        last = ""
+        for attempt in range(6):
+            r = self.http.post(OPENROUTER_URL, json=body, headers={"Authorization": f"Bearer {self.key}"})
+            if r.status_code == 400 and "response_format" in body:      # model without structured output
+                body.pop("response_format")
+                continue
+            if r.status_code in (429, 502, 503, 504) or (r.status_code == 200 and not r.text.strip()):
+                last = f"HTTP {r.status_code}"
+                time.sleep(min(60, 8 * 2 ** attempt))
+                continue
+            if r.status_code != 200:
+                return None, {"error": f"HTTP {r.status_code}: {r.text[:200]}"}
+            j = r.json()
+            if "error" in j:
+                last = str(j["error"])[:200]
+                time.sleep(min(60, 8 * 2 ** attempt))
+                continue
+            u = j.get("usage") or {}
+            ch = (j.get("choices") or [{}])[0]
+            return (ch.get("message") or {}).get("content"), {
+                "in": u.get("prompt_tokens", 0), "out": u.get("completion_tokens", 0),
+                "stop": ch.get("finish_reason"), "request_id": j.get("id")}
+        return None, {"error": f"gave up after retries ({last})"}
+
+def _json_from(text: str) -> dict:
+    t = text.strip()
+    if "```" in t:
+        t = t.split("```", 2)[1].removeprefix("json").strip()
+    return json.loads(t[t.find("{"): t.rfind("}") + 1])
+
+def _call_openrouter(client: OpenRouterClient, items, model, version):
+    blocks = [f"<item id=\"{i}\">\n<title>{t}</title>" + (f"\n<description>{e}</description>" if e else "") +
+              "\n</item>" for i, (t, e) in enumerate(items, 1)]
+    noun = "job postings" if version >= 2 else "job titles"
+    system = (PROMPTS[version] + "\n\nReply with JSON only, no prose, matching this JSON schema:\n" +
+              json.dumps(SCHEMA))
+    text, st = client.complete(model, system, f"Classify these {len(items)} {noun}:\n" + "\n".join(blocks))
+    st = {"in": 0, "out": 0, **st}
+    if text is None:
+        return {}, {**st, "rejected": len(items)}
+    try:
+        data = _json_from(text)
+    except (ValueError, IndexError):
+        return {}, {**st, "rejected": len(items), "error": "unparseable reply"}
+    return _accept(data, len(items)), {**st, "rejected": len(items) - len(_accept(data, len(items)))}
+
+def _accept(data: dict, n: int) -> dict[int, tuple[bool, str | None]]:
+    out = {}
+    for r in data.get("results", []) if isinstance(data, dict) else []:
+        i, role = r.get("id"), r.get("role")
+        if not isinstance(i, int) or not 1 <= i <= n or i in out:
+            continue
+        if r.get("is_data_ai") is True and role in taxonomy.ROLE_KEYS:
+            out[i] = (True, role)
+        elif r.get("is_data_ai") is False:
+            out[i] = (False, None)
+    return out
+
+def classify_nostore(jobs: list[tuple[str, str | None]], *, client, model: str,
+                     version: int = PROMPT_VERSION) -> dict[int, Label]:
+    """rules -> model, with no cache and no ledger: for comparing models on the golden set only. Needs no database,
+    and a model's answers can never be mixed up with Claude's cached ones."""
+    result: dict[int, Label] = {}
+    pending: dict[str, list[int]] = {}
+    items: dict[str, tuple[str, str | None]] = {}
+    for pos, (title, desc) in enumerate(jobs):
+        r = rules_classify(title)
+        if r.is_data_ai != AMBIGUOUS:
+            result[pos] = Label(r.is_data_ai == "yes", r.role, "rules")
+            continue
+        ex = excerpt(desc) if version >= 2 else None
+        k = cache_key(title, ex, version)
+        pending.setdefault(k, []).append(pos)
+        items.setdefault(k, (title.strip(), ex))
+    for n, chunk in enumerate(_batches(list(pending), items), 1):
+        answers, st = _call_openrouter(client, [items[k] for k in chunk], model, version)
+        LOG(f"  call {n}: {len(chunk)} titles, accepted {len(answers)}, stop={st.get('stop')}"
+            + (f", error={st['error']}" if st.get("error") else ""))
+        if str(st.get("error", "")).startswith(("HTTP 4", "gave up")):   # model gone, key refused or daily limit
+            LOG("  stopping: hard error, remaining titles left unlabelled")
+            break
+        for idx, (is_yes, role) in answers.items():
+            for pos in pending[chunk[idx - 1]]:
+                result[pos] = Label(is_yes, role, "llm")
+    return result
+
 def excerpt(description_html: str | None) -> str | None:
     """≤ 1,000 chars of plain text, starting at the first capitalised role heading when there is one (4.3c)."""
     return role_excerpt(description_html, DESCRIPTION_CHARS)

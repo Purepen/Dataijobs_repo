@@ -52,10 +52,17 @@ def main() -> int:
     ap.add_argument("--label", default="4_3")
     ap.add_argument("--version", type=int, default=L.PROMPT_VERSION)
     ap.add_argument("--descriptions", choices=["none", "jobsearch", "csv", "full"], default="none")
+    ap.add_argument("--provider", choices=["anthropic", "openrouter"], default="anthropic",
+                    help="openrouter: no cache, no ledger, no database (free-model comparison)")
+    ap.add_argument("--model", default=None, help="OpenRouter model id, e.g. openai/gpt-oss-120b:free")
     a = ap.parse_args()
     rows = list(csv.DictReader(open(a.golden, encoding="utf-8-sig", newline="")))
     descs = _descriptions(rows, a.descriptions)
-    by_pos = L.classify_jobs(list(zip([r["title"] for r in rows], descs)), cap=a.cap, version=a.version)
+    pairs = list(zip([r["title"] for r in rows], descs))
+    if a.provider == "openrouter":
+        by_pos = L.classify_nostore(pairs, client=L.OpenRouterClient(), model=a.model, version=a.version)
+    else:
+        by_pos = L.classify_jobs(pairs, cap=a.cap, version=a.version)
     labels = {rows[i]["title"]: lab for i, lab in by_pos.items()}
     tp = fp = fn = tn = role_ok = 0
     errors = []
@@ -84,7 +91,8 @@ def main() -> int:
          "unlabelled": sum(1 for r in rows if r["title"] not in labels),
          "by_source": {s: sum(1 for v in labels.values() if v.source == s) for s in ("rules", "cache", "llm")}}
     m["passes_d15"] = m["precision"] >= 0.95 and m["role_accuracy"] >= 0.90
-    m.update({"golden": Path(a.golden).name, "prompt_version": a.version, "descriptions": a.descriptions,
+    m.update({"provider": a.provider, "model": a.model or L.MODEL,
+              "golden": Path(a.golden).name, "prompt_version": a.version, "descriptions": a.descriptions,
               "with_description": sum(1 for d in descs if d)})
     OUT = config.DATA / f"eval_{a.label}.json"
     OUT.write_text(json.dumps({"metrics": m, "errors": errors}, indent=1, ensure_ascii=False), encoding="utf-8")
