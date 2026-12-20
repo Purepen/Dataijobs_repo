@@ -47,6 +47,12 @@ def _store(candidates: list[Candidate], stats: RunStats, started: datetime):
             cols = ", ".join(row)
             new_id = conn.execute(f"INSERT INTO jobs ({cols}) VALUES ({', '.join(['%s'] * len(row))}) "
                                   f"ON CONFLICT (external_url) DO NOTHING RETURNING id", list(row.values())).fetchone()
+            if new_id is None and j.apply_url:
+                # 14.2: a known job keeps its row, but its apply link follows the source, so a better link (e.g. the
+                # Greenhouse embed form) reaches jobs stored before. Only when the source gave one: SmartRecruiters
+                # lists carry none, and their detail-fetched link must not be overwritten by the posting URL.
+                conn.execute("UPDATE jobs SET apply_url = %s WHERE external_url = %s AND apply_url IS DISTINCT FROM %s",
+                             (j.apply_url, c.list_url, j.apply_url))
             if promote_over and new_id:
                 conn.execute("""UPDATE jobs SET status = 'duplicate', dup_of = %s WHERE id = %s OR dup_of = %s""",
                              (new_id["id"], promote_over["id"], promote_over["id"]))

@@ -94,9 +94,10 @@ def _details(candidates: list[Candidate], stats: RunStats):
     """Workable / SmartRecruiters list items carry no description (2.3). The list URL stays the job's identity."""
     todo = [c for c in candidates if c.ats in ats.NEEDS_DETAIL and c.raw.description_html is None]
     session = ats.session()
-    # A third of the budget is kept for stored jobs still missing a description: in run 12 new jobs used all 600
-    # fetches and the backlog grew (3,151 -> 3,545). New jobs get the rest, and any backfill budget they leave.
-    backfill_reserve = ats.DETAIL_CAP_PER_RUN // 3
+    # Half the budget is kept for stored jobs still missing a description (a third until 14.1, 2026-12-20: in run 12
+    # new jobs used all 600 fetches and the backlog grew 3,151 -> 3,545). New jobs get the rest, and any backfill
+    # budget they leave. 300+ a run at 30-minute refreshes clears a 3,500 backlog in about 6 hours.
+    backfill_reserve = ats.DETAIL_CAP_PER_RUN // 2
     new_cap = ats.DETAIL_CAP_PER_RUN - backfill_reserve
     for c in todo[:new_cap]:
         try:
@@ -150,8 +151,9 @@ def _backfill_details(stats: RunStats, budget: int, session) -> None:
             continue
         if raw.description_html:
             with db.connect() as conn:
-                conn.execute("UPDATE jobs SET description = %s WHERE id = %s AND description IS NULL",
-                             (normalise.clean_html(raw.description_html), r["id"]))
+                conn.execute("""UPDATE jobs SET description = %s, apply_url = COALESCE(%s, apply_url)
+                                WHERE id = %s AND description IS NULL""",
+                             (normalise.clean_html(raw.description_html), raw.apply_url, r["id"]))
             stats.add(r["source"], "backfill_description")
 
 

@@ -249,3 +249,17 @@ def test_persistent_dns_failure_still_ends(monkeypatch):
     with pytest.raises(ats.FetchError):
         ats.fetch("teamtailor", "career", s)
     assert ats.fetch("personio", "ottonova", _DnsFailThenOK(99, None)).status == "not_found"   # only after retries
+
+
+
+def test_greenhouse_company_hosted_board_applies_on_the_embed_form():   # PLAN 14.2
+    from dataijob.sources.ats.greenhouse import apply_link
+    jobs = _one("greenhouse")
+    for j in jobs:
+        host = j.url.split("/")[2]
+        if host.endswith("greenhouse.io"):
+            assert j.apply_url == j.url
+        else:
+            assert j.apply_url == f"https://job-boards.greenhouse.io/embed/job_app?for=databricks&token={j.source_meta['id']}"
+    assert apply_link("x", 1, "https://job-boards.greenhouse.io/x/jobs/1") == "https://job-boards.greenhouse.io/x/jobs/1"
+    assert apply_link("x", None, "https://x.com/j") == "https://x.com/j"

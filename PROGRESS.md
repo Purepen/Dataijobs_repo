@@ -975,3 +975,10 @@ Workable logos (held back while the worker used Workable) started with the worke
   *partial, not a pass. Paid nemotron-3.5-super-vl is 0.15 / 0.47 = no cheaper than Haiku (0.10 / 0.50).
 - 13.2 FAILED: no OpenRouter model passes the bar on the full set. Chain not switched on; decision passed to the user. Eval spend on OpenRouter: $0.043.
 - User chose option A (2026-12-20): `.env` now has LLM_CHAIN=openrouter:nvidia/nemotron-3.5-super-vl:free,anthropic:claude-haiku-5-5 and OR_DAILY_CAP=1000; build_chain() confirmed it reads both. .env.example documents the settings. Still to do once Docker is back: run test_classify_llm.py (incl. the 7 chain tests), restart the worker, then 13.3 (calls per provider from llm_usage after one run).
+
+### 2026-12-20 — Day 14 code (checks wait for Docker)
+- 14.1: detail budget split half/half (was a third for backfill): `_details` in collect.py. Test updated (new 3 / backfill 3 of 6).
+- 14.2: live check 2026-12-20, 14 Greenhouse boards: 12 already link to Greenhouse's own job page (form present, 0 redirects); company-hosted boards (Agility Robotics, D2L) link to the company page, and Greenhouse's own job URL redirects there too. Greenhouse's embed form `job-boards.greenhouse.io/embed/job_app?for=<slug>&token=<id>` answered 200, 0 redirects, form present on 5 boards incl. Stripe and Databricks. So `greenhouse.apply_link()`: keep a greenhouse.io link, else the embed form. Store: a known job now takes the source's new apply link (only when the source gives one, so SmartRecruiters detail links are not overwritten). Backfill now also saves the detail's apply link. Lever/Ashby/Workable/Recruitee already store the source's apply URL.
+- 14.3: job page already shows the full text and only falls back to "Read the full posting" without text; Playwright test added (no detour link + exactly one Apply link = the API's apply_url).
+- New: `scripts/check_apply_links.py` (10 jobs per ATS, follows redirects, PASS at >= 90 % direct).
+- Ran: test_ats greenhouse 4 passed; frontend tsc clean. NOT run (need DB): test_pipeline (3 changed/new), test_classify_llm (7 new), Playwright, check_apply_links, missing-description count.

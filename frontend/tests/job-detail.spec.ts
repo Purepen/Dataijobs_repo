@@ -45,3 +45,14 @@ test("an unknown job id is a 404 page", async ({ page }) => {
   expect(r?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "This page does not exist" })).toBeVisible();
 });
+
+// PLAN 14.3: when we hold the text, the visitor reads it here. The only way out is one Apply link.
+test("full job with text: no 'read the full posting' detour, exactly one Apply link", async ({ page }) => {
+  const { full } = await findJobs();
+  const detail = await (await fetch(`${API}/jobs/${full.id}`)).json();
+  test.skip(!detail.description, "picked job has no stored text yet (backfill pending)");
+  await page.goto(`/jobs/${full.id}`);
+  await expect(page.getByRole("link", { name: /Read the full posting on/ })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^Apply on/ })).toHaveCount(1);
+  await expect(page.getByRole("link", { name: /^Apply on/ })).toHaveAttribute("href", detail.apply_url);
+});

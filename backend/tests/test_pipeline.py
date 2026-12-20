@@ -315,15 +315,17 @@ def test_stored_job_without_description_is_backfilled_next_run(test_db, monkeypa
     def fake_detail(ats_name, slug, job, s=None):
         seen["args"] = (ats_name, slug, job.source_meta)
         job.description_html = "<p>Build pipelines.</p><script>x()</script>"
+        job.apply_url = "https://apply.workable.com/lago-1/j/DD2A36A571/apply/"
         return job
     monkeypatch.setattr(ats, "fetch_detail", fake_detail)
     out = pipeline.run(fetch=feeds(ats.FetchResult("found", []), ats.FetchResult("found", [])), classify=no_llm)
     assert seen["args"] == ("workable", "lago-1", {"shortcode": "DD2A36A571"})
     assert rows("SELECT description FROM jobs WHERE source = 'workable:lago-1'")[0]["description"] == "<p>Build pipelines.</p>"
     assert out["totals"]["backfill_description"] == 1
+    assert rows("SELECT apply_url FROM jobs WHERE source = 'workable:lago-1'")[0]["apply_url"].endswith("/apply/")  # 14.2
 
 
-def test_backfill_keeps_a_third_of_the_detail_budget_when_new_jobs_exceed_it(test_db, monkeypatch):
+def test_backfill_keeps_half_the_detail_budget_when_new_jobs_exceed_it(test_db, monkeypatch):
     from dataijob.pipeline import collect
     from dataijob.sources.ats import detail
     monkeypatch.setattr(detail, "DETAIL_CAP_PER_RUN", 6)
@@ -337,4 +339,22 @@ def test_backfill_keeps_a_third_of_the_detail_budget_when_new_jobs_exceed_it(tes
     cands = [type("C", (), {"ats": "workable", "slug": "x", "raw": ats.RawJob("t", f"u/{i}", None, "", None, None)})()
              for i in range(10)]
     collect._details(cands, collect.RunStats())
-    assert calls == {"new": 4, "backfill": 2}
+    assert calls == {"new": 3, "backfill": 3}                 # half since 14.1 (a third before)
+
+
+# --- 14.2 direct apply links ---------------------------------------------------------------------------------------
+
+def test_known_job_takes_a_better_apply_link_but_keeps_its_own_when_source_gives_none(test_db):
+    with db.connect() as c:
+        c.execute("INSERT INTO companies (name, ats, slug, status) VALUES ('Acme', 'greenhouse', 'acme', 'active')")
+        c.execute("""INSERT INTO jobs (source, external_url, apply_url, company_name, title, content_policy, status, role)
+                     VALUES ('greenhouse:acme', 'https://acme.com/careers/1', 'https://acme.com/careers/1', 'Acme',
+                             'Data Engineer', 'full', 'active', 'data_engineer'),
+                            ('greenhouse:acme', 'https://acme.com/careers/2', 'https://form.example/2', 'Acme',
+                             'Data Analyst', 'full', 'active', 'data_analyst')""")
+    embed = "https://job-boards.greenhouse.io/embed/job_app?for=acme&token=1"
+    j1 = job("Data Engineer", url="https://acme.com/careers/1"); j1.apply_url = embed
+    j2 = job("Data Analyst", url="https://acme.com/careers/2"); j2.apply_url = None
+    pipeline.run(fetch=feeds(ats.FetchResult("found", [j1, j2])), classify=no_llm)
+    got = {r["title"]: r["apply_url"] for r in rows("SELECT title, apply_url FROM jobs WHERE source = 'greenhouse:acme'")}
+    assert got == {"Data Engineer": embed, "Data Analyst": "https://form.example/2"}
