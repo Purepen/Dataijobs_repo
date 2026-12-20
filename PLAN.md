@@ -531,6 +531,69 @@ parent or a recruiter (the wrong-company problem of 6.3): only use logos from bo
 **Do.** README: run, configure, add a source, add a company, rotate keys.
 **Check.** Following only the README on a clean clone reaches 12.1's result.
 
+---
+
+# Day 13 — OpenRouter first, Claude as backup (user, 2026-12-20)
+
+Why: cut the LLM bill. The user funds OpenRouter. Free-model test 2026-12-19: Nemotron 3.5 Super was 33/36 vs Haiku's 30/36 on the jobs it answered, but free models returned 429 after 10 of 30 calls.
+
+### 13.1 Provider chain
+**Do.** `LLM_CHAIN=openrouter:<model>,anthropic:claude-haiku-5-5` in `.env`. Each batch goes to the first provider. It falls to the next on: 429 after 2 short retries (≤ 30 s in total, never the 4-minute wait), 5xx, timeout, unparseable reply, or `finish_reason=length`. Each provider has its own daily cap (`LLM_DAILY_CAP` for Claude, `OR_DAILY_CAP` for OpenRouter). The cache row and the ledger row record the model that actually answered. Chain empty or unset = Claude only, as today.
+**Check.** Tests with fake clients: OpenRouter OK → 0 Claude calls; OpenRouter 429 → the same batch is answered by Claude and its ledger row names Claude; both down → titles left unlabelled and retried next run (not stored as "no"); a cap reached on one provider skips it without erroring.
+**Watch.** A fallback that silently fires on every call makes it "free" on paper with the full Claude bill. Log one line per run: calls per provider.
+
+### 13.2 Pick the OpenRouter model with the golden test
+**Do.** Run `eval_golden.py --provider openrouter` on golden v2 (prompt 3, full descriptions) for 2–3 candidates: Nemotron 3.5 Super, GLM-5.3, and one cheap paid model, now that the account has credit. Every one of the 117 ambiguous jobs must be answered (no 429 gaps).
+**Check.** The chosen model, on the full set: precision ≥ 90.7 % and role accuracy ≥ 87.5 % (Claude's accepted 4.3c minus 2 points), 0 unlabelled. Numbers recorded in PROGRESS with the eval file.
+**Watch.** A partial run looks better than it is. Only full-set scores count.
+
+### 13.3 Live run and cost
+**Do.** One pipeline run with the chain on.
+**Check.** The ledger shows calls split by provider. The Claude share is < 20 % of calls on a normal run. OpenRouter spend per day is read from the OpenRouter key endpoint and recorded.
+
+---
+
+# Day 14 — Full job details on our pages, direct apply links (user, 2026-12-20)
+
+Goal: a visitor reads the whole job on Dataijob. The only link out is Apply, and it goes straight to the company's application form, with no hop through another site's page.
+
+Today's facts (code read 2026-12-20): every listed job comes straight from a company job board (ATS), because no aggregator keys are set. Jobs with a description already show it in full. Jobs without one (3,545 after run 12) show "Read the full posting on …". For some ATSs the apply link is the posting page, not the form.
+
+### 14.1 Fill every missing description
+**Do.** Raise the backfill share so the stored jobs with no description reach ~0 within a few runs. Reuse the backfill from 11.x, with per-ATS pacing kept.
+**Check.** SQL count of active jobs with no description, before and after: falls each run; < 2 % of active jobs at the end. Jobs whose board gives no text are listed by ATS in PROGRESS.
+
+### 14.2 Direct apply links
+**Do.** Per ATS, store the most direct application URL the source gives. Greenhouse: the board's own job page (`job-boards.greenhouse.io/<slug>/jobs/<id>`), not the company page that wraps it. Lever: `applyUrl`. Ashby: `applyUrl`. SmartRecruiters: `applyUrl` from the detail call. Workable: `application_url`. Fall back to the posting URL only when there is none.
+**Check.** A script follows the stored apply link for 10 jobs per ATS and records the final URL. ≥ 90 % end on the ATS's own application page with 0 extra redirects. The results table goes in PROGRESS.
+**Watch.** Never rewrite links from a source whose terms require its own link (Adzuna, Careerjet and Jooble affiliate links, 12.4). Those stay exactly as given.
+
+### 14.3 Job page shows everything
+**Do.** The job page shows the full description, pay, location, level, company and logo. "Read the full posting on …" appears only when there is truly no text. Links inside a description open the company's own pages directly.
+**Check.** Playwright: a full job shows its description and exactly one outbound Apply link; a job without text shows the fallback line. Count on the live data: share of active jobs whose page has a full description (target ≥ 98 %).
+
+---
+
+# Day 15 — Option A: one small server (user, 2026-12-20)
+
+About $5 a month, flat price. Everything from 12.1 runs on one machine with Docker Compose.
+
+### 15.1 Server (user buys it)
+**Do.** The user buys one Linux server (Ubuntu LTS, ≥ 4 GB RAM, ≥ 40 GB disk; the provider and price are checked at buying time) and sends its IP address. I add an SSH key login and turn off password login. Firewall: only 22, 80 and 443 open. Postgres stays inside Docker, not on a public port.
+**Check.** From outside, `nc -z <ip> 5432` fails; ssh with the key works and with a password is refused.
+
+### 15.2 Deploy
+**Do.** Clone the repo, write the server's `.env` on the server only (keys typed there, never committed), `docker compose up -d`, and load the database from a fresh `backup.sh` dump. Add Caddy in front for HTTPS once the domain points at the server.
+**Check.** `curl https://<domain>/` returns 200. Job count = local count at the time of the dump. The worker's first run on the server finishes with 0 errors.
+
+### 15.3 Go public
+**Do.** Set `SITE_URL=https://<domain>` and remove `NOINDEX`. Submit the sitemap. Run Google's Rich Results Test and PageSpeed (the 11.2 and 11.5 leftovers).
+**Check.** robots.txt allows crawling; the sitemap lists real URLs; the Rich Results Test is valid on 3 job pages; the PageSpeed score is recorded.
+
+### 15.4 Keep it alive
+**Do.** A nightly `backup.sh` cron, keeping 7 days, plus a weekly copy off the server. Docker restart policies. Log rotation. A one-line health check (`/healthz` and the age of the last run) in the README.
+**Check.** A restore drill on the server from last night's dump matches the counts. Rebooting the server brings the site back by itself.
+
 ## Verification
 
 1. `cd backend && uv run pytest -q` — all tests.
