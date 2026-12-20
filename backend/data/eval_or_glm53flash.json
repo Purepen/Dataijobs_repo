@@ -1,0 +1,187 @@
+{
+ "metrics": {
+  "tp": 80,
+  "fp": 10,
+  "fn": 4,
+  "tn": 86,
+  "precision": 0.8888888888888888,
+  "role_accuracy": 0.8625,
+  "recall": 0.9523809523809523,
+  "unlabelled": 1,
+  "by_source": {
+   "rules": 63,
+   "cache": 0,
+   "llm": 116
+  },
+  "passes_d15": false,
+  "provider": "openrouter",
+  "model": "z-ai/glm-5.3-flash",
+  "golden": "golden_v2.csv",
+  "prompt_version": 3,
+  "descriptions": "full",
+  "with_description": 180
+ },
+ "errors": [
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer - Data Infrastructure - OpenSearch/ElasticSearch",
+   "pred": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Forward Deployed Engineer - Defence",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff Software Engineer, Cortex AI Search Infrastructure",
+   "gold": "ai_llm_engineer",
+   "pred": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Member of Product Staff, AI/ML (Evals)",
+   "gold": "data_ai_product_manager",
+   "pred": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff AI Research Engineer - ML Engineering",
+   "gold": "ml_engineer",
+   "pred": "research_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Strategist Lead, Agent Development",
+   "gold": "data_ai_leadership",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Software Engineer - AI Tooling Infrastructure",
+   "gold": "ai_llm_engineer",
+   "pred": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Staff AI Infrastructure Engineer",
+   "gold": "mlops_ml_platform",
+   "pred": "ai_llm_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Year at Palantir - Forward Deployed Software Engineer, Internship - Commercial",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Associate Value Engineer (AI-Driven Data Science & Analytics) - Orbit Program",
+   "pred": "data_scientist",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "AI Operations Manager",
+   "pred": "data_ai_product_manager",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Research Engineer, Privacy",
+   "gold": "research_scientist",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Senior Data & Commercial Finance Business Partner",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Deployed AI Engineer",
+   "gold": "ml_engineer",
+   "pred": "ai_llm_engineer",
+   "by": "rules"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Senior Software Engineer -  Forward Deployed Engineering",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Senior Software Engineer, Agent Oversight",
+   "gold": "ai_llm_engineer",
+   "pred": "mlops_ml_platform",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "People AI Operations Specialist",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Salesforce Data Architect, Revenue Solutions",
+   "gold": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "#6 Data Developer Semi Senior (IoT & Control Systems)",
+   "gold": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Software Engineer - Distributed Data Systems",
+   "pred": "data_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "false_negative",
+   "title": "Strategist, Agent Development (Flemish speaking)",
+   "gold": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Analytics Manager (Collections & Recoveries)",
+   "gold": "data_ai_leadership",
+   "pred": "data_analyst",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Member of Technical Staff (Search Quality Analyst)",
+   "gold": "data_analyst",
+   "pred": "data_scientist",
+   "by": "llm"
+  },
+  {
+   "kind": "false_positive",
+   "title": "Industry Solution Leader, AI Deployments - Oil, Gas & Chemical (Process Optimization/Network Optimization)",
+   "pred": "ai_llm_engineer",
+   "by": "llm"
+  },
+  {
+   "kind": "wrong_role",
+   "title": "Software Engineer, Model-to-Product Behavior Engineering",
+   "gold": "ai_llm_engineer",
+   "pred": "mlops_ml_platform",
+   "by": "llm"
+  }
+ ]
+}

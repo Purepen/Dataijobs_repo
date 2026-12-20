@@ -962,3 +962,15 @@ Workable logos (held back while the worker used Workable) started with the worke
 - openai/gpt-oss-120b:free: no longer free (HTTP 404). z-ai/glm-5.3:free, gemma-4-31b/26b, intellect-4: HTTP 429 (free models overloaded; the key itself is not limited).
 - nvidia/nemotron-3.5-super-vl:free: 10 of 30 calls before 429; 1 call cut off (finish=length). On the 36 jobs it answered: 33/36 right vs Claude Haiku 30/36 on the same 36. Sample too small to rank; reliability (429s) is the blocker, not accuracy. Results: data/eval_or_*.json.
 - Docker engine hung today (docker version times out), so DB-backed tests in test_classify_llm.py could not run; Claude path unchanged.
+
+### 2026-12-20 — Day 13 (OpenRouter first, Claude backup)
+- 13.1 built: `LLM_CHAIN` / `OR_DAILY_CAP` (config), `Provider` + `build_chain` + chain loop in `classify_jobs` (llm.py). Falls through on error / 429 (3 tries, 5 s + 10 s) / unparseable / finish=length; a provider failing 3 batches in a row is skipped for the rest of that call; answers cached and ledgered under the model that gave them; all providers capped -> CapReached as before. Chain unset = Claude only (current behaviour; .env not changed). 7 new tests in test_classify_llm.py: NOT RUN yet — Docker engine hung (`docker version` times out), DB tests can't start.
+- 13.2 golden v2 (prompt 3, full descriptions, 117 ambiguous). Bar: precision >= 90.7 %, role >= 87.5 %, 0 unlabelled. Claude Haiku (4.3c): 92.7 / 89.5 / 0.
+  | model | price in/out per 1M | precision | role | recall | unlabelled |
+  |---|---|---|---|---|---|
+  | openai/gpt-oss-120b | 0.037 / 0.17 | 86.4 | 81.6 | 90.5 | 16 (2 unparseable calls) |
+  | z-ai/glm-5.3-flash | 0.042 / 0.184 | 88.9 | 86.3 | 95.2 | 1 |
+  | nvidia/nemotron-3-super-120b-a12b | 0.075 / 0.40 | 82.2 | 84.3 | 98.8 | 0 |
+  | nvidia/nemotron-3.5-super-vl:free | 0 | 93.6* | 88.6* | — | 89 (429 after 9 calls) |
+  *partial, not a pass. Paid nemotron-3.5-super-vl is 0.15 / 0.47 = no cheaper than Haiku (0.10 / 0.50).
+- 13.2 FAILED: no OpenRouter model passes the bar on the full set. Chain not switched on; decision passed to the user. Eval spend on OpenRouter: $0.043.

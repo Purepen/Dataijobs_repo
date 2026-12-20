@@ -146,3 +146,91 @@ def test_over_ceiling_call_is_ledgered_and_its_titles_left_unlabelled(clean):
     with db.connect() as c:
         row = c.execute("SELECT calls, input_tokens FROM llm_usage WHERE model = %s", (FAKE_MODEL,)).fetchone()
     assert row["calls"] == 1 and row["input_tokens"] == L.MAX_INPUT_TOKENS + 1
+
+
+# --- 13.1 provider chain: OpenRouter first, Claude as backup -------------------------------------------------------
+FAKE_OR = "test-fake-openrouter"
+
+
+class FakeOR:
+    """Stands in for OpenRouterClient.complete: `mode` ok | error | length."""
+    def __init__(self, mode, answers=None):
+        self.mode, self.calls, self.answers = mode, 0, answers or (lambda p: [])
+
+    def complete(self, model, system, user):
+        self.calls += 1
+        if self.mode == "error":
+            return None, {"error": "gave up after retries (HTTP 429)"}
+        body = json.dumps({"results": self.answers(user)})
+        return body, {"in": 90, "out": 10, "stop": "length" if self.mode == "length" else "stop", "request_id": "f"}
+
+
+def _yes(p):
+    return [{"id": i, "is_data_ai": True, "role": "ml_engineer"} for i in range(1, p.count("<item") + 1)]
+
+
+def _chain(or_client, claude_client, or_cap=10, claude_cap=10):
+    return [L.Provider("openrouter", FAKE_OR, or_cap, or_client), L.Provider("anthropic", FAKE_MODEL, claude_cap, claude_client)]
+
+
+@pytest.fixture
+def clean_chain(clean):
+    yield
+    with db.connect() as c:
+        c.execute("DELETE FROM llm_cache WHERE model = %s", (FAKE_OR,))
+        c.execute("DELETE FROM llm_usage WHERE model = %s", (FAKE_OR,))
+
+
+def _usage():
+    with db.connect() as c:
+        return {r["model"]: r["calls"] for r in c.execute(
+            "SELECT model, calls FROM llm_usage WHERE model IN (%s, %s) AND day = CURRENT_DATE", (FAKE_OR, FAKE_MODEL))}
+
+
+def test_openrouter_ok_means_no_claude_call(clean_chain):
+    orc, cl = FakeOR("ok", _yes), FakeClient(lambda p: pytest.fail("Claude must not be called"))
+    out = L.classify_jobs([(t, None) for t in _titles(3)], chain=_chain(orc, cl))
+    assert len(out) == 3 and all(v.role == "ml_engineer" for v in out.values())
+    assert orc.calls == 1 and cl.calls == 0
+    with db.connect() as c:
+        models = {r["model"] for r in c.execute("SELECT model FROM llm_cache WHERE title_norm LIKE %s", ("%" + PREFIX + "%",))}
+    assert models == {FAKE_OR} and _usage() == {FAKE_OR: 1}
+
+
+@pytest.mark.parametrize("mode", ["error", "length"])
+def test_openrouter_failure_sends_the_same_batch_to_claude(clean_chain, mode):
+    orc, cl = FakeOR(mode, _yes), FakeClient(_yes)
+    out = L.classify_jobs([(t, None) for t in _titles(3)], chain=_chain(orc, cl))
+    assert len(out) == 3 and cl.calls == 1
+    with db.connect() as c:
+        models = {r["model"] for r in c.execute("SELECT model FROM llm_cache WHERE title_norm LIKE %s", ("%" + PREFIX + "%",))}
+    assert models == {FAKE_MODEL}                      # the answer is filed under the model that gave it
+
+
+def test_both_down_leaves_titles_unlabelled_not_no(clean_chain):
+    class Down(FakeClient):
+        def _create(self, **kw):
+            self.calls += 1
+            raise L.anthropic.APIConnectionError(request=None)
+    out = L.classify_jobs([(t, None) for t in _titles(2)], chain=_chain(FakeOR("error"), Down(_yes)))
+    assert out == {}                                   # absent = retried next run, never stored as "no"
+    with db.connect() as c:
+        assert c.execute("SELECT count(*) AS n FROM llm_cache WHERE title_norm LIKE %s", ("%" + PREFIX + "%",)).fetchone()["n"] == 0
+
+
+def test_capped_openrouter_is_skipped_without_error(clean_chain):
+    orc, cl = FakeOR("ok", _yes), FakeClient(_yes)
+    out = L.classify_jobs([(t, None) for t in _titles(2)], chain=_chain(orc, cl, or_cap=0))
+    assert len(out) == 2 and orc.calls == 0 and cl.calls == 1
+
+
+def test_all_capped_still_refuses(clean_chain):
+    with pytest.raises(L.CapReached):
+        L.classify_jobs([(t, None) for t in _titles(1)], chain=_chain(FakeOR("ok", _yes), FakeClient(_yes), 0, 0))
+
+
+def test_failing_openrouter_is_skipped_after_three_strikes(clean_chain, monkeypatch):
+    monkeypatch.setattr(L, "BATCH", 1)                 # one title per call -> 6 batches
+    orc, cl = FakeOR("error"), FakeClient(_yes)
+    out = L.classify_jobs([(t, None) for t in _titles(6)], chain=_chain(orc, cl))
+    assert len(out) == 6 and cl.calls == 6 and orc.calls == L.STRIKES

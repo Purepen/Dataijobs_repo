@@ -37,7 +37,12 @@ def _num(name: str, cast, default=None):
 
 DATABASE_URL = _str("DATABASE_URL")
 ANTHROPIC_API_KEY = _str("ANTHROPIC_API_KEY")
-OPENROUTER_API_KEY = _str("OPENROUTER_API_KEY")     # only for comparing free models (eval_golden --provider openrouter)
+OPENROUTER_API_KEY = _str("OPENROUTER_API_KEY")
+# PLAN 13.1: providers tried in order per batch, e.g. "openrouter:nvidia/nemotron-3.5-super-vl:free,anthropic:claude-haiku-5-5".
+# Unset = Claude only (the 4.x behaviour). The first ":" splits provider from model; model ids may contain ":".
+LLM_CHAIN = [(p.split(":", 1)[0].strip(), p.split(":", 1)[1].strip())
+             for p in (_str("LLM_CHAIN") or "").split(",") if ":" in p]
+OR_DAILY_CAP = _num("OR_DAILY_CAP", int)            # OpenRouter calls per day; unset = OpenRouter refused
 LLM_DAILY_CAP = _num("LLM_DAILY_CAP", int)          # None until set from the Day 4.4 estimate
 REFRESH_HOURS = _num("REFRESH_HOURS", float, 6.0)   # D8: chosen default
 SITE_URL = _str("SITE_URL")                         # D17: empty until a domain exists

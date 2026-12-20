@@ -34,6 +34,8 @@ MAX_INPUT_TOKENS = 4000        # per call; a 25-title batch plus the system prom
 
 MAX_OUTPUT_TOKENS = 2048
 
+STRIKES = 3                      # 13.1: after 3 fall-throughs in a row a provider is skipped for that call
+
 DESCRIPTION_CHARS = 1000         # excerpt of the cleaned description sent with the title
 
 BATCH_CHARS = 4500               # text budget per call; 9,000 chars + prompt v2 measured 4,417 input tokens,
@@ -94,35 +96,42 @@ class OpenRouterClient:
     parsed leniently. The same taxonomy check as Claude's path applies to every answer."""
     provider = "openrouter"
 
-    def __init__(self, key: str | None = None):
+    def __init__(self, key: str | None = None, patient: bool = True):
         import httpx
         self.key = key or config.OPENROUTER_API_KEY
         if not self.key:
             raise RuntimeError("OPENROUTER_API_KEY is not set")
-        self.http = httpx.Client(timeout=180)
+        # patient (golden eval): 6 tries, up to ~4 min. In the chain (13.1): 3 tries, 5 s + 10 s, then Claude takes over.
+        self.tries, self.base, self.http = (6, 8, httpx.Client(timeout=180)) if patient else \
+                                           (3, 5, httpx.Client(timeout=90))
 
     def complete(self, model: str, system: str, user: str) -> tuple[str | None, dict]:
         import time
-        body = {"model": model, "temperature": 0, "max_tokens": 4096,
+        body = {"model": model, "temperature": 0, "max_tokens": 8192,
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                 "response_format": {"type": "json_schema",
                                     "json_schema": {"name": "labels", "strict": True, "schema": SCHEMA}}}
         last = ""
-        for attempt in range(6):
-            r = self.http.post(OPENROUTER_URL, json=body, headers={"Authorization": f"Bearer {self.key}"})
+        for attempt in range(self.tries):
+            try:
+                r = self.http.post(OPENROUTER_URL, json=body, headers={"Authorization": f"Bearer {self.key}"})
+            except Exception as e:                                       # timeout, connection reset
+                last = type(e).__name__
+                time.sleep(self.base * 2 ** attempt if attempt < self.tries - 1 else 0)
+                continue
             if r.status_code == 400 and "response_format" in body:      # model without structured output
                 body.pop("response_format")
                 continue
             if r.status_code in (429, 502, 503, 504) or (r.status_code == 200 and not r.text.strip()):
                 last = f"HTTP {r.status_code}"
-                time.sleep(min(60, 8 * 2 ** attempt))
+                time.sleep(min(60, self.base * 2 ** attempt) if attempt < self.tries - 1 else 0)
                 continue
             if r.status_code != 200:
                 return None, {"error": f"HTTP {r.status_code}: {r.text[:200]}"}
             j = r.json()
             if "error" in j:
                 last = str(j["error"])[:200]
-                time.sleep(min(60, 8 * 2 ** attempt))
+                time.sleep(min(60, self.base * 2 ** attempt) if attempt < self.tries - 1 else 0)
                 continue
             u = j.get("usage") or {}
             ch = (j.get("choices") or [{}])[0]
@@ -215,12 +224,54 @@ def _batches(keys: list[str], items: dict[str, tuple[str, str | None]]) -> list[
         size += n
     return out + ([cur] if cur else [])
 
+@dataclass
+class Provider:
+    """One link of the chain (13.1). `fall_through` is True when the batch should go to the next provider."""
+    kind: str                   # anthropic | openrouter
+    model: str                  # ledgered and cached under this name
+    cap: int | None
+    client: object
+
+    def call(self, items, version) -> tuple[dict, dict]:
+        client = _client_for(self)
+        if self.kind == "openrouter":
+            answers, st = _call_openrouter(client, items, self.model, version)
+            st["fall_through"] = bool(st.get("error")) or st.get("stop") == "length"
+            return answers, st
+        try:
+            return _call(client, items, self.model, version)
+        except anthropic.APIError as e:                     # last resort failing: titles wait for the next run
+            return {}, {"in": 0, "out": 0, "rejected": len(items), "error": f"{type(e).__name__}",
+                        "fall_through": True, "not_billed": True}
+
+def build_chain(client=None, model: str = MODEL, cap: int | None = None) -> list[Provider]:
+    """An explicit client (tests, eval) means that one Anthropic-shaped provider only, exactly as before 13.1.
+    Otherwise config.LLM_CHAIN, or Claude alone when the chain is unset."""
+    claude_cap = config.LLM_DAILY_CAP if cap is None else cap
+    if client is not None or not config.LLM_CHAIN:
+        return [Provider("anthropic", model, claude_cap, client)]
+    chain = []
+    for kind, m in config.LLM_CHAIN:
+        if kind == "openrouter":
+            chain.append(Provider(kind, m, config.OR_DAILY_CAP, None))
+        elif kind == "anthropic":
+            chain.append(Provider(kind, m, claude_cap, None))
+        else:
+            raise ValueError(f"LLM_CHAIN: unknown provider {kind!r}")
+    return chain
+
+def _client_for(p: Provider):
+    if p.client is None:
+        p.client = OpenRouterClient(patient=False) if p.kind == "openrouter" else _client()
+    return p.client
+
 def classify_jobs(jobs: list[tuple[str, str | None]], *, cap: int | None = None, client=None, model: str = MODEL,
-                  version: int = PROMPT_VERSION) -> dict[int, Label]:
-    """Labels by input position for (title, description_html|None) pairs: rules -> cache -> Claude.
-    `cap` defaults to config.LLM_DAILY_CAP. Jobs the API could not label are absent from the result.
+                  version: int = PROMPT_VERSION, chain: list[Provider] | None = None) -> dict[int, Label]:
+    """Labels by input position for (title, description_html|None) pairs: rules -> cache -> provider chain.
+    Each batch goes to the first provider under its daily cap; an error, 429 or cut-off reply passes the SAME batch
+    to the next (13.1). Jobs no provider could label are absent from the result and retried next run.
     `model` is ledgered and cached as given; tests pass a fake name so their rows can be deleted."""
-    cap = config.LLM_DAILY_CAP if cap is None else cap
+    chain = chain if chain is not None else build_chain(client, model, cap)
     result: dict[int, Label] = {}
     pending: dict[str, list[int]] = {}                       # cache key -> input positions
     items: dict[str, tuple[str, str | None]] = {}
@@ -241,25 +292,47 @@ def classify_jobs(jobs: list[tuple[str, str | None]], *, cap: int | None = None,
             for pos in pending.pop(row["title_norm"]):
                 result[pos] = Label(row["is_data_ai"], row["role"], "cache")
         keys = list(pending)
-        client = client or (_client() if keys else None)
+        strikes: dict[int, int] = {}                         # consecutive fall-throughs per provider (this call)
         for chunk in _batches(keys, items):
-            _reserve(conn, cap, model)
-            answers, st = _call(client, [items[k] for k in chunk], model, version)
-            _ledger(conn, model=model, in_tok=st["in"], out_tok=st["out"], titles=len(chunk), rejected=st["rejected"])
-            if st.get("over_ceiling"):
-                # The billed call stays ledgered; its answers are dropped (those titles retry next run) and the other
-                # batches go on. Raising here stopped a whole labelling thread: 6,561 titles unlabelled in run 11
-                # after three calls of 4,059-4,202 tokens (2026-12-18).
+            capped: CapReached | None = None
+            tried = False
+            for n, p in enumerate(chain):
+                if strikes.get(n, 0) >= STRIKES and n < len(chain) - 1:
+                    continue                                 # failing all run: stop paying its retry wait per batch
+                try:
+                    _reserve(conn, p.cap, p.model)
+                except CapReached as e:
+                    capped = e
+                    continue
+                tried = True
+                answers, st = p.call([items[k] for k in chunk], version)
+                if not st.get("not_billed"):
+                    _ledger(conn, model=p.model, in_tok=st["in"], out_tok=st["out"], titles=len(chunk),
+                            rejected=st["rejected"])
                 conn.commit()
-                LOG(f"LLM call used {st['in']} input tokens (> {MAX_INPUT_TOKENS}); {len(chunk)} titles left for next run")
-                continue
-            for idx, (is_yes, role) in answers.items():
-                k = chunk[idx - 1]
-                conn.execute("""INSERT INTO llm_cache (title_norm, is_data_ai, role, model) VALUES (%s, %s, %s, %s)
-                                ON CONFLICT (title_norm) DO NOTHING""", (k, is_yes, role, model))
-                for pos in pending[k]:
-                    result[pos] = Label(is_yes, role, "llm")
-            conn.commit()
+                if st.get("over_ceiling"):
+                    # The billed call stays ledgered; its answers are dropped (those titles retry next run) and the
+                    # other batches go on. Raising here stopped a whole labelling thread: 6,561 titles unlabelled in
+                    # run 11 after three calls of 4,059-4,202 tokens (2026-12-18).
+                    LOG(f"LLM call used {st['in']} input tokens (> {MAX_INPUT_TOKENS}); {len(chunk)} titles left for next run")
+                    break
+                if st.get("fall_through"):
+                    strikes[n] = strikes.get(n, 0) + 1
+                    if strikes[n] == STRIKES and n < len(chain) - 1:
+                        LOG(f"LLM {p.kind} {p.model}: {STRIKES} failures in a row, skipped for the rest of this run")
+                    LOG(f"LLM {p.kind} {p.model}: {st.get('error') or st.get('stop')}; passing {len(chunk)} titles on")
+                    continue
+                strikes[n] = 0
+                for idx, (is_yes, role) in answers.items():
+                    k = chunk[idx - 1]
+                    conn.execute("""INSERT INTO llm_cache (title_norm, is_data_ai, role, model) VALUES (%s, %s, %s, %s)
+                                    ON CONFLICT (title_norm) DO NOTHING""", (k, is_yes, role, p.model))
+                    for pos in pending[k]:
+                        result[pos] = Label(is_yes, role, "llm")
+                conn.commit()
+                break
+            if not tried and capped is not None:
+                raise capped                                 # every provider is at its cap (or has none set)
     return result
 
 def classify_titles(titles: list[str], **kw) -> dict[str, Label]:
