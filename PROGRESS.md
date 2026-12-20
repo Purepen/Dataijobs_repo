@@ -974,3 +974,4 @@ Workable logos (held back while the worker used Workable) started with the worke
   | nvidia/nemotron-3.5-super-vl:free | 0 | 93.6* | 88.6* | — | 89 (429 after 9 calls) |
   *partial, not a pass. Paid nemotron-3.5-super-vl is 0.15 / 0.47 = no cheaper than Haiku (0.10 / 0.50).
 - 13.2 FAILED: no OpenRouter model passes the bar on the full set. Chain not switched on; decision passed to the user. Eval spend on OpenRouter: $0.043.
+- User chose option A (2026-12-20): `.env` now has LLM_CHAIN=openrouter:nvidia/nemotron-3.5-super-vl:free,anthropic:claude-haiku-5-5 and OR_DAILY_CAP=1000; build_chain() confirmed it reads both. .env.example documents the settings. Still to do once Docker is back: run test_classify_llm.py (incl. the 7 chain tests), restart the worker, then 13.3 (calls per provider from llm_usage after one run).
